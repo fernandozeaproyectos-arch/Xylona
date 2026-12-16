@@ -1,0 +1,142 @@
+{
+ "leon": {
+  "src": "char/leon.png",
+  "w": 514,
+  "h": 1000,
+  "faces": [
+   "face/leon_0.png",
+   "face/leon_1.png",
+   "face/leon_2.png"
+  ]
+ },
+ "leon_padre": {
+  "src": "char/leon_padre.png",
+  "w": 356,
+  "h": 1000,
+  "faces": [
+   "face/leon_padre_0.png",
+   "face/leon_padre_1.png",
+   "face/leon_padre_2.png"
+  ]
+ },
+ "coneja": {
+  "src": "char/coneja.png",
+  "w": 254,
+  "h": 1000,
+  "faces": [
+   "face/coneja_0.png",
+   "face/coneja_1.png",
+   "face/coneja_2.png"
+  ]
+ },
+ "ocelote": {
+  "src": "char/ocelote.png",
+  "w": 485,
+  "h": 1000,
+  "faces": [
+   "face/ocelote_0.png",
+   "face/ocelote_1.png",
+   "face/ocelote_2.png"
+  ]
+ },
+ "hippie": {
+  "src": "char/hippie.png",
+  "w": 630,
+  "h": 1000,
+  "faces": []
+ },
+ "gordo": {
+  "src": "char/gordo.png",
+  "w": 318,
+  "h": 1000,
+  "faces": []
+ },
+ "lechuza": {
+  "src": "char/lechuza.png",
+  "w": 479,
+  "h": 1000,
+  "faces": []
+ },
+ "bruja": {
+  "src": "char/bruja.png",
+  "w": 479,
+  "h": 1000,
+  "faces": []
+ },
+ "gavilan": {
+  "src": "char/gavilan.png",
+  "w": 598,
+  "h": 1000,
+  "faces": [
+   "face/gavilan_0.png",
+   "face/gavilan_1.png",
+   "face/gavilan_2.png"
+  ]
+ },
+ "raton": {
+  "src": "char/raton.png",
+  "w": 533,
+  "h": 1000,
+  "faces": [
+   "face/raton_0.png",
+   "face/raton_1.png",
+   "face/raton_2.png"
+  ]
+ },
+ "lagarto": {
+  "src": "char/lagarto.png",
+  "w": 538,
+  "h": 1000,
+  "faces": [
+   "face/lagarto_0.png",
+   "face/lagarto_1.png",
+   "face/lagarto_2.png",
+   "face/lagarto_3.png"
+  ]
+ },
+ "mago": {
+  "src": "char/mago.png",
+  "w": 343,
+  "h": 1000,
+  "faces": [
+   "face/mago_0.png",
+   "face/mago_1.png"
+  ]
+ },
+ "encapuchado": {
+  "src": "char/encapuchado.png",
+  "w": 680,
+  "h": 1000,
+  "faces": [
+   "face/encapuchado_0.png",
+   "face/encapuchado_1.png",
+   "face/encapuchado_2.png",
+   "face/encapuchado_3.png",
+   "face/encapuchado_4.png"
+  ]
+ },
+ "sabio": {
+  "src": "char/sabio.png",
+  "w": 282,
+  "h": 1000,
+  "faces": [
+   "face/sabio_0.png",
+   "face/sabio_1.png",
+   "face/sabio_2.png"
+  ]
+ },
+ "abuelo": {
+  "src": "char/abuelo.png",
+  "w": 637,
+  "h": 1000,
+  "faces": [
+   "face/abuelo_0.png"
+  ]
+ },
+ "toridio": {
+  "src": "char/toridio.png",
+  "w": 457,
+  "h": 1000,
+  "faces": []
+ }
+}

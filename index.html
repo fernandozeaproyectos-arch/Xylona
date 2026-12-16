@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xylona</title>
+<meta name="claude:search" content="Prototipo jugable de Xylona, una aventura narrativa de apuntar y hacer clic con fondos pintados a mano y personajes animales. El jugador recorre un pueblo, un bar, una escuela y un bosque, habla con sus maestros y su familia, reúne preguntas y llega hasta un árbol sabio. Incluye el plan de una serie de clips verticales y horizontales con sus ganchos, una sección de mundo con los personajes y sus relaciones, y un catálogo visual de todos los fondos, personajes, caras y hojas originales del proyecto. Parecido a una novela visual o aventura gráfica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1f18;--deep:#081410;--panel:#13291f;--ink:#f1efe4;--mute:#b5c2b6;--gold:#f4c04e;--glow:#8fe8ff;--line:#2a4a3b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{display:flex;align-items:center;gap:16px;padding:10px max(16px,3vw);background:var(--deep);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header img{height:40px;width:auto}
+nav{display:flex;gap:6px;margin-inline-start:auto}
+nav a{color:var(--ink);text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--gold);color:#1a1405}
+.view{display:none}.view.on{display:block}
+h1,h2,h3{font-family:"Caveat Brush",cursive;font-weight:400;line-height:1.05;margin:0}
+
+/* game */
+#juego{padding:14px max(12px,2vw) 24px}
+.wrap{max-width:1240px;margin:0 auto}
+.hud{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px}
+.hud h2{font-size:34px;color:var(--gold)}
+.goal{color:var(--mute);flex:1 1 260px}
+.goal b{color:var(--ink)}
+.tools{display:flex;gap:8px}
+.tools button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px}
+.stage{position:relative;width:100%;aspect-ratio:1600/1228;max-height:calc(100vh - 210px);min-height:300px;overflow:hidden;border-radius:16px;background:#000 center/cover no-repeat;box-shadow:0 20px 60px #0008;margin-inline:auto;container-type:size}
+.npc{position:absolute;transform:translateX(-50%);background:none;border:0;padding:0;filter:drop-shadow(0 10px 8px #0007);transition:transform .2s}
+.npc img{height:100%;width:auto;display:block;pointer-events:none}
+.npc:hover,.npc:focus-visible{transform:translateX(-50%) translateY(-1.5%)}
+.npc span,.spot span{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);background:#0b1a14e6;border:1px solid var(--gold);color:var(--ink);padding:3px 10px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+.npc:hover span,.npc:focus-visible span,.spot:hover span,.spot:focus-visible span{opacity:1}
+.npc.new::after{content:"";position:absolute;left:50%;top:-4%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #f4c04e55}
+.spot{position:absolute;border:0;border-radius:50%;background:radial-gradient(circle,#8fe8ff55,#8fe8ff00 70%)}
+.spot:hover{background:radial-gradient(circle,#8fe8ff88,#8fe8ff00 70%)}
+.exit{position:absolute;display:flex;align-items:center;gap:6px;background:#0b1a14d9;border:2px solid var(--gold);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px;min-height:44px;box-shadow:0 6px 18px #0008}
+.exit:hover{background:var(--gold);color:#1a1405}
+.exit svg{width:18px;height:18px;flex:none}
+.inv{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;min-height:44px}
+.inv>b{color:var(--mute);font-weight:600}
+.item{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-weight:700}
+.item i{width:26px;height:26px;border-radius:50%;display:inline-block}
+.empty{color:var(--mute);font-style:italic}
+
+.dlg{position:absolute;left:2%;right:2%;bottom:3%;display:none;gap:14px;align-items:flex-end;background:#0b1a14f0;border:2px solid var(--gold);border-radius:16px;padding:14px;max-height:62%;overflow:auto}
+.dlg.on{display:flex}
+.dlg .pic{flex:none;width:clamp(64px,16cqw,150px);aspect-ratio:1;border-radius:12px;background:#21402f center/contain no-repeat;align-self:flex-start}
+.dlg .who{font-family:"Caveat Brush",cursive;font-size:clamp(22px,3.2cqw,32px);color:var(--gold);line-height:1}
+.dlg p{margin:4px 0 8px;font-size:clamp(15px,2.1cqw,19px);max-width:70ch}
+.choices{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.choices button,.next{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;text-align:start}
+.choices button:hover,.next:hover{border-color:var(--gold)}
+.next{float:right}
+.toast{position:absolute;left:50%;top:4%;transform:translateX(-50%);background:var(--gold);color:#1a1405;font-weight:800;padding:8px 18px;border-radius:999px;display:none;box-shadow:0 6px 20px #0008}
+.toast.on{display:block}
+.title,.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:5%;background:linear-gradient(#08141055,#081410dd)}
+.title img{width:min(70%,560px)}
+.title p,.end p{max-width:46ch;margin:0;font-size:clamp(15px,2.2cqw,19px);text-shadow:0 2px 8px #000}
+.big{background:var(--gold);color:#1a1405;border:0;border-radius:999px;padding:12px 28px;font-weight:800;font-size:18px;min-height:48px}
+.ghost{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;background:#0b1a14cc;border:1px solid var(--gold);border-radius:999px;padding:10px 22px;font-weight:700;min-height:44px}
+.end{background:#050d0bee}
+.end img.v{height:min(55%,420px);border-radius:16px;box-shadow:0 0 80px #8fe8ff55}
+.end h2{font-size:clamp(34px,6cqw,52px);color:var(--glow)}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+
+/* serie */
+.pvids{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start;margin:18px 0 8px}.pvids figure{margin:0}.pvids video{width:100%;display:block;border-radius:14px;background:#000;border:1px solid #2a4a3a}.pvids figcaption{color:var(--mute);font-size:14px;margin-top:8px}.pvids figcaption b{color:var(--gold);margin-right:6px}.pvids a{color:var(--glow)}.pnotes{color:var(--mute);font-size:15px;padding-left:18px;margin-top:14px}.pnotes li{margin:6px 0}.pnotes b{color:var(--ink)}.kit{width:100%;border-radius:14px;border:1px solid #2a4a3a;display:block}@media(max-width:760px){.pvids{grid-template-columns:1fr}.pvids .pv{max-width:340px;margin:auto}}
+.dec{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}.dec li{background:#0b1a14;border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}.dec b{color:var(--gold);margin-right:6px}
+.frames figure .vert img,.frames figure .hor img{width:auto;aspect-ratio:auto;object-fit:fill;display:block}
+.shero{background:linear-gradient(160deg,#081410,#14322a)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.shero h1{font-size:clamp(40px,6vw,52px);color:var(--gold)}
+.rec{font-size:30px;margin-top:18px;color:var(--glow)}
+.why{padding-inline-start:1.1em;display:grid;gap:6px;margin:8px 0 0}
+.frames{display:flex;gap:16px;align-items:flex-end;justify-content:center}
+.frames figure{background:none;overflow:visible}
+.frames figcaption{padding:8px 0 0;font-size:14px}
+#fmt-v{width:clamp(130px,16vw,190px)}#fmt-h{width:clamp(200px,26vw,320px)}
+.vert{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background-size:cover;box-shadow:0 14px 40px #000a;border:3px solid #000}
+.vert b{position:absolute;left:7%;right:7%;top:5%;background:#fff;color:#111;font-size:clamp(11px,1.2vw,14px);line-height:1.25;padding:6px 8px;border-radius:6px;text-align:center;font-weight:800}
+.vert img{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);height:50%;width:auto;max-width:none;filter:drop-shadow(0 6px 6px #0008)}
+.hor{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 14px 40px #000a;border:3px solid #000}
+.hor img{position:absolute;bottom:3%;height:62%;width:auto;transform:translateX(-50%);filter:drop-shadow(0 6px 6px #0008)}
+.hor b{position:absolute;left:4%;top:6%;background:#0b1a14d9;color:var(--gold);padding:3px 10px;border-radius:6px;font-size:13px}
+.anat{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.seg{min-width:120px;background:var(--panel);padding:12px;border-top:5px solid var(--gold);display:grid;gap:2px;align-content:start}
+.seg:first-child{border-color:var(--glow);border-radius:10px 0 0 10px}.seg:last-child{border-radius:0 10px 10px 0}
+.seg small{color:var(--mute);font-weight:800}.seg b{font-size:17px}.seg span{color:var(--mute);font-size:14px}
+.hk li{font-size:16px}
+.clips{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.clip{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;background:var(--panel);border-radius:16px;padding:14px;align-items:start}
+.cinfo small{color:var(--mute);font-weight:800}.cinfo h3{font-size:30px;color:var(--gold)}
+.hook{font-size:18px;font-weight:800;margin:4px 0 8px}
+.clip dl{margin:0;display:grid;gap:2px}.clip dt{color:var(--mute);font-size:13px;font-weight:800;margin-top:6px}.clip dd{margin:0;font-size:15px}
+.clip .vert b{font-size:10px;padding:4px 5px}
+.clip dd.q{color:var(--glow);font-weight:700}
+@media(max-width:800px){.sgrid{grid-template-columns:1fr}}
+@media(max-width:600px){.clip{grid-template-columns:110px minmax(0,1fr);gap:12px}.seg{flex-basis:100%!important}.seg:first-child,.seg:last-child{border-radius:10px}.vert b{font-size:10px}}
+/* catalog */
+#catalogo{background:var(--bg)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.hero{background:var(--deep) url(assets/bg/bosque_dia.jpg) center/cover;position:relative;min-height:min(46vh,420px);display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#08141033,#081410f5 75%)}
+.hero>div{position:relative;width:100%}
+.hero h1{font-size:clamp(40px,6vw,52px)}
+.hero p{max-width:62ch;color:#e3eadf;margin:6px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px}
+.stats div{font-weight:600;color:var(--mute)}
+.stats b{display:block;font-family:"Caveat Brush",cursive;font-size:44px;color:var(--gold);line-height:1;font-weight:400}
+.band h2{font-size:40px;margin-bottom:4px}
+.band>p{color:var(--mute);margin-top:0;margin-bottom:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+figure{margin:0;background:var(--panel);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.sheets figure img{object-fit:contain}
+figcaption{padding:10px 12px;font-size:14px;color:var(--mute)}
+figcaption b{color:var(--ink);font-size:16px;display:block}
+.cast{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.card{background:var(--panel);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.card .full{height:260px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 85%,#2c5440,#13291f 70%);border-radius:10px}
+.card .full img{max-height:100%;max-width:100%}
+.card b{font-size:17px}
+.card small{color:var(--mute);font-size:13px}
+.faces{display:flex;gap:6px;flex-wrap:wrap}
+.faces img{width:48px;height:48px;object-fit:contain;background:#21402f;border-radius:8px}
+.sheets{background:var(--deep)}
+.sheets figure img{background:repeating-conic-gradient(#d9dcd6 0 25%,#c4c8c1 0 50%) 0 0/20px 20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}
+td a{color:var(--gold)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* mundo */
+.band>.lead,.band>.rels,.band>.qs,.band>.pasajes{margin-left:max(0px,calc(50% - 620px));margin-right:auto}
+.mhero{background-image:url(assets/bg/pueblo.jpg)}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--ink)!important;max-width:60ch}
+.axis{position:relative;height:250px;margin-top:10px}
+.track{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;border-top:4px solid;border-image:linear-gradient(90deg,#7a5b8f,var(--gold),var(--glow)) 1;padding-top:8px;font-weight:800;color:var(--mute)}
+.pin{position:absolute;bottom:40px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:calc(var(--row)*0px)}
+.pin img{height:calc(150px + var(--row)*40px);width:auto;filter:drop-shadow(0 6px 6px #0008)}
+.pin b{font-size:14px;background:var(--panel);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.bios{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.bio{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;background:var(--panel);border-radius:14px;padding:16px;align-items:start}
+.bio .art{height:200px;display:flex;align-items:flex-end;justify-content:center;gap:2px;background:radial-gradient(ellipse at 50% 85%,#2c5440,#13291f 70%);border-radius:10px;padding:6px}
+.bio .art img{max-height:100%;max-width:100%;min-width:0;flex:1 1 0;object-fit:contain}
+.bio.nir .art{background:#5b5b5b;padding:0;overflow:hidden}.bio.nir .art img{object-fit:cover;height:100%}
+.bio h3{font-size:32px;color:var(--gold)}
+.bio small{color:var(--mute);font-weight:700}
+.bio p{margin:8px 0 0}
+.rels{display:grid;gap:8px;max-width:820px}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr);gap:12px;align-items:center;background:var(--panel);border-radius:10px;padding:10px 14px}
+.rel span{color:var(--mute);font-size:14px;text-align:center}
+.rel b:last-child{color:var(--glow)}
+.qs{max-width:70ch;padding-inline-start:1.3em;display:grid;gap:10px;font-size:17px}
+.fmts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.fmt{background:var(--panel);border-radius:14px;padding:18px;border-top:4px solid var(--gold)}
+.fmt h3{font-size:32px}.fmt p{margin:6px 0 10px}.fmt small{color:var(--glow);font-weight:800}
+.cgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.grp{font-size:30px;color:var(--gold);margin:26px 0 10px}
+.cus em{color:var(--glow);font-style:normal;font-weight:700;font-size:15px;margin-top:4px}
+.sayings{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}.sayings li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700}
+.pasajes{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:900px}
+.pas{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;background:var(--panel);border-radius:14px;padding:14px 16px;border:1px dashed var(--line)}
+.pas.own{border:2px solid var(--gold)}
+.pas>b{font-family:'Caveat Brush',cursive;font-size:44px;color:var(--gold);line-height:1;font-weight:400}
+.pas h3{font-size:28px}.pas small{color:var(--mute);font-weight:700}.pas p{margin:4px 0 0}
+.cus{background:var(--panel);border-radius:12px;padding:14px 16px;display:grid;gap:4px;border-left:4px solid var(--gold)}
+.cus span{color:var(--mute)}
+.qs li::marker{color:var(--gold);font-weight:800}
+@media(max-width:600px){.axis{height:200px}.pin img{height:calc(90px + var(--row)*34px)}.pin b{font-size:12px}.bio{grid-template-columns:90px minmax(0,1fr)}.bio .art{height:160px}.rel{grid-template-columns:1fr}.rel span{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <img src="assets/logo.png" alt="Xylona">
+  <nav class="scroll"><a href="#juego" id="nav-juego">Juego</a><a href="#serie" id="nav-serie">Serie</a><a href="#mundo" id="nav-mundo">Mundo</a><a href="#catalogo" id="nav-catalogo">Catálogo</a></nav>
+</header>
+
+<main>
+<section id="juego" class="view">
+  <div class="wrap">
+    <div class="hud">
+      <h2 id="scene-name">Xylona</h2>
+      <div class="goal" id="goal"></div>
+      <div class="tools"><button id="btn-restart" type="button">Reiniciar</button></div>
+    </div>
+    <div class="stage" id="stage">
+      <div id="layer"></div>
+      <div class="toast" id="toast"></div>
+      <div class="dlg" id="dlg" role="dialog" aria-live="polite">
+        <div class="pic" id="dlg-pic"></div>
+        <div style="flex:1">
+          <div class="who" id="dlg-who"></div>
+          <p id="dlg-text"></p>
+          <div class="choices" id="dlg-choices"></div>
+        </div>
+      </div>
+    </div>
+    <div class="inv" id="inv"></div>
+    <p class="note">Prototipo: los personajes con nombre siguen tu documento; la trama y los diálogos son un borrador mío para probar, y los personajes que acompañan llevan nombres provisionales.</p>
+  </div>
+</section>
+
+<section id="mundo" class="view">
+  <div class="band hero mhero"><div>
+    <h1>La tierra de Xylona</h1>
+    <p>Una antigua comunidad en el bosque, pacífica y tradicionalista. La magia existe, pero nadie la desarrolla más allá de lo básico: los jóvenes aprenden a usar artefactos mágicos, no a crearlos, y casi desde que nacen tienen asignado su lugar en la sociedad, el trabajo y la familia.</p>
+  </div></div>
+
+  <div class="band">
+    <h2>El conflicto en una línea</h2>
+    <p class="lead">En Xylona las verdades se heredan y no se discuten. Son magos, y aun así su vida es aburrida y monótona. Leoceloh no le encuentra sentido, duda de todo y sale a buscar la verdad. Al hacerlo empieza a cambiar el rumbo del pueblo… y a incomodar a muchos.</p>
+    <p>Cada personaje se para en un punto entre seguir el orden y pensar por uno mismo. La posición de cada uno en la línea es una interpretación mía.</p>
+    <div class="axis" id="axis"></div>
+  </div>
+
+  <div class="band" style="background:var(--deep)">
+    <h2>Tono y público</h2>
+    <div class="fmts" id="tone"></div>
+  </div>
+
+  <div class="band">
+    <h2>Costumbres de Xylona, de la cuna a La Copa</h2>
+    <p>Tradiciones que todos siguen y nadie sabe explicar, con la pregunta que les haría Leoceloh. Propuestas mías para ajustar con tu criterio; varias ya aparecen en el juego.</p>
+    <div id="customs"></div>
+    <h3 class="grp">Dichos populares</h3>
+    <ul class="sayings" id="sayings"></ul>
+  </div>
+
+  <div class="band" style="background:#14322a">
+    <h2>Los pasajes</h2>
+    <p>Cada pasaje es una aventura con su costumbre en duda. Los dos primeros son tuyos; los demás, una propuesta para acomodar el resto de las costumbres.</p>
+    <ol class="pasajes" id="pasajes"></ol>
+  </div>
+
+  <div class="band" style="background:var(--deep)">
+    <h2>Personajes con ficha</h2>
+    <p>Lo que dice tu documento, resumido, junto al arte que le corresponde en Drive.</p>
+    <div class="bios" id="bios"></div>
+  </div>
+
+  <div class="band">
+    <h2>Cómo se relacionan</h2>
+    <div class="rels" id="rels"></div>
+  </div>
+
+  <div class="band" style="background:var(--deep)">
+    <h2>Personajes que acompañan</h2>
+    <p>Ocho personajes dibujados que acompañan la historia y aún no tienen ficha. En el juego son vecinos con nombre provisional.</p>
+    <div class="cast" id="unassigned"></div>
+  </div>
+
+  <div class="band">
+    <h2>Un mundo, tres formatos</h2>
+    <p>La unidad común es el pasaje: una aventura, una pregunta, una lección. Así el mismo material sirve para el juego, el libro y la serie.</p>
+    <div class="fmts" id="formats"></div>
+  </div>
+
+  <div class="band" style="background:var(--deep)">
+    <h2>Preguntas para seguir</h2>
+    <ol class="qs" id="qs"></ol>
+    <h2 style="margin-top:32px">Misterios que se irán resolviendo</h2>
+    <p>No se cierran ahora: se descubren durante la historia.</p>
+    <ul class="qs" id="myst"></ul>
+  </div>
+</section>
+
+<section id="serie" class="view">
+  <div class="band shero">
+    <div class="sgrid">
+      <div>
+        <h1>Xylona, la serie de clips</h1>
+        <p class="lead">Un mundo que Leoceloh va a poner patas arriba solo con sus preguntas inocentes de adolescente, y mucha filosofía de fondo.</p>
+        <ul class="dec" id="decisions"></ul>
+        <h3 class="rec">Empezamos por TikTok, en vertical</h3>
+        <ul class="why">
+          <li>El público adolescente está ahí, y el formato vertical muestra cuentas nuevas aunque todavía no tengan seguidores.</li>
+          <li>Con clips de 30 a 60 segundos se prueban muchos ganchos rápido, y los comentarios dicen qué costumbre pega más.</li>
+          <li>El mismo clip vertical se sube sin costo extra a YouTube Shorts e Instagram Reels.</li>
+          <li>El horizontal para YouTube llega después, como episodios de 5 a 8 minutos por pasaje, cuando ya haya material y público.</li>
+        </ul>
+      </div>
+      <div class="frames"><figure><div id="fmt-v"></div><figcaption><b>Vertical 9:16</b>1080 × 1920 · 30–60 s<br>TikTok, Shorts, Reels</figcaption></figure><figure><div id="fmt-h"></div><figcaption><b>Horizontal 16:9</b>1920 × 1080 · 5–8 min<br>YouTube, un episodio por pasaje</figcaption></figure></div>
+    </div>
+  </div>
+
+  <div class="band piloto" style="background:var(--deep)">
+    <h2>Piloto animado · Clip 1, “Lo arruiné”</h2>
+    <p>Animado aquí mismo, con el arte de Drive y las piezas nuevas dibujadas para hablar, parpadear y gesticular. 42 segundos, en los dos formatos.</p>
+    <div class="pvids">
+      <figure class="pv"><video controls playsinline preload="metadata" poster="video/poster_v.jpg" src="video/xylona_clip1_vertical.mp4"></video><figcaption><b>Vertical 9:16</b> TikTok, Shorts, Reels · 1080 × 1920</figcaption></figure>
+      <figure class="ph"><video controls playsinline preload="metadata" poster="video/poster_h.jpg" src="video/xylona_clip1_horizontal.mp4"></video><figcaption><b>Horizontal 16:9</b> YouTube · 1920 × 1080</figcaption>
+        <ul class="pnotes">
+          <li><b>La voz es provisional:</b> un balbuceo sintético que marca el ritmo de cada frase. Cuando grabemos la voz real, las bocas se sincronizan con ella.</li>
+          <li><b>La música y los efectos</b> (magia, grillos del silencio, cierre) también los generé yo; se pueden cambiar por música con licencia.</li>
+          <li>Leoceloh tiene el equipo completo: cabeza que se inclina, bocas, parpadeo y brazos articulados. Aryeh, Papá Félide y el Abuelo hablan y parpadean.</li>
+        </ul>
+      </figure>
+    </div>
+    <h3 class="grp">Kit de animación de Leoceloh</h3>
+    <p>Lo que dibujé para que hable y se mueva: ocho bocas, tres estados de ojos y brazos en dos piezas con seis poses base.</p>
+    <img class="kit" src="video/kit_leoceloh.jpg" alt="Kit de animación de Leoceloh: bocas, ojos y poses de brazos" loading="lazy">
+  </div>
+
+  <div class="band">
+    <h2>Anatomía de un clip</h2>
+    <p>Sesenta segundos, cinco tiempos. Leoceloh le habla a cámara, como cualquier adolescente que cuenta lo raro que es su pueblo.</p>
+    <div class="anat" id="anatomy"></div>
+    <h3 class="grp">Reglas del gancho</h3>
+    <ol class="qs hk" id="hookrules"></ol>
+  </div>
+
+  <div class="band" style="background:var(--deep)">
+    <h2>La filosofía de la serie</h2>
+    <p>Lo que hay debajo de cada chiste. Para quien piensa como Leoceloh y no se anima a decirlo.</p>
+    <div class="fmts" id="pillars"></div>
+  </div>
+
+  <div class="band">
+    <h2>Temporada 1: doce clips</h2>
+    <p>Pasaje 1, la familia Félide, y pasaje 2, la escuela elemental. Cada tarjeta muestra el primer cuadro del clip vertical con su gancho, armado con el arte de Drive.</p>
+    <div class="clips" id="clips"></div>
+  </div>
+
+  <div class="band" style="background:var(--deep)">
+    <h2>Calendario sugerido</h2>
+    <p>Tres clips por semana, por ejemplo lunes, miércoles y viernes. Un mes de temporada.</p>
+    <div class="rels" id="plan"></div>
+  </div>
+
+  <div class="band">
+    <h2>Las voces</h2>
+    <p>El perfil de cada voz principal, para casting o para generarla.</p>
+    <div class="bios" id="voices"></div>
+    <h3 class="grp">Líneas de prueba para el casting de Leoceloh</h3>
+    <ol class="qs" id="casting"></ol>
+  </div>
+
+  <div class="band" style="background:var(--deep)">
+    <h2>La animación</h2>
+    <p>Recortes animados, y los anima Claude: cada clip se escribe como guion con tiempos, y el motor lo convierte en video vertical y horizontal.</p>
+    <div class="fmts" id="anim"></div>
+  </div>
+
+  <div class="band">
+    <h2>Para decidir antes de producir</h2>
+    <ol class="qs" id="sqs"></ol>
+  </div>
+</section>
+
+<section id="catalogo" class="view">
+  <div class="band hero"><div>
+    <h1>Catálogo de arte de Xylona</h1>
+    <p>Todo lo que hay en la carpeta de Drive, ordenado: fondos pintados, personajes armados a partir de sus piezas, caras para expresiones y las hojas originales.</p>
+    <div class="stats" id="stats"></div>
+  </div></div>
+  <div class="band"><h2>Fondos</h2><p>12 escenarios. Varios tienen versión de día y de noche.</p><div class="grid" id="cat-bg"></div></div>
+  <div class="band" style="background:var(--deep)"><h2>Personajes</h2><p>Armados automáticamente uniendo cuerpo, cabeza y brazos de cada hoja. Debajo, las caras de repuesto para expresiones.</p><div class="cast" id="cat-chars"></div></div>
+  <div class="band"><h2>Ilustraciones sueltas</h2><p>El logo y Nirelle, el espíritu del bosque.</p><div class="grid" id="cat-misc"></div></div>
+  <div class="band sheets"><h2>Hojas originales</h2><p>Cómo vienen los archivos en Drive: piezas separadas listas para animar.</p><div class="grid" id="cat-sheets"></div></div>
+  <div class="band"><h2>Todos los archivos</h2><p>Los 37 archivos de la carpeta, con enlace a Drive. Los PSD se dejaron fuera del juego porque ya tienen su versión exportada en PNG o JPG.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Archivo</th><th>Tipo</th><th>Tamaño</th><th>Personaje o uso</th></tr></thead><tbody id="cat-files"></tbody></table></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- world ---------- */
+const BG = {cuarto:'El cuarto de los hermanos',adentro:'La cocina de los Félide',casa:'La granja Félide',pueblo:'Xylona',bar:'La taberna',fuente:'El pozo junto al río',escuela:'La escuela elemental',salon:'El aula del maestro Caleb',bosque_dia:'Lo profundo del bosque',arbol_dia:'Árvel, el Árbol Sabio',bosque_noche:'El bosque en sombra',arbol_noche:'Árvel, de noche'};
+const NAMES = {ocelote:'Leoceloh',leon:'Aryeh',abuelo:'Abuelo Rubram',encapuchado:'Maestro Caleb',hippie:'Maestro Kasper',lechuza:'Lunyx',bruja:'Lunyx, en sombra',arvel:'Árvel',nirelle:'Nirelle',
+  leon_padre:'Papá Félide',coneja:'Coneja',gordo:'Conejo anciano',gavilan:'Gavilán',raton:'Ratona',lagarto:'Lagarto',mago:'Gato del sombrero',sabio:'Gato de traje',toridio:'Toridio'};
+const CANON = ['ocelote','leon','leon_padre','abuelo','encapuchado','hippie','lechuza','bruja'];
+const ROLE = {coneja:'Le gusta a Leoceloh'};
+const BIOIMG = {arvel:'assets/bg/arbol_dia.jpg'};
+const BIOS = [
+  ['ocelote','Leoceloh','El hermano menor de los Félide','Rebelde, lo cuestiona todo y no se conforma con la vida que le dicen que “debe vivir”. Intrépido, comete muchos errores y de cada uno saca una lección. Caleb lo mandó con Kasper, y ahora aprende caminando y debatiendo.'],
+  ['leon','Aryeh','El mayor de la tercera generación Félide','Mantiene la granja familiar, hace siempre lo correcto y fue el consentido de Caleb. Nunca duda de lo que dicen los mayores. Es amable, pero se desespera con las oportunidades que desperdicia su hermano.'],
+  ['abuelo','Abuelo Rubram','Patriarca de la familia Félide','Con casi cien años se pregunta si no pudo hacer algo más que trabajar. Siente nostalgia de algo que le faltó, sin saber qué, y piensa en las elecciones de sus dos nietos.'],
+  ['leon_padre','Papá Félide','Segunda generación Félide','Padre de Aryeh y Leoceloh. Falta definir su nombre y su personalidad.'],
+  ['encapuchado','Maestro Caleb','Director de la escuela elemental','Muy tradicional: enseña lo de siempre, no le gusta la filosofía y apenas la literatura. Guarda el conocimiento avanzado para quienes mantendrán el orden de Xylona. Odia a los alumnos que lo cuestionan.'],
+  ['hippie','Maestro Kasper','Mago secreto y filósofo','Taciturno, tranquilo y solitario. Finge ignorancia para que Leoceloh descubra que lo que creía saber estaba sesgado. Aprendió magia experimentando por su cuenta, y por eso en la escuela no le creen.'],
+  ['lechuza','Lunyx','La bruja del bosque','Poderosísima, irónica y de humor ácido. Se burla de las ideas y los rituales del pueblo, no de las personas. Cambia de colores y de ánimo, de la luz a la sombra. Es quien permite el acceso a Árvel.'],
+  ['arvel','Árvel','El Árbol Sabio','En Xylona es un mito que este gran árbol con rostro habla con las personas de corazón noble. Sabe cosas de tiempos incalculables, pero no las enseña directamente: plantea preguntas, con sentido común y lógica, para que cada quien descubra por sí mismo. Quien se acerca se lleva un ejercicio de razonamiento para su vida.'],
+  ['nirelle','Nirelle','El espíritu del bosque','Un ser de pura luz que se aparece, a veces, a quienes están dispuestos a aprender, y ayuda a quienes pueden transformarse y ver más lejos de lo que perciben los ojos.']
+];
+const AXIS = [['encapuchado',4,'Caleb'],['leon',16,'Aryeh'],['gordo',30,'El pueblo'],['abuelo',48,'Rubram'],['ocelote',72,'Leoceloh'],['hippie',86,'Kasper'],['lechuza',96,'Lunyx']];
+const RELS = [
+  ['Rubram','es abuelo de','Aryeh y Leoceloh'],['Papá Félide','es padre de','Aryeh y Leoceloh'],['A Leoceloh','le gusta','la Coneja'],['Aryeh','es el alumno favorito de','Caleb'],['Caleb','mandó a Leoceloh con','Kasper'],
+  ['Kasper','enseña caminando a','Leoceloh'],['Kasper','es amigo de','Lunyx'],['Lunyx','abre el camino a','Árvel, el Árbol Sabio'],['Árvel','habla solo con','los de corazón noble'],['Nirelle','se aparece a','quienes están dispuestos a aprender']];
+const QS = [
+  '¿Te funcionan los nombres y el tono de las costumbres? Marca las que sobran, las que cambiarías y las que faltan.',
+  '¿Qué pasa en el pasaje de la escuela elemental? ¿Leoceloh llega a su Ratificación, o algo la interrumpe?',
+  '¿El orden de los pasajes 3 a 6 te sirve, o ya tienes otros pensados?'];
+const MYST = ['El nombre de Papá Félide','El nombre de la Coneja, y si corresponde a Leoceloh','Quiénes son de verdad los personajes que acompañan','Por qué Kasper y Lunyx se entienden','De dónde viene la magia de Xylona'];
+const TONE = [
+  ['Para quién','Adolescentes y adultos. Cada uno lee una capa distinta: aventura y humor para unos, espejo incómodo para otros.'],
+  ['Cómo se cuenta','Sátira y humor negro hacia tradiciones, dichos y costumbres que nadie cuestiona: se siguen porque “así se hace”.'],
+  ['La magia','Es lo especial del mundo, y aun así la usan para lo de siempre. Son magos con vidas aburridas: ahí está el chiste.'],
+  ['Regla de oro','La crítica se sugiere, nunca se nombra. El público debe reconocer sus propias costumbres sin que la historia le diga a qué se parecen.']];
+const CUSTOMS = [
+  ['Nacer','El Estornudo del Nombre','Al recién nacido le hacen cosquillas en la nariz con una pluma de lechuza hasta que estornuda. El estornudo significa que acepta su nombre y el oficio que tendrá toda su vida. Si no estornuda, se insiste. Ha habido ceremonias de nueve horas.','¿Y si el bebé solo tenía polvo en la nariz?'],
+  ['Nacer','La herramienta de cuna','En el mismo acto, el bebé recibe la herramienta de su oficio: una escoba, un cucharón, una regla. Nadie ha devuelto una jamás. Bueno, una vez, pero de eso no se habla.','¿Quién decidió lo que voy a ser antes de que yo supiera hablar?'],
+  ['Crecer','La Polilla de los Bigotes','Cuando a un cachorro se le cae su primer bigote, lo deja bajo la almohada y en la noche la Polilla se lo cambia por un botón de cobre. Nadie la ha visto. Tiene, según cuentas de Leoceloh, unos cuatro millones de bigotes.','¿Para qué quiere una polilla tantos bigotes? ¿Y de dónde saca tantos botones?'],
+  ['Crecer','Las orejas largas','Si preguntas “¿por qué?” más de tres veces en un día, te crecen las orejas. Por eso, dicen, los conejos tienen las orejas que tienen: sus abuelos preguntaron demasiado.','Entonces, ¿los conejos son los más sabios del pueblo?'],
+  ['Crecer','La Ratificación','A los doce años, cada joven confirma ante el pueblo, por su propia voluntad, lo que otros decidieron por él cuando estornudó de bebé. Es completamente libre. El que no lo hace no come pastel ni vuelve a ser invitado a nada.','Si solo hay una respuesta permitida, ¿eso es elegir?'],
+  ['Crecer','La corbata del juicio','Al cumplir quince, los varones Félide reciben su corbata “para que la cabeza no se les escape”. Aryeh la usa hasta para dormir.','¿No es una correa con mejor reputación?'],
+  ['Aprender','El saber sentado','En la escuela elemental el conocimiento entra sentado: lo que se aprende de pie, caminando o preguntando no cuenta. Por eso las clases del maestro Kasper, oficialmente, no existen.','Si camino y entiendo, ¿no entendí?'],
+  ['Aprender','La lección heredada','Cada generación copia la misma lección, en el mismo cuaderno, con la misma letra. Las manchas de comida del bisabuelo se consideran parte del texto.','¿Y si la lección estaba mal desde el principio?'],
+  ['Aprender','La Silla del Quizás','La silla más vieja del aula, reservada para quien contradice al maestro. Tiene el nombre de Leoceloh tallado once veces.','¿Por qué el que pregunta se sienta aparte, y no la pregunta en el centro?'],
+  ['Celebrar','La Noche del Hollín','En la noche más fría del año, el Abuelo Hollín entra por las chimeneas y deja regalos a los cachorros que obedecieron todo el año. Lo sabe todo y lo anota todo. Es muy gordo; las chimeneas son muy angostas. Caleb dice que es magia. Caleb también dice que la magia no se crea.','¿Cómo visita todas las casas en una noche? Hice cuentas: no da.'],
+  ['Celebrar','El Pan del Tropiezo','El primer día del año se reparte un pan redondo con una figurita de madera escondida. A quien le toca, casi se rompe un diente y además paga la siguiente fiesta. Todos comen despacio rezando que no les toque: es la única suerte que nadie quiere.','¿Celebramos que a alguien le va mal?'],
+  ['Celebrar','El Día del Nabo','Una vez al año solo se come nabo, porque hace siglos hubo una hambruna en que no había otra cosa. A nadie le gusta el nabo. Se celebra la escasez comiendo exactamente lo mismo que en la escasez.','¿No sería mejor celebrar que ya no tenemos hambre?'],
+  ['Amar','La Pedida de Pata','Para casarse, el pretendiente pide “la pata” de la novia a sus padres, con un costal de semillas. Padres y pretendiente negocian. La novia espera afuera; a ella no se le pregunta, porque ya se sabe.','¿Me caso con ella o con sus papás?'],
+  ['Amar','El Nudo de Colas','En la boda se atan las colas de los novios con un listón, y caminan así el resto del día. Para desatarlo en el futuro hacen falta las firmas de siete vecinos. Los que no tienen cola usan una prestada.','Si se quieren, ¿para qué el nudo? Y si no, ¿para qué las firmas?'],
+  ['Trascender','El Muro de las Huellas','Cada familia estampa las patas de sus hijos en el muro de la plaza. A las familias sin hijos se les deja un hueco gris, para que no se olvide que no dejaron nada. Nadie recuerda qué hizo tu tatarabuelo, pero ahí está su pata.','¿Un legado es una huella en la pared, o algo que se hizo?'],
+  ['Trascender','La Copa y la Raíz','Quien obedece toda su vida sube al morir a La Copa, a descansar para siempre entre las hojas, sin hacer nada, con todos sus parientes. Quien cuestiona baja a La Raíz, oscura y fría. Lunyx dice que en La Raíz está toda la gente interesante.','Si La Copa es descansar sin hacer nada para siempre… ¿por qué es el premio?'],
+  ['Todos los días','La Asamblea del Eco','Cada séptimo día todo el pueblo se reúne a escuchar la misma lectura en xylonés antiguo, que nadie entiende. Se repite en coro la última palabra de cada frase. Lo importante no es entender: es que te vean ahí.','Si nadie entiende, ¿a quién le hablamos?'],
+  ['Todos los días','El Espejo de las Siete','Cada casa tiene un espejo encantado que a las siete en punto muestra las noticias del musgo y la novela “Los amores de la ardilla viuda”, que lleva trescientos años al aire. A esa hora se calla todo el pueblo.','¿Por qué lo que pasa en el espejo importa más que lo que pasa en la mesa?'],
+  ['Todos los días','Robles o Sauces','En el juego de la pelota de musgo cada familia le va al mismo equipo por generaciones. Los Félide son Robles desde hace cinco. Los Robles llevan ochenta años sin ganar. Eso, dicen, es lealtad.','¿Le voy a un equipo, o a mi bisabuelo?'],
+  ['Todos los días','La vela de cada año','Se enciende para pedir que nada cambie. Y funciona de maravilla.','¿Y si algo debería cambiar?'],
+  ['Todos los días','El hechizo a la izquierda','Todo encantamiento se dice girando a la izquierda. Nadie recuerda por qué; a la derecha es de mala educación.','¿Alguien lo ha intentado a la derecha?'],
+  ['Todos los días','La plaza limpia','Se barre tres veces al día aunque ya esté limpia. Una vez alguien dejó de hacerlo y no pasó nada. Fue aterrador.','Si no pasa nada, ¿para quién barremos?']];
+const SAYINGS = ['El que pregunta mucho, poco barre.','Lo que se hereda no se pregunta.','El saber entra sentado.','Más vale nabo conocido que fruta por conocer.','Hijo de roble, Roble será.','En boca cerrada no entran dudas.'];
+const PASAJES = [
+  ['1','La familia Félide','Tuyo','La casa, el hastío de Leoceloh y las costumbres de todos los días: el Muro de las Huellas, la corbata de Aryeh, el Espejo de las Siete, los Robles.'],
+  ['2','La escuela elemental','Tuyo','Caleb, el saber sentado, la lección heredada, la Silla del Quizás. Se acerca la Ratificación de Leoceloh.'],
+  ['3','Las fechas','Propuesta','La Noche del Hollín y el Pan del Tropiezo. Leoceloh hace cuentas y le salen mal al Abuelo Hollín.'],
+  ['4','La Coneja','Propuesta','Una boda en el pueblo: la Pedida de Pata y el Nudo de Colas, vistos por alguien que empieza a enamorarse.'],
+  ['5','Caminar con Kasper','Propuesta','Aprender de pie. La Copa y la Raíz, a la orilla del río.'],
+  ['6','Lunyx y Árvel','Propuesta','La bruja abre el camino y el Árbol Sabio deja preguntas en lugar de respuestas.']];
+const FORMATS = [
+  ['Juego','Cada pasaje es un capítulo jugable: escenarios, conversaciones y una pregunta que resolver. El prototipo de la pestaña Juego es el pasaje 1, que empieza con la familia Félide.','En marcha'],
+  ['Libro ilustrado','Cada pasaje es un capítulo: fondos a doble página con los personajes encima y el texto del pasaje. Los fondos originales en Drive miden unos 3300 px de ancho, suficiente para una página impresa.','Falta el texto'],
+  ['Serie','Cada pasaje es un episodio. Los personajes ya vienen separados en piezas (cabeza, brazos, cuerpo, caras), justo lo que pide la animación de recortes.','Falta el guion']];
+
+const FILES = [
+['XyLONA.png','14RFepS-xQYK90uM5YON6YmGFegpTLMFn',0.3,'Logo'],['adentro.jpg','196lTx5Re4xw1NpcE29Oqrl2pLv1oMTVw',3.3,'Fondo: cocina'],['adentro.psd','1bFmx48qSyNzMwbLFFNBkS_f3-kMyJh9z',20.7,'Editable'],
+['arbol noche.jpg','12aWmAB7r6HfZPDrARdNWmHbT6w_XcEQ0',7.5,'Fondo: Árvel de noche'],['arbol nuevo.psd','12Bpi1B3fDIiJ6BTMwIEpOA-JObCoN1nU',38.7,'Editable'],['arbol nuevo2.jpg','1mOAQcH971_OSgDSsw56aLmkX6yOidxsN',8.0,'Fondo: Árvel de día'],['arbol nuevo_capas.psd','1L-EvU11ypz-k8YGVexzrxAJWONNphHr5',53.6,'Editable'],
+['bar.png','1GKRMtjBx3iD0yt_oUnqe3LFwId1V_TMK',5.6,'Fondo: taberna'],['bar.psd','13jwnsHyysaCDBm3YX671wzGUw5D0dG8-',25.0,'Editable'],['bosque dia.jpg','1eok8xBxoXRb3Zyw1He0bhzAjxCxpN--_',6.6,'Fondo: bosque'],['bosque noche.jpg','1xrDYDz_WShAToapbkRZqWz2CVj0F3_u6',5.5,'Fondo: bosque de noche'],
+['bruja2sheet.png','1F8wLVXqZMTyRyusJzsqY0316vw4SML2U',1.3,'Lunyx (luz y sombra)'],['casa.png','177KkOmXS4oFTsLLhnC2a1jtczi-VCnp-',10.6,'Fondo: casa'],['casa.psd','18u_98pa5n6IngUgRVM4UnMIIPN98m_ZP',41.2,'Editable'],['coneja2.png','1iNgeweYMstMJrjluvy9ZNqMuCgnZbSs7',1.2,'Coneja, le gusta a Leoceloh'],
+['cuarto.png','1qkSm0-WbboPdbUP-Jr9Qo_wk_FZGI8sG',10.4,'Fondo: cuarto'],['fuente.jpg','1M4n6irfoDGScaiarYuAuHTOP2kTcTlXS',3.9,'Fondo: pozo'],['fuente.psd','1C3APH-d1Ka_gAn3gBCjKfw5M7eAabd6f',26.4,'Editable'],['gavilan2.png','1mefDOCm_lh_goNlRpq0Lq_NIyP5yc6cN',0.7,'Gavilán (acompaña)'],
+['gordo.png','1h2meYhvfoyjpQt251aNzAGyqEVZp0C0p',0.9,'Conejo anciano (acompaña)'],['hippiesheet.png','1UffmTLPWljoLlalMmK7SiQqpSWxEPuIP',0.8,'Maestro Kasper'],['leon padre.png','1Ycy25ie4UtKOIduFrkPPFyiykhxAjc4Z',1.1,'Papá Félide'],['leonsheet.png','1T9cSymquIjDLrd6D2F_Qpw9xf83gdUru',1.4,'Aryeh'],
+['lizard.png','1dFF4feZt_GXuY18kplDelrfSaDGv3O95',0.8,'Lagarto (acompaña)'],['mago.png','1wYNOVxfy60NSnB3liNT6JnMHymi2r3Tv',1.1,'Gato del sombrero (acompaña)'],['mago sheet.png','1KZok1LotFtpft2bTrEKifg_PnAjF9qBV',1.0,'Maestro Caleb'],['ocelotesheet.png','1aXe8GRqyFD4Kop5eOnGFGdojCUHB7Pzt',1.0,'Leoceloh'],
+['pueblo 2.png','1EetaTyH9aBP1oWGCF6o5oK5BPlYOWBK1',6.6,'Fondo: pueblo'],['pueblo 2.psd','1jydxp675euBWbgXBR6r66eDZDq2lSC1o',27.7,'Editable'],['raton.png','1QSRH7W9Ae3N1gFOQuCvk93Jhgyfq_VUg',0.9,'Ratona (acompaña)'],['sabio2.png','1FsPVuP9Yp68JF31FHUDDa-Me58k6XSCP',1.3,'Gato de traje (acompaña)'],
+['sabiosheet.png','1USuyAwNEHPZeKc7iRl6X9_scqzXqPwQL',1.1,'Abuelo Rubram'],['salon2.png','1vqG8FEUHvzL-G8X59csT_YVJXh8klxbc',6.2,'Fondo: aula'],['salon2.psd','1gD5T6Ym3oUHHfu1Lp8YkmBBqe9DEC8bU',20.4,'Editable'],['scchool2.png','1y48ImHeCsrkaWmbvfw7uhMUtbJEfsNoR',7.4,'Fondo: escuela'],
+['toridio.png','1_1W8bs54DAFsxszlnHk9yVziGbURSry2',1.0,'Toridio (acompaña)'],['venado.jpg','1VB1byLb52h_AOpzKOUd-ilQYGI64JNnG',2.0,'Nirelle']];
+const SHEETS = [['xylona','Logo'],['bruja2sheet','Lunyx'],['ocelotesheet','Leoceloh'],['leonsheet','Aryeh'],['sabiosheet','Abuelo Rubram'],['mago_sheet','Maestro Caleb'],['hippiesheet','Maestro Kasper'],['coneja2','Coneja'],['gavilan2','Gavilán'],['gordo','Conejo anciano'],['leon_padre','Papá Félide'],['lizard','Lagarto'],['mago','Gato del sombrero'],['raton','Ratona'],['sabio2','Gato de traje'],['toridio','Toridio']];
+const ITEMS = {p1:['¿Quién creó la magia que usamos?','#f4c04e'],p2:['¿Vivir es solo trabajar?','#e48b5c'],p3:['¿Lo correcto es lo que nos dicen?','#8fe8ff']};
+const FACES = {leon:3,leon_padre:3,coneja:3,ocelote:3,gavilan:3,raton:3,lagarto:4,mago:2,encapuchado:5,sabio:3,abuelo:1};
+const PICS = {arvel:'assets/bg/arbol_noche.jpg',nirelle:'assets/venado.jpg'};
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* ---------- state ---------- */
+const KEY = 'xylona-proto-v2';
+let S;
+const fresh = () => ({scene:null, inv:[], f:{}, talked:{}});
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
+function load(d){
+  if (d && d.inv) return d;
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.inv) return s }catch(e){}
+  return fresh();
+}
+const has = k => S.inv.includes(k);
+function give(k){ if(!has(k)){ S.inv.push(k); toast('Nueva pregunta en tu cuaderno'); renderInv(); save() } }
+
+/* ---------- dialogue: lines are [who, face, text, choices] ---------- */
+const face = (id, n=0) => PICS[id] || (FACES[id] ? `assets/face/${id}_${Math.min(n, FACES[id]-1)}.png` : `assets/char/${id}.png`);
+let queue = [];
+function say(lines, done){ queue = lines.slice(); step(done) }
+function step(done){
+  const L = queue.shift();
+  if (!L){ $('dlg').classList.remove('on'); done && done(); return }
+  const [who, n, text, choices] = L;
+  const pic = $('dlg-pic');
+  $('dlg').classList.add('on');
+  pic.style.display = who ? '' : 'none';
+  if (who){ pic.style.backgroundImage = `url(${face(who, n)})`; pic.style.backgroundSize = PICS[who] ? 'cover' : 'contain' }
+  $('dlg-who').textContent = who ? NAMES[who] : '';
+  $('dlg-text').textContent = text;
+  const box = $('dlg-choices'); box.innerHTML = '';
+  if (choices){
+    choices.forEach(([label, fn]) => {
+      const b = document.createElement('button'); b.type='button'; b.textContent = label;
+      b.onclick = () => { queue = []; $('dlg').classList.remove('on'); fn() };
+      box.appendChild(b);
+    });
+  } else {
+    const b = document.createElement('button'); b.type='button'; b.className='next';
+    b.textContent = queue.length ? 'Siguiente' : 'Cerrar';
+    b.onclick = () => step(done); box.appendChild(b);
+  }
+  box.querySelector('button').focus({preventScroll:true});
+}
+let tt;
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),2600) }
+
+/* ---------- story (borrador) ---------- */
+const all3 = () => has('p1') && has('p2') && has('p3');
+function goal(){
+  const f = S.f;
+  if (f.fin) return '<b>Fin del prototipo.</b>';
+  if (f.noche) return '<b>Objetivo:</b> llega hasta Árvel, el Árbol Sabio.';
+  if (all3()) return '<b>Objetivo:</b> busca a la bruja Lunyx en lo profundo del bosque.';
+  if (f.kasper){
+    const miss = [['p2','el abuelo Rubram'],['p3','Aryeh']].filter(([k]) => !has(k)).map(x => x[1]);
+    return '<b>Objetivo:</b> encuentra tus propias preguntas. Habla con ' + miss.join(' y ') + '.';
+  }
+  if (f.caleb) return '<b>Objetivo:</b> busca al maestro Kasper junto al pozo del río.';
+  return '<b>Objetivo:</b> ve a la escuela elemental; la lección del maestro Caleb ya empezó.';
+}
+const T = {
+  abuelo(){
+    if (!S.f.kasper) return say([['abuelo',0,'Leoceloh, tu hermano salió a la granja antes del amanecer. Tú vas tarde a la escuela… otra vez.'],['abuelo',0,'Ya sabes lo que decimos: el que pregunta mucho, poco barre.'],['ocelote',1,'Yo no barro, abuelo.'],['abuelo',0,'Pues por eso.']]);
+    if (has('p2')) return say([['abuelo',0,'Anda, muchacho. Yo me quedo pensando.']]);
+    say([['ocelote',0,'Abuelo, ¿alguna vez quisiste hacer algo distinto?'],
+         ['abuelo',0,'Trabajé toda la vida, como mi padre y su padre. Ahora que descanso, siento que me faltó algo… y no sé qué.'],
+         ['abuelo',0,'Quizá nunca me pregunté si vivir era solo eso.']], () => { give('p2'); refresh() });
+  },
+  leon(){
+    if (!S.f.kasper) return say([['leon',1,'¿Todavía aquí? Yo ya alimenté a los animales y repasé la lección.'],['leon',0,'Y ponte bien la gorra. Mañana es la Asamblea del Eco y nos van a ver todos.'],['ocelote',1,'¿Y tu corbata no te aprieta?'],['leon',2,'La corbata es para que la cabeza no se escape. Tú deberías usar dos.']]);
+    if (has('p3')) return say([['leon',1,'Haz lo que quieras… pero no digas que no te avisé.']]);
+    say([['ocelote',1,'Aryeh, ¿nunca te has preguntado por qué hacemos todo como nos dicen?'],
+         ['leon',2,'Porque así se hace. Así me ha ido bien y así le ha ido bien a todos.'],
+         ['leon',1,'…Aunque, ahora que lo dices, nunca nadie me explicó por qué.']], () => { give('p3'); refresh() });
+  },
+  encapuchado(){
+    if (S.f.caleb) return say([['encapuchado',3,'Ya te dije adónde ir. Ese par se merecen mutuamente.']]);
+    say([['encapuchado',0,'Repasemos: el encantamiento para encender la vela se dice tres veces, girando a la izquierda.'],['encapuchado',1,'¿Por qué a la izquierda? Porque a la derecha es de mala educación. Siguiente.'],['encapuchado',0,'Y siéntense derechos. Recuerden: el saber entra sentado.'],['encapuchado',0,'Repitan conmigo: la magia de Xylona ya está completa. Se usa, no se crea. Y Árvel es un cuento para niños.'],
+         ['encapuchado',0,'¿Alguna duda? Espero que no.',[
+           ['Ninguna, maestro.', () => say([['encapuchado',1,'Bien. Aprende de tu hermano Aryeh.'],['ocelote',2,'(Pero si la magia ya está completa… ¿quién la hizo?)']])],
+           ['¿Y quién creó la magia que usamos?', () => say([
+             ['encapuchado',3,'¿Cómo dices?'],['ocelote',0,'Si alguien la creó una vez, ¿por qué nadie puede volver a hacerlo?'],
+             ['encapuchado',4,'¡A la Silla del Quizás! No… mejor, ¡fuera de mi aula! Ve con el maestro Kasper, que estará en el pozo del río, como siempre.']], () => { S.f.caleb = 1; give('p1'); refresh() })]
+         ]]]);
+  },
+  hippie(){
+    if (!S.f.caleb) return say([['hippie',0,'…'],[null,0,'El maestro Kasper mira el agua sin decir nada. Parece que no es momento de hablar.']]);
+    if (S.f.kasper) return say([['hippie',0,all3() ? 'Tres preguntas tuyas. Lunyx sabrá apreciarlas… a su manera.' : 'No le lleves respuestas a Lunyx; llévale preguntas. Y que sean tuyas, no prestadas.']]);
+    const loop = () => say([['hippie',0,'¿Y Caleb lo ha visto con sus propios ojos? ¿O también se lo contaron?'],['hippie',0,'Pregunto de nuevo, ¿existe Árvel?',choice()]]);
+    const choice = () => [
+      ['El maestro Caleb dice que no existe.', loop],
+      ['Todos en el pueblo dicen que es una leyenda.', loop],
+      ['No lo sé… pero quiero averiguarlo.', () => say([
+        ['hippie',0,'Esa es la primera respuesta honesta que oigo en semanas.'],
+        ['hippie',0,'Lunyx cuida el camino a Árvel, en lo profundo del bosque. No le lleves respuestas, Leoceloh: llévale preguntas tuyas.'],
+        ['hippie',0,'Ya tienes una. Busca las otras en casa; a veces están más cerca de lo que crees.']], () => { S.f.kasper = 1; refresh() })]];
+    say([['hippie',0,'Ah, Leoceloh. ¿Te volvieron a echar? Debes ser muy listo; yo nunca entendí las lecciones de Caleb.'],
+         ['ocelote',0,'Caleb dice que Árvel es un cuento para niños.'],
+         ['hippie',0,'Qué interesante. Entonces tú sabes si Árvel existe o no, ¿verdad?',choice()]]);
+  },
+  lechuza(){
+    if (!S.f.kasper) return say([['lechuza',0,'Ja. Otro cachorro que se perdió buscando aventuras. Vuelve a tu escuelita, donde todo tiene respuesta.']]);
+    if (!all3()) return say([['lechuza',0,'¿Vienes con las manos vacías? Qué original. Kasper ya te habrá dicho qué traer.']]);
+    const nope = t => () => say([['lechuza',0,t]]);
+    say([['lechuza',0,'En el pueblo encienden la misma vela cada año, para pedir que nada cambie. Y funciona de maravilla. Ja.'],['lechuza',0,'Y al que obedece toda la vida le prometen La Copa: descansar para siempre, sin hacer nada, con todos sus parientes. Y le llaman premio. Ja.'],
+         ['lechuza',0,'Dime, cachorro: ¿por qué debería abrirte el camino a Árvel?',[
+           ['Porque el maestro Caleb dice que es importante.', nope('Ja. Repetir lo que dicen otros es lo más fácil del mundo. Inténtalo de nuevo.')],
+           ['Porque soy un Félide.', nope('Ja. El apellido no piensa por ti. Inténtalo de nuevo.')],
+           ['Porque traigo preguntas que no sé responder.', () => say([
+             ['lechuza',0,'Ja.'],['lechuza',0,'…Por fin alguien que no viene a que le confirmen lo que ya cree.'],
+             [null,0,'Las plumas de Lunyx se oscurecen. La luz del bosque se apaga como si alguien soplara una vela.']], () => { S.f.noche = 1; go('bosque_noche') })]
+         ]]]);
+  },
+  bruja(){ say([['bruja',0,'El camino está abierto. Árvel no da respuestas, cachorro. Escucha de todos modos.']]) },
+  arvel(){
+    say([['ocelote',0,'¿Árvel? Dicen que es una leyenda… pero traigo tres preguntas.'],
+         ['arvel',0,'Tres preguntas y ninguna respuesta prestada. Bien. Empecemos por la primera: ¿quién creó la magia?'],
+         ['arvel',0,'Dime, ¿quién abrió el primer sendero de este bosque?'],
+         ['ocelote',1,'…Alguien que caminó por donde no había camino.'],
+         ['arvel',0,'Entonces ya sabes qué hace falta para crear. ¿Y tu abuelo? ¿Vivir es solo trabajar?'],
+         ['arvel',0,'Si yo solo diera madera, ¿para qué tendría hojas, sombra y nidos?'],
+         ['arvel',0,'Y la última: si dos maestros te enseñan cosas distintas, ¿cuál es lo correcto? ¿Y cómo lo decidirías tú?'],
+         ['ocelote',0,'Pensándolo yo… aunque me equivoque.'],
+         ['arvel',0,'Llévate esa respuesta como pregunta. No la cierres hoy.'],
+         [null,0,'Entre las raíces aparece una luz blanca. Tiene la forma de un venado.'],
+         ['nirelle',0,'Pocos llegan hasta aquí. Los que llegan dejan de ver solo con los ojos.']], () => { S.f.fin = 1; save(); render() });
+  },
+  gordo(){ say([['gordo',0,'Barro la plaza tres veces al día, como mi padre y su padre.'],['ocelote',1,'Pero si ya está limpia.'],['gordo',0,'Una vez dejé de barrerla y no pasó nada. Fue aterrador. Nunca más.']]) },
+  coneja(){
+    if (!S.f.kasper) return say([['coneja',1,'Hola, Leoceloh. ¿No deberías estar en clase?'],['ocelote',2,'Eh… sí. Digo, no. Digo… ya voy.']]);
+    say([['coneja',0,'Dicen que andas haciéndole preguntas raras a todo el mundo.'],['ocelote',0,'¿Y tú no tienes ninguna?'],
+         ['coneja',2,'…Una. ¿Por qué todos tenemos que ser iguales?'],['coneja',1,'Pero no le digas a nadie.']]);
+  },
+  toridio(){ say([['toridio',0,'Silencio, que ya van a dar las siete y empieza la ardilla viuda en el espejo.'],['toridio',0,'Aquí la leche se sirve como la servía mi abuelo. Ni más fría ni más caliente.'],['toridio',0,'Murió sirviéndola, ahí en esa esquina. Seguimos sin mover la mesa. Es tradición.']]) },
+  gavilan(){ say([['gavilan',0,'¿Robles o Sauces, muchacho? Ah, Félide: Robles, claro. Ochenta años sin ganar. Respeto.'],['gavilan',0,'Cada quien en su lugar, muchacho. Así funciona Xylona desde siempre.'],['gavilan',2,'El mío, casualmente, es arriba.']]) },
+  mago(){ say([['mago',0,'¿Este frasco? Hierve solo porque así lo encantaron hace cien años. ¿Cómo? Ni idea, ni hace falta saberlo.']]) },
+  sabio(){ say([['sabio',1,'Todos le temen a la bruja Lunyx… pero cuando pasa algo grave, todos corren a buscarla. Hasta Caleb.']]) },
+  raton(){ say([['raton',0,'Shh. Mi mamá dice que si preguntas “por qué” más de tres veces al día, te crecen las orejas.'],['raton',2,'Yo pregunté cuatro una vez. Mírame.'],['ocelote',1,'Entonces los conejos…'],['raton',0,'Sus abuelos preguntaron demasiado. Todo el mundo lo sabe.']]) },
+  lagarto(){ say([['lagarto',0,'Ya copié la lección tres veces. Es la misma que copió mi papá, en el mismo cuaderno.'],['lagarto',3,'Hasta tiene sus manchas de comida. Es una reliquia familiar.']]) },
+  leon_padre(){ say([['leon_padre',0,S.f.kasper ? 'Tu maestro Caleb mandó decir que otra vez lo interrumpiste. En esta familia cada quien cumple su parte, Leoceloh.' : 'Leoceloh, ¿otra vez tarde? Tu hermano ya terminó con los animales. Anda a la escuela.']]) }
+};
+
+/* layout: npcs [id, x%, bottom%, height%], exits [to, label, left%, top%], spots [key, label, x%, y%, size%] */
+const SCENES = {
+  cuarto:{exits:[['adentro','Bajar a la cocina',72,72]]},
+  adentro:{npcs:[['abuelo',70,3,64],['leon_padre',36,3,80]],exits:[['cuarto','Subir al cuarto',3,6],['casa','Salir',78,6]]},
+  casa:{npcs:[['leon',80,3,52]],exits:[['adentro','Entrar',38,70],['pueblo','Ir al pueblo',3,84]]},
+  pueblo:{npcs:[['gordo',22,2,48],['coneja',76,2,52]],exits:[['casa','A la granja',3,84],['bar','Taberna',2,40],['fuente','El pozo del río',40,84],['escuela','Escuela',80,40],['bosque_dia','Al bosque',72,6]]},
+  bar:{npcs:[['toridio',56,4,74],['sabio',15,2,86],['mago',84,2,82],['gavilan',35,2,66]],exits:[['pueblo','Salir a la plaza',3,6]]},
+  fuente:{npcs:[['hippie',78,2,46]],exits:[['pueblo','Volver al pueblo',3,6]]},
+  escuela:{exits:[['salon','Entrar al aula',55,70],['pueblo','Volver al pueblo',3,6]]},
+  salon:{npcs:[['encapuchado',50,2,60],['raton',18,2,56],['lagarto',84,2,60]],exits:[['escuela','Salir',3,6]]},
+  bosque_dia:{npcs:[['lechuza',74,4,58]],exits:[['pueblo','Volver al pueblo',3,84]]},
+  bosque_noche:{npcs:[['bruja',26,2,66]],exits:[['arbol_noche','Hacia Árvel',40,40]]},
+  arbol_noche:{spots:[['arvel','Árvel, el Árbol Sabio',35,60,26]],exits:[['bosque_noche','Retroceder',3,84]]}
+};
+function go(id){ S.scene = id; save(); render() }
+function refresh(){ $('goal').innerHTML = goal(); save() }
+
+/* ---------- render ---------- */
+function renderInv(){
+  $('inv').innerHTML = '<b>Cuaderno de preguntas:</b>' + (S.inv.length ? S.inv.map(k => `<span class="item"><i style="background:${ITEMS[k][1]}"></i>${esc(ITEMS[k][0])}</span>`).join('') : '<span class="empty">vacío</span>');
+}
+function render(){
+  const L = $('layer'), st = $('stage');
+  $('dlg').classList.remove('on');
+  renderInv(); refresh();
+  if (S.f.fin){
+    st.style.backgroundImage = 'url(assets/bg/arbol_noche.jpg)';
+    $('scene-name').textContent = 'Nirelle';
+    L.innerHTML = `<div class="end"><img class="v" src="assets/venado.jpg" alt="Nirelle, el espíritu del bosque"><h2>Nirelle, el espíritu del bosque</h2><p>Se aparece solo a quienes están dispuestos a aprender. Leoceloh vuelve a Xylona sin respuestas cerradas, pero sabiendo preguntar. En el pueblo, algunos ya empiezan a mirarlo raro. Fin del pasaje 1.</p><button class="big" type="button" id="again">Jugar otra vez</button></div>`;
+    $('again').onclick = restart; return;
+  }
+  if (!S.scene){
+    st.style.backgroundImage = 'url(assets/bg/pueblo.jpg)';
+    $('scene-name').textContent = 'Xylona';
+    L.innerHTML = `<div class="title"><img src="assets/logo.png" alt="Xylona"><p>En Xylona la magia se usa pero no se crea, y cada quien tiene su lugar desde que nace. Leoceloh, el menor de los Félide, no se conforma.</p><button class="big" type="button" id="start">Empezar</button><a class="ghost" href="#mundo">Conocer el mundo</a></div>`;
+    $('start').onclick = () => { go('cuarto'); say([['ocelote',2,'Otro día igual. Despertar, clase, granja, cenar, dormir. Mañana, lo mismo.'],['ocelote',1,'Somos magos, y la magia más emocionante de la casa es la que calienta la sopa.'],['ocelote',2,'La cama de Aryeh ya está hecha. Claro.'],['ocelote',0,'Mejor bajo antes de que el abuelo suba.']]) };
+    return;
+  }
+  const sc = SCENES[S.scene];
+  st.style.backgroundImage = `url(assets/bg/${S.scene}.jpg)`;
+  $('scene-name').textContent = BG[S.scene];
+  L.innerHTML =
+    (sc.spots||[]).map(([k,l,x,y,s]) => `<button class="spot" type="button" data-talk="${k}" style="left:${x-s/2}%;top:${y-s/2}%;width:${s}%;height:${s}%"><span>${esc(l)}</span></button>`).join('') +
+    (sc.npcs||[]).map(([id,x,b,h]) => `<button class="npc${S.talked[id]?'':' new'}" type="button" data-talk="${id}" style="left:${x}%;bottom:${b}%;height:${h}%" aria-label="Hablar con ${esc(NAMES[id])}"><img src="assets/char/${id}.png" alt=""><span>${esc(NAMES[id])}</span></button>`).join('') +
+    (sc.exits||[]).map(([to,l,x,y]) => `<button class="exit" type="button" data-go="${to}" style="left:${x}%;top:${y}%">${esc(l)}${ARROW}</button>`).join('');
+}
+$('layer').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || $('dlg').classList.contains('on')) return;
+  if (b.dataset.go) go(b.dataset.go);
+  else if (b.dataset.talk){ const k = b.dataset.talk; S.talked[k] = 1; b.classList.remove('new'); T[k](); save() }
+});
+function restart(){ S = fresh(); save(); render() }
+$('btn-restart').onclick = restart;
+
+/* ---------- mundo ---------- */
+const img = id => PICS[id] || `assets/char/${id}.png`;
+$('axis').innerHTML = `<div class="track"><span>Seguir el orden</span><span>Pensar por uno mismo</span></div>` +
+  AXIS.map(([id,x,n],i) => `<div class="pin" style="left:${x}%;--row:${i%2}"><img src="${img(id)}" alt=""><b>${esc(n)}</b></div>`).join('');
+$('bios').innerHTML = BIOS.map(([id,n,role,txt]) => `<article class="bio${PICS[id]?' nir':''}"><div class="art"><img loading="lazy" src="${BIOIMG[id]||img(id)}" alt="${esc(n)}">${id==='lechuza'?`<img loading="lazy" src="assets/char/bruja.png" alt="Lunyx en sombra">`:''}</div><div><h3>${esc(n)}</h3><small>${esc(role)}</small><p>${esc(txt)}</p></div></article>`).join('');
+$('rels').innerHTML = RELS.map(([a,v,b]) => `<div class="rel"><b>${esc(a)}</b><span>${esc(v)}</span><b>${esc(b)}</b></div>`).join('');
+$('unassigned').innerHTML = Object.keys(NAMES).filter(k => !CANON.includes(k) && !PICS[k]).map(k => `<div class="card"><div class="full"><img loading="lazy" src="assets/char/${k}.png" alt="${esc(NAMES[k])}"></div><b>${esc(NAMES[k])}</b><small>${esc(ROLE[k]||'Acompaña la historia')}</small></div>`).join('');
+$('qs').innerHTML = QS.map(q => `<li>${esc(q)}</li>`).join('');
+$('myst').innerHTML = MYST.map(q => `<li>${esc(q)}</li>`).join('');
+$('tone').innerHTML = TONE.map(([n,t]) => `<article class="fmt"><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`).join('');
+$('customs').innerHTML = [...new Set(CUSTOMS.map(c => c[0]))].map(g => `<h3 class="grp">${esc(g)}</h3><div class="cgrid">${CUSTOMS.filter(c => c[0]===g).map(([,n,t,q]) => `<div class="cus"><b>${esc(n)}</b><span>${esc(t)}</span><em>Leoceloh: “${esc(q)}”</em></div>`).join('')}</div>`).join('');
+$('sayings').innerHTML = SAYINGS.map(t => `<li>${esc(t)}</li>`).join('');
+$('pasajes').innerHTML = PASAJES.map(([n,t,who,d]) => `<li class="pas${who==='Tuyo'?' own':''}"><b>${n}</b><div><h3>${esc(t)}</h3><small>${who==='Tuyo'?'Definido por ti':'Propuesta mía'}</small><p>${esc(d)}</p></div></li>`).join('');
+$('formats').innerHTML = FORMATS.map(([n,t,st]) => `<article class="fmt"><h3>${esc(n)}</h3><p>${esc(t)}</p><small>${esc(st)}</small></article>`).join('');
+
+/* ---------- serie ---------- */
+const PILLARS = [
+  ['Preguntar no es faltarle el respeto a nadie','Un buen maestro provoca en vez de dictar. Kasper enseña caminando, finge no saber y deja que el alumno llegue solo. La filosofía se cuela en lo cotidiano: en la cocina, en la escuela, en la fila de la Asamblea.'],
+  ['Si no suena lógico, no lo compro','Leoceloh no ataca ninguna creencia: solo nota que no le cuadra. Prefiere vivir esta vida bien que esperar un premio después. Las respuestas del tipo “porque así es” no le alcanzan.'],
+  ['¿Quién eres sin lo que te dijeron que eres?','El nombre, el oficio, el equipo, la corbata: casi todo le llegó a Leoceloh antes de que pudiera opinar. Cada clip le quita una etiqueta a alguien, empezando por él mismo.'],
+  ['La inocencia es el arma','Leoceloh pregunta como adolescente, sin mala intención. Los adultos se quedan sin respuesta y el público se ríe de lo absurdo, no de las personas.'],
+  ['Cada clip esconde a un filósofo','Cada episodio lleva una idea de fondo que alguien pensó hace siglos. Nunca se revela: queda para quien la reconozca.'],
+  ['Para el que lo piensa y no lo dice','Mucha gente se ha hecho las mismas preguntas que Leoceloh y se las calla por el qué dirán. Cada clip le dice, sin decírselo: no eres el único.'],
+  ['El mensaje nunca se dice','Sin moraleja, sin conclusión, sin villanos. Sarcasmo, ironía y humor negro dejan la pregunta abierta; la respuesta la pone quien mira.']];
+const ANATOMY = [['0–2 s','Gancho','Una frase absurda dicha a cámara, también escrita en pantalla.',4],['2–15 s','Planteamiento','La costumbre de Xylona, contada como si fuera normal.',22],['15–40 s','La pregunta inocente','Leoceloh pregunta por qué. Los adultos se enredan.',42],['40–52 s','Remate','Un giro visual o una frase que se queda.',20],['52–60 s','Firma','“Yo solo pregunto.” y la pregunta para el público en pantalla.',12]];
+const CLIPS = [
+  [1,1,'Lo arruiné','Mi familia lleva cinco generaciones haciendo exactamente lo mismo. Hoy lo arruiné.','cuarto',50,'ocelote',
+   'Leoceloh se presenta a cámara: Xylona, los Félide, todos haciendo lo de siempre. Muestra la cama de Aryeh, ya hecha. “Y yo solo hice una pregunta.”',
+   'Corte a la familia entera mirándolo en silencio desde la mesa.','¿Qué haces tú solo porque en tu casa siempre se hizo?','Sócrates','Una vida sin examen no vale la pena vivirse.'],
+  [2,1,'Magos aburridos','Somos magos. Y usamos la magia para calentar sopa.','adentro',30,'ocelote',
+   'Recorrido por la casa: el hechizo para encender la vela (girando a la izquierda), la escoba encantada, el Espejo de las Siete. “Tenemos el poder de cambiar el mundo y lo usamos para que nada cambie.”',
+   'El abuelo, sin voltear: “Así ha sido siempre.” Leoceloh: “Por eso pregunto.”','¿Para qué usas tu “magia”?','Albert Camus','El absurdo: repetir la misma piedra cuesta arriba, todos los días.'],
+  [3,1,'El Estornudo','En mi pueblo, a los bebés les hacen cosquillas hasta que aceptan su destino.','casa',70,'ocelote',
+   'Explica el Estornudo del Nombre y la herramienta de cuna. Récord: nueve horas de cosquillas. Muestra su escoba de bebé.',
+   '“Yo estornudé por polvo. Llevo quince años barriendo por una alergia.”','¿Quién decidió lo que ibas a estudiar?','Jean-Paul Sartre','La existencia precede a la esencia: primero eres, después decides qué ser.'],
+  [4,1,'La corbata','Mi hermano duerme con corbata para que no se le escape la cabeza.','casa',80,'leon',
+   'Aryeh explica, muy serio. Leoceloh: “¿Alguna cabeza se ha escapado?” Aryeh: “No. Porque usamos corbata.”',
+   'Leoceloh mira a cámara. La lógica circular se queda flotando.','¿Qué te pones solo porque “así se viste”?','Diógenes','Vivir con lo necesario y reírse de las convenciones.'],
+  [5,1,'Casi cien años','Mi abuelo tiene casi cien años y acaba de darse cuenta de que le faltó algo.','adentro',72,'abuelo',
+   'Rubram cuenta que trabajó toda la vida. “¿Y qué te faltó, abuelo?” “No sé. Nunca tuve tiempo de preguntármelo.”',
+   'Silencio. Leoceloh deja la escoba a un lado.','Si tuvieras 99 años, ¿de qué te arrepentirías?','Séneca','La vida no es corta: la desperdiciamos.'],
+  [6,1,'Robles','Mi familia le va a un equipo que no gana desde hace ochenta años. Por lealtad.','pueblo',75,'leon_padre',
+   'Papá Félide le pinta la cara con los colores de los Robles: “Hijo de roble, Roble será.” Leoceloh: “¿Y si me gustan los Sauces?”',
+   'Silencio dramático. Al fondo, el abuelo se desmaya.','¿Le vas a tu equipo o a tu familia?','Montaigne','La costumbre es una maestra violenta y traicionera.'],
+  [7,1,'La Polilla','Hay una polilla con cuatro millones de bigotes y nadie se pregunta para qué.','cuarto',30,'ocelote',
+   'Leoceloh hace cuentas en la pared: bigotes por cachorro, cachorros por año, años de tradición. ¿Dónde los guarda? ¿De dónde salen los botones?',
+   'Plano final: el saco de Papá Félide, sin un solo botón.','¿Qué te creíste de niño sin preguntar?','David Hume','Una creencia sabia se ajusta a la evidencia.'],
+  [8,2,'Orejas largas','En mi escuela, si preguntas “¿por qué?” cuatro veces, te crecen las orejas.','salon',20,'raton',
+   'La Ratona lo jura. Leoceloh: “¿Por eso los conejos…?” Voltea: la Coneja lo está escuchando. Se enreda.',
+   '“…Entonces los conejos son los más sabios del pueblo.” La Coneja sonríe.','¿Qué te dijeron de niño para que no preguntaras?','Immanuel Kant','¡Atrévete a saber! Ten el valor de usar tu propio entendimiento.'],
+  [9,2,'La Silla del Quizás','Tengo mi nombre tallado once veces en la silla de castigo. Por preguntar.','salon',50,'encapuchado',
+   'Caleb repasa el hechizo a la izquierda. “¿Por qué?” “Porque a la derecha es de mala educación.” “¿Y quién lo decidió?” “¡A la Silla!”',
+   'Bajo los once nombres de Leoceloh hay otro, muy viejo: Kasper.','¿Te castigaron alguna vez por preguntar?','Sócrates','Lo condenaron por hacer preguntas a los jóvenes.'],
+  [10,2,'El saber sentado','Mi maestro dice que el saber entra sentado. Mi otro maestro no se sienta nunca.','fuente',35,'hippie',
+   'Kasper camina por el río y finge no entender nada. Leoceloh, para explicárselo, termina entendiéndolo él.',
+   '“Acabo de enseñarle algo a mi maestro… ¿o me lo enseñó él?”','¿Dónde aprendiste lo más importante de tu vida?','Aristóteles','Su escuela, los peripatéticos, enseñaba caminando.'],
+  [11,2,'La Ratificación','A los doce años, en mi pueblo eliges libremente. Solo hay una respuesta permitida.','escuela',50,'encapuchado',
+   'Ensayo con Caleb. “¿Y si digo que no?” “Puedes. Pero no hay pastel. Nunca más. Para nadie de tu familia.”',
+   'Leoceloh a cámara: “Mi Ratificación es mañana.”','¿Elegiste lo que crees, o te lo eligieron?','Rousseau','El ser humano nace libre, y en todas partes está encadenado.'],
+  [12,2,'La Copa','Si obedeces toda la vida, el premio es descansar sin hacer nada para siempre. ¿Ese es el premio?','bosque_dia',62,'lechuza',
+   'Leoceloh sale del pueblo pensando en La Copa. Entre los árboles, una lechuza blanca se ríe: “Ja. En La Raíz está toda la gente interesante.”',
+   '“¿Quién eres tú?” La lechuza ya no está. Fin de temporada.','¿Vives para el premio o para hoy?','Epicuro','Donde está la muerte, yo no estoy; donde estoy yo, no está la muerte.']];
+const HOOKRULES = [
+  ['Empieza en lo absurdo','La primera frase dice algo imposible como si fuera normal.'],
+  ['Cara y texto en el segundo uno','Leoceloh en primer plano y la frase escrita grande. Sin logo ni intro.'],
+  ['Nunca más de doce palabras','Si el gancho no cabe en un respiro, no es gancho.'],
+  ['Promete un giro','“Hoy lo arruiné”, “por lealtad”, “por preguntar”: el público se queda a ver qué pasó.'],
+  ['Termina con “Yo solo pregunto.”','La firma de Leoceloh en cada clip: inocente, seca, fácil de repetir. Después, en pantalla, la pregunta para el público.'],
+  ['Nunca des la respuesta','Si Leoceloh concluye, el público deja de pensar. El clip se corta justo cuando la pregunta duele.'],
+  ['Nadie es el malo','Caleb, Aryeh y Papá Félide también son víctimas de la costumbre. Se ríe de la idea, nunca de quien la sigue.'],
+  ['Que dé ganas de mandarlo','Para quien no se anima a decirlo, compartir el clip es su forma de decirlo. Un buen remate se manda con un “esto”.']];
+const PLAN = [
+  ['Semana 1','Clips 1, 2 y 3','Presentar a Leoceloh y el tono'],
+  ['Semana 2','Clips 4, 5 y 6','La familia Félide completa'],
+  ['Semana 3','Clips 7, 8 y 9','Cierre del pasaje 1 y entrada a la escuela'],
+  ['Semana 4','Clips 10, 11 y 12','Kasper, la Ratificación y Lunyx'],
+  ['Después','Episodios horizontales','Un episodio por pasaje para YouTube, con los clips unidos y escenas nuevas']];
+const SQS = [
+  '¿Te gusta el tono del piloto? Dime qué cambiarías: ritmo, chistes, encuadres, música.',
+  '¿Te convence el perfil de voz de Leoceloh? Para el clip real hace falta grabar la voz: un actor, tú mismo para probar, o una voz sintética de calidad.',
+  '¿Sigo con el clip 2 (“Somos magos. Y usamos la magia para calentar sopa.”) o prefieres pulir este primero?'];
+const DECISIONS = [['Voz','Elegida para el personaje: perfil abajo.'],['Animación','La hace Claude, por recortes.'],['Filósofos','Nunca se revelan.']];
+const VOICES = [
+  ['ocelote','Leoceloh','La voz de la serie','Adolescente de 15 o 16 años con la voz recién cambiando. Español mexicano natural, sin caricatura. Seco y sarcástico, sin enojo: la curiosidad es genuina. Rápido al plantear, pausa larga antes del remate, nunca grita. Mejor un actor joven mayor de edad que suene de 15.'],
+  ['encapuchado','Maestro Caleb','Solemne','Grave, lento y ceremonioso, aunque diga algo absurdo. Cuanto más serio, más risa.'],
+  ['hippie','Maestro Kasper','Casi un susurro','Calmado, con pausas largas. Responde con preguntas. Parece distraído; nunca lo está.'],
+  ['lechuza','Lunyx','Seca','Voz baja y cortante. Su risa es una sola sílaba: “Ja.” Poco tolerante, nunca cruel.'],
+  ['leon','Aryeh','El buen alumno','Clara, segura y bien articulada. Dice lo correcto con convicción total, y por eso suena gracioso.'],
+  ['abuelo','Abuelo Rubram','Cálida','Vieja, lenta, con humor. Cuando se pone nostálgico, baja el volumen.']];
+const CASTING = ['Mi familia lleva cinco generaciones haciendo exactamente lo mismo. Hoy lo arruiné.','Somos magos. Y usamos la magia para calentar sopa.','¿Alguna cabeza se ha escapado alguna vez? … No, claro. Por la corbata. Yo solo pregunto.'];
+const ANIM = [
+  ['Ya dibujado','Leoceloh: ocho bocas, párpados medio cerrados y cerrados, cabeza separada del cuerpo y brazos en dos piezas. Aryeh, Papá Félide y el Abuelo: bocas y parpadeo.'],
+  ['Falta dibujar','Bocas y párpados de Caleb, Kasper y Lunyx para los clips de la escuela; brazos articulados para Aryeh y Papá Félide si necesitan gesticular.'],
+  ['Cómo se hace un clip','Guion con tiempos (quién habla, qué pose, dónde va la cámara), luego el motor dibuja cada cuadro, sincroniza las bocas y exporta los dos formatos a la vez.'],
+  ['Cuando haya voz real','Se graba cada frase, se marcan sus tiempos y las bocas siguen la grabación. El resto del clip no cambia.']];
+
+const vert = (bg, x, ch, hook) => `<div class="vert" style="background-image:url(assets/bg/${bg}.jpg);background-position:${x}% center"><b>${esc(hook)}</b><img loading="lazy" src="assets/char/${ch}.png" alt=""></div>`;
+$('pillars').innerHTML = PILLARS.map(([t,d]) => `<article class="fmt"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+$('anatomy').innerHTML = ANATOMY.map(([t,n,d,w]) => `<div class="seg" style="flex:${w} 1 0"><small>${esc(t)}</small><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
+$('hookrules').innerHTML = HOOKRULES.map(([t,d]) => `<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('');
+$('clips').innerHTML = CLIPS.map(([n,p,t,hook,bg,x,ch,beats,remate,q,phil,idea]) => `<article class="clip">${vert(bg,x,ch,hook)}<div class="cinfo"><small>Clip ${n} · Pasaje ${p}</small><h3>${esc(t)}</h3><p class="hook">“${esc(hook)}”</p><dl><dt>Qué pasa</dt><dd>${esc(beats)}</dd><dt>Remate</dt><dd>${esc(remate)}</dd><dt>Pregunta al público</dt><dd class="q">${esc(q)}</dd><dt>Filósofo escondido (solo para el equipo, nunca se publica)</dt><dd><b>${esc(phil)}</b>: ${esc(idea)}</dd></dl></div></article>`).join('');
+$('plan').innerHTML = PLAN.map(([w,c,d]) => `<div class="rel"><b>${esc(w)}</b><span>${esc(c)}</span><b>${esc(d)}</b></div>`).join('');
+$('sqs').innerHTML = SQS.map(q => `<li>${esc(q)}</li>`).join('');
+$('decisions').innerHTML = DECISIONS.map(([t,d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('');
+$('voices').innerHTML = VOICES.map(([id,n,tag,d]) => `<article class="bio"><div class="art"><img loading="lazy" src="assets/char/${id}.png" alt="${esc(n)}"></div><div><h3>${esc(n)}</h3><small>${esc(tag)}</small><p>${esc(d)}</p></div></article>`).join('');
+$('casting').innerHTML = CASTING.map(t => `<li>“${esc(t)}”</li>`).join('');
+$('anim').innerHTML = ANIM.map(([t,d]) => `<article class="fmt"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+$('fmt-v').innerHTML = vert('pueblo',62,'ocelote','En mi pueblo, preguntar “¿por qué?” es casi un delito.');
+$('fmt-h').innerHTML = `<div class="hor" style="background-image:url(assets/bg/pueblo.jpg)"><img src="assets/char/ocelote.png" alt="" style="left:30%"><img src="assets/char/leon_padre.png" alt="" style="left:70%"><b>Pasaje 1 · La familia Félide</b></div>`;
+
+/* ---------- catalog ---------- */
+function catalog(chars){
+  const keys = Object.keys(chars);
+  const nFaces = keys.reduce((a,k) => a + chars[k].faces.length, 0);
+  $('stats').innerHTML = [[FILES.length,'archivos en Drive'],[12,'fondos'],[keys.length,'personajes'],[nFaces,'caras de expresión']].map(([n,l]) => `<div><b>${n}</b>${l}</div>`).join('');
+  $('cat-bg').innerHTML = Object.entries(BG).map(([k,n]) => `<figure><img loading="lazy" src="assets/bg/${k}.jpg" alt="${esc(n)}"><figcaption><b>${esc(n)}</b>${k}.jpg</figcaption></figure>`).join('');
+  const order = [...CANON, ...keys.filter(k => !CANON.includes(k))];
+  $('cat-chars').innerHTML = order.map(k => `<div class="card"><div class="full"><img loading="lazy" src="assets/char/${k}.png" alt="${esc(NAMES[k])}"></div><b>${esc(NAMES[k])}</b><small>${CANON.includes(k) ? 'Con ficha' : (ROLE[k]||'Acompaña la historia')}</small>${chars[k].faces.length ? `<div class="faces">${chars[k].faces.map(f => `<img loading="lazy" src="assets/${f}" alt="">`).join('')}</div>` : ''}</div>`).join('');
+  $('cat-misc').innerHTML = `<figure><img loading="lazy" src="assets/venado.jpg" alt="Nirelle"><figcaption><b>Nirelle, el espíritu del bosque</b>venado.jpg</figcaption></figure><figure style="background:#e9ece6"><img loading="lazy" src="assets/logo.png" alt="Logo de Xylona" style="padding:30px;object-fit:contain"><figcaption style="background:var(--panel)"><b>Logo</b>XyLONA.png</figcaption></figure>`;
+  $('cat-sheets').innerHTML = SHEETS.map(([k,n]) => `<figure><img loading="lazy" src="assets/sheets/${k}.webp" alt="${esc(n)}"><figcaption><b>${esc(n)}</b>${k}.png</figcaption></figure>`).join('');
+  $('cat-files').innerHTML = FILES.map(([n,id,mb,use]) => `<tr><td><a href="https://drive.google.com/file/d/${id}/view">${esc(n)}</a></td><td>${esc(n.split('.').pop().toUpperCase())}</td><td>${mb.toFixed(1)} MB</td><td>${esc(use)}</td></tr>`).join('');
+}
+
+/* ---------- routing ---------- */
+const VIEWS = ['juego','serie','mundo','catalogo'];
+function route(){
+  const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : 'juego';
+  for (const id of VIEWS){
+    $(id).classList.toggle('on', id === v);
+    if (id === v) $('nav-'+id).setAttribute('aria-current','page'); else $('nav-'+id).removeAttribute('aria-current');
+  }
+}
+addEventListener('hashchange', () => { route(); scrollTo(0,0) });
+
+function start(d){
+  S = load(d);
+  window.claude?.hot?.snapshot?.(() => S);
+  route(); render();
+  fetch('assets/chars.json').then(r => r.json()).then(catalog).catch(() => {});
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
