@@ -93,7 +93,7 @@ Formato: **35 segundos**, cinco tiempos (gancho, planteamiento, pregunta, costo,
 | 11 | El Día del Nabo | Hoy solo comemos nabo. Y por primera vez entendí por qué. | Pierde: la costumbre tenía razón. |
 | 12 | La víspera | Mañana elijo libremente. Solo hay una respuesta permitida. | Todo lo anterior. Final abierto. |
 
-Los guiones completos, con tiempos, son el siguiente paso.
+Los guiones completos, con tiempos, están en [`guiones_temporada1.md`](guiones_temporada1.md).
 
 ## Episodio de YouTube (después de los clips)
 
