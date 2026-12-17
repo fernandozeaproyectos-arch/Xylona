@@ -1,7 +1,7 @@
 {
  "leon": {
   "src": "char/leon.png",
-  "w": 514,
+  "w": 529,
   "h": 1000,
   "faces": [
    "face/leon_0.png",
@@ -11,7 +11,7 @@
  },
  "leon_padre": {
   "src": "char/leon_padre.png",
-  "w": 356,
+  "w": 365,
   "h": 1000,
   "faces": [
    "face/leon_padre_0.png",
@@ -65,7 +65,7 @@
  },
  "gavilan": {
   "src": "char/gavilan.png",
-  "w": 598,
+  "w": 510,
   "h": 1000,
   "faces": [
    "face/gavilan_0.png",
@@ -75,7 +75,7 @@
  },
  "raton": {
   "src": "char/raton.png",
-  "w": 533,
+  "w": 565,
   "h": 1000,
   "faces": [
    "face/raton_0.png",
@@ -96,7 +96,7 @@
  },
  "mago": {
   "src": "char/mago.png",
-  "w": 343,
+  "w": 346,
   "h": 1000,
   "faces": [
    "face/mago_0.png",
@@ -127,7 +127,7 @@
  },
  "abuelo": {
   "src": "char/abuelo.png",
-  "w": 637,
+  "w": 681,
   "h": 1000,
   "faces": [
    "face/abuelo_0.png"
@@ -135,7 +135,7 @@
  },
  "toridio": {
   "src": "char/toridio.png",
-  "w": 457,
+  "w": 404,
   "h": 1000,
   "faces": []
  }
