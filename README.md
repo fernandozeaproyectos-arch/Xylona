@@ -1,5 +1,7 @@
 # Xylona
 
+Se pronuncia **«Shilona»**.
+
 Aventura narrativa de apuntar y hacer clic, con fondos pintados a mano y personajes animales.
 El jugador recorre un pueblo, un bar, una escuela y un bosque, habla con sus maestros y su familia,
 reúne preguntas y llega hasta un árbol sabio.

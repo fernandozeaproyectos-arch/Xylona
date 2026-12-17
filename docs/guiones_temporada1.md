@@ -38,6 +38,8 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 
 **Nombres.** En subtítulos y títulos siempre **Celóh**, con tilde. En hashtags y usuarios, `celoh`.
 
+**Pronunciación.** Xylona se dice **«Shilona»**; Celóh, **«Celój»**.
+
 ---
 
 ## Clip 1 · Lo arruiné
@@ -47,7 +49,7 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
 | 0–2 | Celóh, primer plano, frente a su plato. | CELÓH (a cámara): «Ya casi es mi Ratificación. Hoy lo arruiné.» |
-| 2–10 | La mesa. Ferrán de pie lee un pergamino con sello. Aryeh y el abuelo sonríen. | CELÓH (voz en off): «En mi pueblo, a los dieciséis aceptas el oficio que te tocó de bebé.» FERRÁN (orgulloso): «"Celóh Félide se ratificará barrendero, como dictó su estornudo."» Todos aplauden. |
+| 2–10 | La mesa. Ferrán de pie lee un pergamino con sello. Aryeh y el abuelo sonríen. | CELÓH (voz en off): «En Xylona, a los dieciséis aceptas el oficio que te tocó de bebé.» FERRÁN (orgulloso): «"Celóh Félide se ratificará barrendero, como dictó su estornudo."» Todos aplauden. |
 | 10–25 | Celóh sonríe, de buena fe. El aplauso se corta. La arena de la Ampolleta del abuelo se detiene en el aire. Ferrán y el abuelo se miran un instante. | CELÓH: «Gracias. Oye, pa… ¿y si no quiero barrer?» Silencio total. ARYEH (susurro): «Celóh…» FERRÁN: «Nadie ha dicho que no. Nunca.» CELÓH: «¿Nadie? ¿Ni una vez?» |
 | 25–31 | Ferrán enrolla el pergamino y se va. La arena vuelve a caer, de golpe. | FERRÁN: «Esa pregunta nos va a costar.» |
 | 31–35 | El mundo se congela. Celóh a cámara. | CELÓH: «Yo solo pregunto.» |

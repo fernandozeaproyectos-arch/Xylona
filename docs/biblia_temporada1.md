@@ -1,5 +1,7 @@
 # Xylona · Biblia de la temporada 1
 
+**Pronunciación:** Xylona se dice **«Shilona»**; Celóh se dice **«Celój»**.
+
 Documento de trabajo. Todo lo marcado como *provisional* se puede cambiar.
 
 ## Decisiones tomadas
