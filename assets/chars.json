@@ -1,7 +1,7 @@
 {
  "leon": {
   "src": "char/leon.png",
-  "w": 529,
+  "w": 533,
   "h": 1000,
   "faces": [
    "face/leon_0.png",
@@ -11,7 +11,7 @@
  },
  "leon_padre": {
   "src": "char/leon_padre.png",
-  "w": 365,
+  "w": 370,
   "h": 1000,
   "faces": [
    "face/leon_padre_0.png",
@@ -21,7 +21,7 @@
  },
  "coneja": {
   "src": "char/coneja.png",
-  "w": 254,
+  "w": 260,
   "h": 1000,
   "faces": [
    "face/coneja_0.png",
@@ -31,7 +31,7 @@
  },
  "ocelote": {
   "src": "char/ocelote.png",
-  "w": 485,
+  "w": 488,
   "h": 1000,
   "faces": [
    "face/ocelote_0.png",
@@ -41,31 +41,31 @@
  },
  "hippie": {
   "src": "char/hippie.png",
-  "w": 630,
+  "w": 633,
   "h": 1000,
   "faces": []
  },
  "gordo": {
   "src": "char/gordo.png",
-  "w": 318,
+  "w": 325,
   "h": 1000,
   "faces": []
  },
  "lechuza": {
   "src": "char/lechuza.png",
-  "w": 479,
+  "w": 483,
   "h": 1000,
   "faces": []
  },
  "bruja": {
   "src": "char/bruja.png",
-  "w": 479,
+  "w": 483,
   "h": 1000,
   "faces": []
  },
  "gavilan": {
   "src": "char/gavilan.png",
-  "w": 524,
+  "w": 528,
   "h": 1000,
   "faces": [
    "face/gavilan_0.png",
@@ -75,7 +75,7 @@
  },
  "raton": {
   "src": "char/raton.png",
-  "w": 565,
+  "w": 568,
   "h": 1000,
   "faces": [
    "face/raton_0.png",
@@ -85,7 +85,7 @@
  },
  "lagarto": {
   "src": "char/lagarto.png",
-  "w": 538,
+  "w": 542,
   "h": 1000,
   "faces": [
    "face/lagarto_0.png",
@@ -96,7 +96,7 @@
  },
  "mago": {
   "src": "char/mago.png",
-  "w": 346,
+  "w": 351,
   "h": 1000,
   "faces": [
    "face/mago_0.png",
@@ -105,7 +105,7 @@
  },
  "encapuchado": {
   "src": "char/encapuchado.png",
-  "w": 680,
+  "w": 685,
   "h": 1000,
   "faces": [
    "face/encapuchado_0.png",
@@ -117,7 +117,7 @@
  },
  "sabio": {
   "src": "char/sabio.png",
-  "w": 282,
+  "w": 288,
   "h": 1000,
   "faces": [
    "face/sabio_0.png",
@@ -127,7 +127,7 @@
  },
  "abuelo": {
   "src": "char/abuelo.png",
-  "w": 666,
+  "w": 669,
   "h": 1000,
   "faces": [
    "face/abuelo_0.png"
@@ -135,7 +135,7 @@
  },
  "toridio": {
   "src": "char/toridio.png",
-  "w": 417,
+  "w": 422,
   "h": 1000,
   "faces": []
  }
