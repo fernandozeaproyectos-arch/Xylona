@@ -34,3 +34,7 @@ Cada personaje armado por partes tiene su carpeta en `assets/rig/<personaje>/`:
 - `relleno.png` va siempre al fondo: tapa las uniones de los hombros, botones y ojos para que no se vea el fondo al mover los brazos.
 
 `brazo_izq` y `brazo_der` son el brazo que se ve a la izquierda y a la derecha de la pantalla.
+
+## Historia
+
+La historia oficial de la serie está en [`docs/biblia_temporada1.md`](docs/biblia_temporada1.md): la columna de la temporada, la moneda de tiempo, los personajes y los doce clips.
