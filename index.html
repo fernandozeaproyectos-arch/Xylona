@@ -246,19 +246,13 @@ td a{color:var(--gold)}
 
   <div class="band" style="background:var(--deep)">
     <h2>Personajes con ficha</h2>
-    <p>Lo que dice tu documento, resumido, junto al arte que le corresponde en Drive.</p>
+    <p>Lo que dice tu documento, resumido, junto al arte que le corresponde en Drive. Los nombres marcados como provisionales son propuestas para ajustar.</p>
     <div class="bios" id="bios"></div>
   </div>
 
   <div class="band">
     <h2>Cómo se relacionan</h2>
     <div class="rels" id="rels"></div>
-  </div>
-
-  <div class="band" style="background:var(--deep)">
-    <h2>Personajes que acompañan</h2>
-    <p>Ocho personajes dibujados que acompañan la historia y aún no tienen ficha. En el juego son vecinos con nombre provisional.</p>
-    <div class="cast" id="unassigned"></div>
   </div>
 
   <div class="band">
@@ -305,7 +299,7 @@ td a{color:var(--gold)}
           <li><b>Es una demo:</b> estos videos se hicieron antes del nombre Celóh y de corregir los brazos y el contorno. Se rehacen con los guiones nuevos y las piezas de <code>assets/rig/</code>.</li>
           <li><b>La voz es provisional:</b> un balbuceo sintético que marca el ritmo de cada frase. Cuando grabemos la voz real, las bocas se sincronizan con ella.</li>
           <li><b>La música y los efectos</b> (magia, grillos del silencio, cierre) también los generé yo; se pueden cambiar por música con licencia.</li>
-          <li>Celóh tiene el equipo completo: cabeza que se inclina, bocas, parpadeo y brazos articulados. Aryeh, Papá Félide y el Abuelo hablan y parpadean.</li>
+          <li>Celóh tiene el equipo completo: cabeza que se inclina, bocas, parpadeo y brazos articulados. Aryeh, Ferrán y el Abuelo hablan y parpadean.</li>
         </ul>
       </figure>
     </div>
@@ -384,30 +378,38 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* ---------- world ---------- */
 const BG = {cuarto:'El cuarto de los hermanos',adentro:'La cocina de los Félide',casa:'La granja Félide',pueblo:'Xylona',bar:'La taberna',fuente:'El pozo junto al río',escuela:'La escuela elemental',salon:'El aula del maestro Caleb',bosque_dia:'Lo profundo del bosque',arbol_dia:'Árvel, el Árbol Sabio',bosque_noche:'El bosque en sombra',arbol_noche:'Árvel, de noche'};
 const NAMES = {ocelote:'Celóh',leon:'Aryeh',abuelo:'Abuelo Rubram',encapuchado:'Maestro Caleb',hippie:'Maestro Kasper',lechuza:'Lunyx',bruja:'Lunyx, en sombra',arvel:'Árvel',nirelle:'Nirelle',
-  leon_padre:'Papá Félide',coneja:'Coneja',gordo:'Conejo anciano',gavilan:'Gavilán',raton:'Ratona',lagarto:'Lagarto',mago:'Gato del sombrero',sabio:'Gato de traje',toridio:'Toridio'};
-const CANON = ['ocelote','leon','leon_padre','abuelo','encapuchado','hippie','lechuza','bruja'];
+  leon_padre:'Ferrán Félide',coneja:'Sayra',gordo:'Don Ormel',gavilan:'Don Aquilino',raton:'Murina',lagarto:'Teco',mago:'Doctor Mirabel',sabio:'Consejero Ezran',toridio:'Toridio'};
+const CANON = ['ocelote','leon','leon_padre','abuelo','encapuchado','hippie','lechuza','bruja','coneja','lagarto','sabio','gordo','gavilan','raton','mago','toridio'];
 const ROLE = {coneja:'Le gusta a Celóh'};
 const BIOIMG = {arvel:'assets/bg/arbol_dia.jpg'};
 const BIOS = [
   ['ocelote','Celóh','El hermano menor de los Félide','Rebelde, lo cuestiona todo y no se conforma con la vida que le dicen que “debe vivir”. Intrépido, comete muchos errores y de cada uno saca una lección. Caleb lo mandó con Kasper, y ahora aprende caminando y debatiendo.'],
   ['leon','Aryeh','El mayor de la tercera generación Félide','Mantiene la granja familiar, hace siempre lo correcto y fue el consentido de Caleb. Nunca duda de lo que dicen los mayores. Es amable, pero se desespera con las oportunidades que desperdicia su hermano.'],
   ['abuelo','Abuelo Rubram','Patriarca de la familia Félide','Con casi cien años se pregunta si no pudo hacer algo más que trabajar. Siente nostalgia de algo que le faltó, sin saber qué, y piensa en las elecciones de sus dos nietos.'],
-  ['leon_padre','Papá Félide','Segunda generación Félide','Padre de Aryeh y Celóh. Falta definir su nombre y su personalidad.'],
+  ['leon_padre','Ferrán Félide','Padre de Aryeh y Celóh · nombre provisional','Trabaja de traje en la oficina del Consejo y le dejó la granja a Aryeh. Serio, responsable y cariñoso a su manera: para él la vida buena es la vida segura. Repite la vida que el Abuelo Rubram ya lamenta, y todavía no lo ve. «Yo también hacía preguntas a tu edad, hijo. Luego crecí.»'],
   ['encapuchado','Maestro Caleb','Director de la escuela elemental','Muy tradicional: enseña lo de siempre, no le gusta la filosofía y apenas la literatura. Guarda el conocimiento avanzado para quienes mantendrán el orden de Xylona. Odia a los alumnos que lo cuestionan.'],
   ['hippie','Maestro Kasper','Mago secreto y filósofo','Taciturno, tranquilo y solitario. Finge ignorancia para que Celóh descubra que lo que creía saber estaba sesgado. Aprendió magia experimentando por su cuenta, y por eso en la escuela no le creen.'],
   ['lechuza','Lunyx','La bruja del bosque','Poderosísima, irónica y de humor ácido. Se burla de las ideas y los rituales del pueblo, no de las personas. Cambia de colores y de ánimo, de la luz a la sombra. Es quien permite el acceso a Árvel.'],
+  ['coneja','Sayra','La chica que le gusta a Celóh · nombre provisional','Segura, popular y siempre con cara de aburrida. Le interesa lo que está de moda y lo que opina la mayoría. No es mala: nunca se ha preguntado por qué le gusta lo que le gusta. «¿Y eso quién lo dice? ¿Tú? Ay, Celóh.»'],
+  ['lagarto','Teco','Mejor amigo de Celóh y alumno estrella de Caleb · nombre provisional','Alegre, leal y optimista. Se sabe todo de memoria y no entiende nada a fondo; siempre lleva su regla porque le encanta medir y ordenar. Apoya a Celóh aunque no sepa en qué se está metiendo. «¡Me lo sé! Página cuarenta y dos. …No sé qué significa, pero me lo sé.»'],
+  ['gordo','Don Ormel','Alcalde de Xylona · nombre provisional','El más viejo del Consejo. Ceremonioso, orgulloso de sus costumbres y alérgico a los cambios. Se sabe todas las tradiciones y el porqué de ninguna. Es el contrapunto del Abuelo Rubram: los dos son viejos, pero uno duda y el otro nunca. «Esta tradición tiene trescientos años. ¿Para qué sirve? Eso es irrelevante.»'],
+  ['gavilan','Don Aquilino Garra','Prestamista y comerciante más rico del pueblo · nombre provisional','Encantador cuando le conviene y frío cuando no. Mide a todos por lo que tienen. Le presta a la familia Félide, y eso le da poder sobre Ferrán. «Cuando tengas tu propio granero, muchacho, me explicas cómo funciona el mundo.»'],
+  ['raton','Murina','Dueña de la tienda de telas y centro de los chismes · nombre provisional','Exigente, curiosa y rapidísima para juzgar. Repite todo lo que oye y lo cuenta un poco peor cada vez. Con ella Celóh aprende a rastrear de dónde sale lo que «todo el mundo sabe». «Yo no lo digo, ¿eh? Lo dicen.»'],
+  ['mago','Doctor Mirabel','Inventor y vendedor ambulante · nombre provisional','Llega al pueblo con pociones, aparatos y «descubrimientos». Carismático, teatral y convincente; a veces se cree sus propios inventos. Todo el pueblo le compra, y Kasper lo mira con lástima. «¡Comprobado por once sabios del extranjero! ¿Sus nombres? Secreto científico.»'],
+  ['sabio','Consejero Ezran','El verdadero poder de Xylona · nombre provisional','Decide en el Consejo qué conocimiento se enseña y a quién; Caleb trabaja para él. Educado, tranquilo y helado: nunca amenaza, solo «aconseja». Le preocupa que Celóh pregunte demasiado y que Kasper le conteste. «La verdad es un lujo, joven Félide. Y los lujos se reparten con cuidado.»'],
+  ['toridio','Toridio','El herrero de las afueras · nombre provisional','Lleva grilletes rotos: hace años escapó de las minas del Consejo. Enorme y de aspecto temible, pero tranquilo y amable. Habla poco y vio cosas fuera de Xylona que nadie le cree. El pueblo le teme por cómo se ve, y es de los más sabios. «Las cadenas no se notan cuando todos las llevan.»'],
   ['arvel','Árvel','El Árbol Sabio','En Xylona es un mito que este gran árbol con rostro habla con las personas de corazón noble. Sabe cosas de tiempos incalculables, pero no las enseña directamente: plantea preguntas, con sentido común y lógica, para que cada quien descubra por sí mismo. Quien se acerca se lleva un ejercicio de razonamiento para su vida.'],
   ['nirelle','Nirelle','El espíritu del bosque','Un ser de pura luz que se aparece, a veces, a quienes están dispuestos a aprender, y ayuda a quienes pueden transformarse y ver más lejos de lo que perciben los ojos.']
 ];
 const AXIS = [['encapuchado',4,'Caleb'],['leon',16,'Aryeh'],['gordo',30,'El pueblo'],['abuelo',48,'Rubram'],['ocelote',72,'Celóh'],['hippie',86,'Kasper'],['lechuza',96,'Lunyx']];
 const RELS = [
-  ['Rubram','es abuelo de','Aryeh y Celóh'],['Papá Félide','es padre de','Aryeh y Celóh'],['A Celóh','le gusta','la Coneja'],['Aryeh','es el alumno favorito de','Caleb'],['Caleb','mandó a Celóh con','Kasper'],
+  ['Rubram','es abuelo de','Aryeh y Celóh'],['Ferrán','es padre de','Aryeh y Celóh'],['A Celóh','le gusta','Sayra'],['Aryeh','es el alumno favorito de','Caleb'],['Caleb','mandó a Celóh con','Kasper'],
   ['Kasper','enseña caminando a','Celóh'],['Kasper','es amigo de','Lunyx'],['Lunyx','abre el camino a','Árvel, el Árbol Sabio'],['Árvel','habla solo con','los de corazón noble'],['Nirelle','se aparece a','quienes están dispuestos a aprender']];
 const QS = [
   '¿Te funcionan los nombres y el tono de las costumbres? Marca las que sobran, las que cambiarías y las que faltan.',
   '¿Qué pasa en el pasaje de la escuela elemental? ¿Celóh llega a su Ratificación, o algo la interrumpe?',
   '¿El orden de los pasajes 3 a 6 te sirve, o ya tienes otros pensados?'];
-const MYST = ['El nombre de Papá Félide','El nombre de la Coneja, y si corresponde a Celóh','Quiénes son de verdad los personajes que acompañan','Por qué Kasper y Lunyx se entienden','De dónde viene la magia de Xylona'];
+const MYST = ['Los nombres definitivos de los vecinos (hoy son provisionales)','Si Sayra le corresponde a Celóh','Quiénes son de verdad los personajes que acompañan','Por qué Kasper y Lunyx se entienden','De dónde viene la magia de Xylona'];
 const TONE = [
   ['Para quién','Adolescentes y adultos. Cada uno lee una capa distinta: aventura y humor para unos, espejo incómodo para otros.'],
   ['Cómo se cuenta','Sátira y humor negro hacia tradiciones, dichos y costumbres que nadie cuestiona: se siguen porque “así se hace”.'],
@@ -441,7 +443,7 @@ const PASAJES = [
   ['1','La familia Félide','Tuyo','La casa, el hastío de Celóh y las costumbres de todos los días: el Muro de las Huellas, la corbata de Aryeh, el Espejo de las Siete, los Robles.'],
   ['2','La escuela elemental','Tuyo','Caleb, el saber sentado, la lección heredada, la Silla del Quizás. Se acerca la Ratificación de Celóh.'],
   ['3','Las fechas','Propuesta','La Noche del Hollín y el Pan del Tropiezo. Celóh hace cuentas y le salen mal al Abuelo Hollín.'],
-  ['4','La Coneja','Propuesta','Una boda en el pueblo: la Pedida de Pata y el Nudo de Colas, vistos por alguien que empieza a enamorarse.'],
+  ['4','Sayra','Propuesta','Una boda en el pueblo: la Pedida de Pata y el Nudo de Colas, vistos por alguien que empieza a enamorarse.'],
   ['5','Caminar con Kasper','Propuesta','Aprender de pie. La Copa y la Raíz, a la orilla del río.'],
   ['6','Lunyx y Árvel','Propuesta','La bruja abre el camino y el Árbol Sabio deja preguntas en lugar de respuestas.']];
 const FORMATS = [
@@ -453,14 +455,14 @@ const FILES = [
 ['XyLONA.png','14RFepS-xQYK90uM5YON6YmGFegpTLMFn',0.3,'Logo'],['adentro.jpg','196lTx5Re4xw1NpcE29Oqrl2pLv1oMTVw',3.3,'Fondo: cocina'],['adentro.psd','1bFmx48qSyNzMwbLFFNBkS_f3-kMyJh9z',20.7,'Editable'],
 ['arbol noche.jpg','12aWmAB7r6HfZPDrARdNWmHbT6w_XcEQ0',7.5,'Fondo: Árvel de noche'],['arbol nuevo.psd','12Bpi1B3fDIiJ6BTMwIEpOA-JObCoN1nU',38.7,'Editable'],['arbol nuevo2.jpg','1mOAQcH971_OSgDSsw56aLmkX6yOidxsN',8.0,'Fondo: Árvel de día'],['arbol nuevo_capas.psd','1L-EvU11ypz-k8YGVexzrxAJWONNphHr5',53.6,'Editable'],
 ['bar.png','1GKRMtjBx3iD0yt_oUnqe3LFwId1V_TMK',5.6,'Fondo: taberna'],['bar.psd','13jwnsHyysaCDBm3YX671wzGUw5D0dG8-',25.0,'Editable'],['bosque dia.jpg','1eok8xBxoXRb3Zyw1He0bhzAjxCxpN--_',6.6,'Fondo: bosque'],['bosque noche.jpg','1xrDYDz_WShAToapbkRZqWz2CVj0F3_u6',5.5,'Fondo: bosque de noche'],
-['bruja2sheet.png','1F8wLVXqZMTyRyusJzsqY0316vw4SML2U',1.3,'Lunyx (luz y sombra)'],['casa.png','177KkOmXS4oFTsLLhnC2a1jtczi-VCnp-',10.6,'Fondo: casa'],['casa.psd','18u_98pa5n6IngUgRVM4UnMIIPN98m_ZP',41.2,'Editable'],['coneja2.png','1iNgeweYMstMJrjluvy9ZNqMuCgnZbSs7',1.2,'Coneja, le gusta a Celóh'],
-['cuarto.png','1qkSm0-WbboPdbUP-Jr9Qo_wk_FZGI8sG',10.4,'Fondo: cuarto'],['fuente.jpg','1M4n6irfoDGScaiarYuAuHTOP2kTcTlXS',3.9,'Fondo: pozo'],['fuente.psd','1C3APH-d1Ka_gAn3gBCjKfw5M7eAabd6f',26.4,'Editable'],['gavilan2.png','1mefDOCm_lh_goNlRpq0Lq_NIyP5yc6cN',0.7,'Gavilán (acompaña)'],
-['gordo.png','1h2meYhvfoyjpQt251aNzAGyqEVZp0C0p',0.9,'Conejo anciano (acompaña)'],['hippiesheet.png','1UffmTLPWljoLlalMmK7SiQqpSWxEPuIP',0.8,'Maestro Kasper'],['leon padre.png','1Ycy25ie4UtKOIduFrkPPFyiykhxAjc4Z',1.1,'Papá Félide'],['leonsheet.png','1T9cSymquIjDLrd6D2F_Qpw9xf83gdUru',1.4,'Aryeh'],
-['lizard.png','1dFF4feZt_GXuY18kplDelrfSaDGv3O95',0.8,'Lagarto (acompaña)'],['mago.png','1wYNOVxfy60NSnB3liNT6JnMHymi2r3Tv',1.1,'Gato del sombrero (acompaña)'],['mago sheet.png','1KZok1LotFtpft2bTrEKifg_PnAjF9qBV',1.0,'Maestro Caleb'],['ocelotesheet.png','1aXe8GRqyFD4Kop5eOnGFGdojCUHB7Pzt',1.0,'Celóh'],
-['pueblo 2.png','1EetaTyH9aBP1oWGCF6o5oK5BPlYOWBK1',6.6,'Fondo: pueblo'],['pueblo 2.psd','1jydxp675euBWbgXBR6r66eDZDq2lSC1o',27.7,'Editable'],['raton.png','1QSRH7W9Ae3N1gFOQuCvk93Jhgyfq_VUg',0.9,'Ratona (acompaña)'],['sabio2.png','1FsPVuP9Yp68JF31FHUDDa-Me58k6XSCP',1.3,'Gato de traje (acompaña)'],
+['bruja2sheet.png','1F8wLVXqZMTyRyusJzsqY0316vw4SML2U',1.3,'Lunyx (luz y sombra)'],['casa.png','177KkOmXS4oFTsLLhnC2a1jtczi-VCnp-',10.6,'Fondo: casa'],['casa.psd','18u_98pa5n6IngUgRVM4UnMIIPN98m_ZP',41.2,'Editable'],['coneja2.png','1iNgeweYMstMJrjluvy9ZNqMuCgnZbSs7',1.2,'Sayra, le gusta a Celóh'],
+['cuarto.png','1qkSm0-WbboPdbUP-Jr9Qo_wk_FZGI8sG',10.4,'Fondo: cuarto'],['fuente.jpg','1M4n6irfoDGScaiarYuAuHTOP2kTcTlXS',3.9,'Fondo: pozo'],['fuente.psd','1C3APH-d1Ka_gAn3gBCjKfw5M7eAabd6f',26.4,'Editable'],['gavilan2.png','1mefDOCm_lh_goNlRpq0Lq_NIyP5yc6cN',0.7,'Don Aquilino'],
+['gordo.png','1h2meYhvfoyjpQt251aNzAGyqEVZp0C0p',0.9,'Don Ormel'],['hippiesheet.png','1UffmTLPWljoLlalMmK7SiQqpSWxEPuIP',0.8,'Maestro Kasper'],['leon padre.png','1Ycy25ie4UtKOIduFrkPPFyiykhxAjc4Z',1.1,'Ferrán Félide'],['leonsheet.png','1T9cSymquIjDLrd6D2F_Qpw9xf83gdUru',1.4,'Aryeh'],
+['lizard.png','1dFF4feZt_GXuY18kplDelrfSaDGv3O95',0.8,'Teco'],['mago.png','1wYNOVxfy60NSnB3liNT6JnMHymi2r3Tv',1.1,'Doctor Mirabel'],['mago sheet.png','1KZok1LotFtpft2bTrEKifg_PnAjF9qBV',1.0,'Maestro Caleb'],['ocelotesheet.png','1aXe8GRqyFD4Kop5eOnGFGdojCUHB7Pzt',1.0,'Celóh'],
+['pueblo 2.png','1EetaTyH9aBP1oWGCF6o5oK5BPlYOWBK1',6.6,'Fondo: pueblo'],['pueblo 2.psd','1jydxp675euBWbgXBR6r66eDZDq2lSC1o',27.7,'Editable'],['raton.png','1QSRH7W9Ae3N1gFOQuCvk93Jhgyfq_VUg',0.9,'Murina'],['sabio2.png','1FsPVuP9Yp68JF31FHUDDa-Me58k6XSCP',1.3,'Consejero Ezran'],
 ['sabiosheet.png','1USuyAwNEHPZeKc7iRl6X9_scqzXqPwQL',1.1,'Abuelo Rubram'],['salon2.png','1vqG8FEUHvzL-G8X59csT_YVJXh8klxbc',6.2,'Fondo: aula'],['salon2.psd','1gD5T6Ym3oUHHfu1Lp8YkmBBqe9DEC8bU',20.4,'Editable'],['scchool2.png','1y48ImHeCsrkaWmbvfw7uhMUtbJEfsNoR',7.4,'Fondo: escuela'],
-['toridio.png','1_1W8bs54DAFsxszlnHk9yVziGbURSry2',1.0,'Toridio (acompaña)'],['venado.jpg','1VB1byLb52h_AOpzKOUd-ilQYGI64JNnG',2.0,'Nirelle']];
-const SHEETS = [['xylona','Logo'],['bruja2sheet','Lunyx'],['ocelotesheet','Celóh'],['leonsheet','Aryeh'],['sabiosheet','Abuelo Rubram'],['mago_sheet','Maestro Caleb'],['hippiesheet','Maestro Kasper'],['coneja2','Coneja'],['gavilan2','Gavilán'],['gordo','Conejo anciano'],['leon_padre','Papá Félide'],['lizard','Lagarto'],['mago','Gato del sombrero'],['raton','Ratona'],['sabio2','Gato de traje'],['toridio','Toridio']];
+['toridio.png','1_1W8bs54DAFsxszlnHk9yVziGbURSry2',1.0,'Toridio'],['venado.jpg','1VB1byLb52h_AOpzKOUd-ilQYGI64JNnG',2.0,'Nirelle']];
+const SHEETS = [['xylona','Logo'],['bruja2sheet','Lunyx'],['ocelotesheet','Celóh'],['leonsheet','Aryeh'],['sabiosheet','Abuelo Rubram'],['mago_sheet','Maestro Caleb'],['hippiesheet','Maestro Kasper'],['coneja2','Sayra'],['gavilan2','Don Aquilino'],['gordo','Don Ormel'],['leon_padre','Ferrán Félide'],['lizard','Teco'],['mago','Doctor Mirabel'],['raton','Murina'],['sabio2','Consejero Ezran'],['toridio','Toridio']];
 const ITEMS = {p1:['¿Quién creó la magia que usamos?','#f4c04e'],p2:['¿Vivir es solo trabajar?','#e48b5c'],p3:['¿Lo correcto es lo que nos dicen?','#8fe8ff']};
 const FACES = {leon:3,leon_padre:3,coneja:3,ocelote:3,gavilan:3,raton:3,lagarto:4,mago:2,encapuchado:5,sabio:3,abuelo:1};
 const PICS = {arvel:'assets/bg/arbol_noche.jpg',nirelle:'assets/venado.jpg'};
@@ -666,7 +668,7 @@ $('axis').innerHTML = `<div class="track"><span>Seguir el orden</span><span>Pens
   AXIS.map(([id,x,n],i) => `<div class="pin" style="left:${x}%;--row:${i%2}"><img src="${img(id)}" alt=""><b>${esc(n)}</b></div>`).join('');
 $('bios').innerHTML = BIOS.map(([id,n,role,txt]) => `<article class="bio${PICS[id]?' nir':''}"><div class="art"><img loading="lazy" src="${BIOIMG[id]||img(id)}" alt="${esc(n)}">${id==='lechuza'?`<img loading="lazy" src="assets/char/bruja.png" alt="Lunyx en sombra">`:''}</div><div><h3>${esc(n)}</h3><small>${esc(role)}</small><p>${esc(txt)}</p></div></article>`).join('');
 $('rels').innerHTML = RELS.map(([a,v,b]) => `<div class="rel"><b>${esc(a)}</b><span>${esc(v)}</span><b>${esc(b)}</b></div>`).join('');
-$('unassigned').innerHTML = Object.keys(NAMES).filter(k => !CANON.includes(k) && !PICS[k]).map(k => `<div class="card"><div class="full"><img loading="lazy" src="assets/char/${k}.png" alt="${esc(NAMES[k])}"></div><b>${esc(NAMES[k])}</b><small>${esc(ROLE[k]||'Acompaña la historia')}</small></div>`).join('');
+if ($('unassigned')) $('unassigned').innerHTML = Object.keys(NAMES).filter(k => !CANON.includes(k) && !PICS[k]).map(k => `<div class="card"><div class="full"><img loading="lazy" src="assets/char/${k}.png" alt="${esc(NAMES[k])}"></div><b>${esc(NAMES[k])}</b><small>${esc(ROLE[k]||'Acompaña la historia')}</small></div>`).join('');
 $('qs').innerHTML = QS.map(q => `<li>${esc(q)}</li>`).join('');
 $('myst').innerHTML = MYST.map(q => `<li>${esc(q)}</li>`).join('');
 $('tone').innerHTML = TONE.map(([n,t]) => `<article class="fmt"><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`).join('');
@@ -702,14 +704,14 @@ const CLIPS = [
    'Rubram cuenta que trabajó toda la vida. “¿Y qué te faltó, abuelo?” “No sé. Nunca tuve tiempo de preguntármelo.”',
    'Silencio. Celóh deja la escoba a un lado.','Si tuvieras 99 años, ¿de qué te arrepentirías?','Séneca','La vida no es corta: la desperdiciamos.'],
   [6,1,'Robles','Mi familia le va a un equipo que no gana desde hace ochenta años. Por lealtad.','pueblo',75,'leon_padre',
-   'Papá Félide le pinta la cara con los colores de los Robles: “Hijo de roble, Roble será.” Celóh: “¿Y si me gustan los Sauces?”',
+   'Ferrán le pinta la cara con los colores de los Robles: “Hijo de roble, Roble será.” Celóh: “¿Y si me gustan los Sauces?”',
    'Silencio dramático. Al fondo, el abuelo se desmaya.','¿Le vas a tu equipo o a tu familia?','Montaigne','La costumbre es una maestra violenta y traicionera.'],
   [7,1,'La Polilla','Hay una polilla con cuatro millones de bigotes y nadie se pregunta para qué.','cuarto',30,'ocelote',
    'Celóh hace cuentas en la pared: bigotes por cachorro, cachorros por año, años de tradición. ¿Dónde los guarda? ¿De dónde salen los botones?',
-   'Plano final: el saco de Papá Félide, sin un solo botón.','¿Qué te creíste de niño sin preguntar?','David Hume','Una creencia sabia se ajusta a la evidencia.'],
+   'Plano final: el saco de Ferrán, sin un solo botón.','¿Qué te creíste de niño sin preguntar?','David Hume','Una creencia sabia se ajusta a la evidencia.'],
   [8,2,'Orejas largas','En mi escuela, si preguntas “¿por qué?” cuatro veces, te crecen las orejas.','salon',20,'raton',
-   'La Ratona lo jura. Celóh: “¿Por eso los conejos…?” Voltea: la Coneja lo está escuchando. Se enreda.',
-   '“…Entonces los conejos son los más sabios del pueblo.” La Coneja sonríe.','¿Qué te dijeron de niño para que no preguntaras?','Immanuel Kant','¡Atrévete a saber! Ten el valor de usar tu propio entendimiento.'],
+   'Murina lo jura. Celóh: “¿Por eso los conejos…?” Voltea: Sayra lo está escuchando. Se enreda.',
+   '“…Entonces los conejos son los más sabios del pueblo.” Sayra sonríe.','¿Qué te dijeron de niño para que no preguntaras?','Immanuel Kant','¡Atrévete a saber! Ten el valor de usar tu propio entendimiento.'],
   [9,2,'La Silla del Quizás','Tengo mi nombre tallado once veces en la silla de castigo. Por preguntar.','salon',50,'encapuchado',
    'Caleb repasa el hechizo a la izquierda. “¿Por qué?” “Porque a la derecha es de mala educación.” “¿Y quién lo decidió?” “¡A la Silla!”',
    'Bajo los once nombres de Celóh hay otro, muy viejo: Kasper.','¿Te castigaron alguna vez por preguntar?','Sócrates','Lo condenaron por hacer preguntas a los jóvenes.'],
@@ -729,7 +731,7 @@ const HOOKRULES = [
   ['Promete un giro','“Hoy lo arruiné”, “por lealtad”, “por preguntar”: el público se queda a ver qué pasó.'],
   ['Termina con “Yo solo pregunto.”','La firma de Celóh en cada clip: inocente, seca, fácil de repetir. Después, en pantalla, la pregunta para el público.'],
   ['Nunca des la respuesta','Si Celóh concluye, el público deja de pensar. El clip se corta justo cuando la pregunta duele.'],
-  ['Nadie es el malo','Caleb, Aryeh y Papá Félide también son víctimas de la costumbre. Se ríe de la idea, nunca de quien la sigue.'],
+  ['Nadie es el malo','Caleb, Aryeh y Ferrán también son víctimas de la costumbre. Se ríe de la idea, nunca de quien la sigue.'],
   ['Que dé ganas de mandarlo','Para quien no se anima a decirlo, compartir el clip es su forma de decirlo. Un buen remate se manda con un “esto”.']];
 const PLAN = [
   ['Semana 1','Clips 1, 2 y 3','Presentar a Celóh y el tono'],
@@ -748,11 +750,20 @@ const VOICES = [
   ['hippie','Maestro Kasper','Casi un susurro','Calmado, con pausas largas. Responde con preguntas. Parece distraído; nunca lo está.'],
   ['lechuza','Lunyx','Seca','Voz baja y cortante. Su risa es una sola sílaba: “Ja.” Poco tolerante, nunca cruel.'],
   ['leon','Aryeh','El buen alumno','Clara, segura y bien articulada. Dice lo correcto con convicción total, y por eso suena gracioso.'],
-  ['abuelo','Abuelo Rubram','Cálida','Vieja, lenta, con humor. Cuando se pone nostálgico, baja el volumen.']];
+  ['abuelo','Abuelo Rubram','Cálida','Vieja, lenta, con humor. Cuando se pone nostálgico, baja el volumen.'],
+  ['leon_padre','Ferrán Félide','Cansada','Firme y cansada; habla poco y suspira mucho.'],
+  ['coneja','Sayra','Desganada','Frases cortas y un «ajá» para todo.'],
+  ['lagarto','Teco','Entusiasta','Rápida, un poco nasal; contesta antes de que terminen de preguntarle.'],
+  ['gordo','Don Ormel','Solemne y temblorosa','Discursos que nunca terminan.'],
+  ['gavilan','Don Aquilino','Sonrisa audible','Grave y lenta; nunca levanta la voz porque no lo necesita.'],
+  ['raton','Murina','Aguda y rápida','Baja la voz justo antes de lo jugoso.'],
+  ['mago','Doctor Mirabel','De feria','Presentador de feria, con mucho vibrato.'],
+  ['sabio','Consejero Ezran','Un susurro frío','Suave, sin ninguna prisa.'],
+  ['toridio','Toridio','La que nadie espera','Muy grave, lenta y suave.']];
 const CASTING = ['Mi familia lleva cinco generaciones haciendo exactamente lo mismo. Hoy lo arruiné.','Somos magos. Y usamos la magia para calentar sopa.','¿Alguna cabeza se ha escapado alguna vez? … No, claro. Por la corbata. Yo solo pregunto.'];
 const ANIM = [
-  ['Ya dibujado','Celóh: ocho bocas, párpados medio cerrados y cerrados, cabeza separada del cuerpo y brazos en dos piezas. Aryeh, Papá Félide y el Abuelo: bocas y parpadeo.'],
-  ['Falta dibujar','Bocas y párpados de Caleb, Kasper y Lunyx para los clips de la escuela; brazos articulados para Aryeh y Papá Félide si necesitan gesticular.'],
+  ['Ya dibujado','Celóh: ocho bocas, párpados medio cerrados y cerrados, cabeza separada del cuerpo y brazos en dos piezas. Aryeh, Ferrán y el Abuelo: bocas y parpadeo.'],
+  ['Falta dibujar','Bocas y párpados de Caleb, Kasper y Lunyx para los clips de la escuela; brazos articulados para Aryeh y Ferrán si necesitan gesticular.'],
   ['Cómo se hace un clip','Guion con tiempos (quién habla, qué pose, dónde va la cámara), luego el motor dibuja cada cuadro, sincroniza las bocas y exporta los dos formatos a la vez.'],
   ['Cuando haya voz real','Se graba cada frase, se marcan sus tiempos y las bocas siguen la grabación. El resto del clip no cambia.']];
 
