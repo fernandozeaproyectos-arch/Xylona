@@ -1,6 +1,6 @@
 # Xylona · Guiones de la temporada 1
 
-Doce clips de **35 segundos**, cada uno en dos versiones: **vertical** (9:16, TikTok, Reels y Shorts) y **horizontal** (16:9, YouTube). El guion y el audio son los mismos; solo cambia el encuadre.
+Doce capítulos sueltos de **35 segundos**, cada uno en dos versiones: **vertical** (9:16, TikTok, Reels y Shorts) y **horizontal** (16:9, YouTube). El guion y el audio son los mismos; solo cambia el encuadre.
 
 Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`biblia_temporada1.md`](biblia_temporada1.md).
 
@@ -46,7 +46,7 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
-| 0–2 | Celóh, primer plano, frente a su plato. | CELÓH (a cámara): «Faltan doce días para mi Ratificación. Hoy lo arruiné.» |
+| 0–2 | Celóh, primer plano, frente a su plato. | CELÓH (a cámara): «Ya casi es mi Ratificación. Hoy lo arruiné.» |
 | 2–10 | La mesa. Ferrán de pie lee un pergamino con sello. Aryeh y el abuelo sonríen. | FERRÁN (orgulloso): «"Celóh Félide se ratificará barrendero, como dictó su estornudo."» Todos aplauden. |
 | 10–25 | Celóh sonríe, de buena fe. El aplauso se corta. La arena de la Ampolleta del abuelo se detiene en el aire. Ferrán y el abuelo se miran un instante. | CELÓH: «Gracias. Oye, pa… ¿y si no quiero barrer?» Silencio total. ARYEH (susurro): «Celóh…» FERRÁN: «Nadie ha dicho que no. Nunca.» CELÓH: «¿Nadie? ¿Ni una vez?» |
 | 25–31 | Ferrán enrolla el pergamino y se va. La arena vuelve a caer, de golpe. | FERRÁN: «Esa pregunta nos va a costar.» |
@@ -265,5 +265,5 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 
 Después de la semana 4 sale el **episodio de YouTube** (5 a 8 minutos), escrito para su formato. Su guion es el siguiente paso.
 
-**Título en redes:** el gancho tal cual. Ejemplo: *«Faltan doce días para mi Ratificación. Hoy lo arruiné. | Xylona #1»*.
+**Título en redes:** el gancho tal cual. Ejemplo: *«Ya casi es mi Ratificación. Hoy lo arruiné. | Xylona #1»*.
 **Hashtags base:** `#xylona #celoh #animacion #filosofia`.

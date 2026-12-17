@@ -10,16 +10,23 @@ Documento de trabajo. Todo lo marcado como *provisional* se puede cambiar.
 - **Voz de Celóh:** curiosidad genuina con los personajes; sarcasmo solo cuando habla a cámara.
 - **La moneda es el tiempo** (ver abajo).
 
-## La columna de la temporada
+## Formato: capítulos sueltos
 
-**Celóh tiene 15 años y le faltan doce días para cumplir 16 y ratificarse barrendero.**
+Xylona funciona como **Los Simpson**: cada capítulo se entiende solo y se puede ver en cualquier orden. No es una novela por entregas.
 
-- **Lo que quiere:** entender por qué su vida ya está decidida, y saber si puede elegir otra.
-- **El plazo:** la Ratificación, en doce días. La temporada es la cuenta regresiva.
-- **Lo que arriesga:** si no se ratifica, no recibe su Ampolleta de oficio (no puede ganar tiempo) y su familia no vuelve a recibir pastel nunca. Su rebeldía castiga a los que quiere.
+- **Celóh siempre tiene 15 años.** La Ratificación a los 16 es una amenaza de fondo («ya casi»), no una cuenta regresiva.
+- **Cada capítulo empieza y termina con el pueblo igual.** Lo que pasa en uno no se arrastra al siguiente, salvo detalles que no estorban: los nombres tallados en la Silla, la deuda con Don Aquilino, las multas.
+- **El orden es cronológico, pero no estricto.** Los capítulos se publican en un orden que tenga sentido, sin obligar al público a haber visto los anteriores.
+- **De vez en cuando, un capítulo especial** que sí mueve la historia: la nota de Sayra, el nombre de Kasper, la víspera, la mamá. Estos son buenos candidatos para los episodios largos de YouTube.
+
+**Lo que no cambia en ningún capítulo**
+- **Lo que quiere Celóh:** entender por qué su vida ya está decidida, y saber si puede elegir otra.
+- **Lo que arriesga:** si no se ratifica, no recibe su Ampolleta de oficio y su familia no vuelve a recibir pastel. Su rebeldía castiga a los que quiere.
 - **Su defecto:** no puede dejar de preguntar, aunque sepa que va a costar.
-- **Su duda:** a mitad de temporada (clip 7) se pregunta si preguntar es un lujo que no puede pagar. En el clip 11 descubre que una costumbre sí tenía razón.
-- **El final:** la víspera, solo en el bosque. Una lechuza se ríe. No sabemos si se ratifica: eso abre el pasaje 3.
+- **Su duda:** a veces se pregunta si preguntar es un lujo que no puede pagar, y a veces descubre que la costumbre tenía razón.
+- **El enemigo es el miedo, no las personas.** Nadie es el malo.
+
+El tono, las fuentes de inspiración y la fórmula para escribir capítulos están en [`tono_y_referencias.md`](tono_y_referencias.md).
 
 ## Tiempo es dinero
 
@@ -55,7 +62,7 @@ En Xylona se paga con tiempo, literalmente.
 
 | Personaje | Papel en la temporada |
 |---|---|
-| **Celóh** | Protagonista. Barrendero por estornudo. Le faltan doce días para cumplir 16. |
+| **Celóh** | Protagonista. Barrendero por estornudo. Siempre tiene 15 y está por cumplir 16. |
 | **Aryeh** | Hermano mayor, ya ratificado. Paga el precio de una pregunta de Celóh (clip 4). |
 | **Ferrán Félide** *(provisional)* | El padre. Le debe horas a Don Aquilino. No es tirano: tiene miedo. |
 | **Abuelo Rubram** | Ahorró cien años de tiempo y no sabe para qué (clip 5). Le gana a Celóh con el Día del Nabo (clip 11). |
@@ -74,13 +81,13 @@ En Xylona se paga con tiempo, literalmente.
 
 **Pendiente de decidir:** la mamá de Celóh. Propuesta: fue la última persona del pueblo que se negó a ratificarse, y la familia no habla de ella.
 
-## Los doce clips
+## Los primeros doce capítulos
 
 Formato: **35 segundos**, cinco tiempos (gancho, planteamiento, pregunta, costo, firma). Ganchos de 12 palabras o menos.
 
 | # | Título | Gancho | Lo que cuesta |
 |---|---|---|---|
-| 1 | Lo arruiné | Faltan doce días para mi Ratificación. Hoy lo arruiné. | La familia en silencio: «Esa pregunta nos va a costar.» |
+| 1 | Lo arruiné | Ya casi es mi Ratificación. Hoy lo arruiné. | La familia en silencio: «Esa pregunta nos va a costar.» |
 | 2 | Tiempo es dinero | En mi pueblo pagamos con tiempo. Literal. | — (presenta el mundo) |
 | 3 | El Estornudo | Estornudé de bebé y me tocó barrer toda la vida. | — (presenta su oficio) |
 | 4 | La corbata | Mi hermano duerme con corbata para no perder la cabeza. | Aryeh paga dos Ampolletas por su culpa. |

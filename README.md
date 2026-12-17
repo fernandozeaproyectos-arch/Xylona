@@ -37,4 +37,4 @@ Cada personaje armado por partes tiene su carpeta en `assets/rig/<personaje>/`:
 
 ## Historia
 
-La historia oficial de la serie está en [`docs/biblia_temporada1.md`](docs/biblia_temporada1.md): la columna de la temporada, la moneda de tiempo, los personajes y los doce clips. Los guiones de los doce clips, con tiempos y encuadre vertical y horizontal, están en [`docs/guiones_temporada1.md`](docs/guiones_temporada1.md).
+La historia oficial de la serie está en [`docs/biblia_temporada1.md`](docs/biblia_temporada1.md): la columna de la temporada, la moneda de tiempo, los personajes y los doce clips. Los guiones de los doce clips, con tiempos y encuadre vertical y horizontal, están en [`docs/guiones_temporada1.md`](docs/guiones_temporada1.md). El tono, las fuentes de inspiración y la fórmula para escribir capítulos están en [`docs/tono_y_referencias.md`](docs/tono_y_referencias.md).
