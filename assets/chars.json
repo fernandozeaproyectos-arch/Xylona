@@ -65,7 +65,7 @@
  },
  "gavilan": {
   "src": "char/gavilan.png",
-  "w": 505,
+  "w": 524,
   "h": 1000,
   "faces": [
    "face/gavilan_0.png",
