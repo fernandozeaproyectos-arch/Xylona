@@ -1,0 +1,38 @@
+{
+ "ancho": 506,
+ "alto": 1012,
+ "capas": [
+  {
+   "capa": "relleno.png",
+   "orden": 0
+  },
+  {
+   "capa": "cabeza.png",
+   "orden": 1,
+   "giro": [
+    264,
+    110
+   ]
+  },
+  {
+   "capa": "brazo_izq.png",
+   "orden": 2,
+   "giro": [
+    150,
+    232
+   ]
+  },
+  {
+   "capa": "brazo_der.png",
+   "orden": 3,
+   "giro": [
+    356,
+    232
+   ]
+  },
+  {
+   "capa": "cuerpo.png",
+   "orden": 4
+  }
+ ]
+}
