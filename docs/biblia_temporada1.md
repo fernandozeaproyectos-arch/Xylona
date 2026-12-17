@@ -66,7 +66,7 @@ En Xylona se paga con tiempo, literalmente.
 |---|---|
 | **Celóh** | Protagonista. Barrendero por estornudo. Siempre tiene 15 y está por cumplir 16. |
 | **Aryeh** | Hermano mayor, ya ratificado. Paga el precio de una pregunta de Celóh (clip 4). |
-| **Ferrán Félide** *(provisional)* | El padre. Le debe horas a Don Aquilino. No es tirano: tiene miedo. |
+| **Ferrán** *(provisional)* | El padre. Le debe horas a Don Aquilino. No es tirano: tiene miedo. |
 | **Abuelo Rubram** | Ahorró cien años de tiempo y no sabe para qué (clip 5). Le gana a Celóh con el Día del Nabo (clip 11). |
 | **Director Caleb** | Cobra diez Granos por pregunta. Cree que así protege a los jóvenes. |
 | **Maestro Kasper** | No cobra en Granos: cobra en preguntas. Su nombre está tallado en la Silla del Quizás. |
@@ -74,7 +74,7 @@ En Xylona se paga con tiempo, literalmente.
 | **Teco** *(provisional)* | Mejor amigo. Le enseña a Celóh a memorizar para no pagar multas. |
 | **Murina** *(provisional)* | Compañera de clase y fuente de chismes. |
 | **Don Tiberio** *(provisional)* | Alcalde. Barre la plaza limpia tres veces al día. |
-| **Don Aquilino Garra** *(provisional)* | Prestamista de horas. |
+| **Don Aquilino** *(provisional)* | Prestamista de horas. |
 | **Doctor Fanfarrio** *(provisional)* | Vende relojes «que ahorran tiempo». Para temporadas siguientes. |
 | **Consejero Ezran** *(provisional)* | Consejero mayor. Cree que el orden protege a la gente. Para temporadas siguientes. |
 | **Toridio** *(provisional)* | Dueño de la taberna. Rompió sus cadenas y no se atreve a mover una mesa. |

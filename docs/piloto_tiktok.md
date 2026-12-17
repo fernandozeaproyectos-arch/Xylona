@@ -15,12 +15,12 @@ Vertical 9:16 (1080×1920) · 35 segundos · 10 planos · unas 65 palabras habla
 |---|---|---|---|---|
 | 1 | 0:00–0:02 | Primer plano | Celóh mira a cámara con un plato enfrente. La frase aparece escrita grande. | CELÓH: «Ya casi es mi Ratificación. Hoy lo arruiné.» Un tenedor cae al plato. |
 | 2 | 0:02–0:06 | General, desde arriba | La mesa completa, con la familia acomodada de arriba abajo en la pantalla vertical. En la pared cuelga una escobita de bebé. | CELÓH (voz en off): «En Xylona, a los dieciséis aceptas el oficio que te tocó de bebé.» |
-| 3 | 0:06–0:10 | Medio | Ferrán, de pie, lee un pergamino con sello. Al terminar, todos aplauden; Aryeh aplaude de más. | FERRÁN (orgulloso): «"Celóh Félide se ratificará barrendero, como dictó su estornudo."» Aplausos. |
+| 3 | 0:06–0:10 | Medio | Ferrán, de pie, lee un pergamino con sello. Al terminar, todos aplauden; Aryeh aplaude de más. | FERRÁN (orgulloso): «"Celóh se ratificará como barrendero, tal como lo dictó su estornudo."» Aplausos. |
 | 4 | 0:10–0:13 | Primer plano | Celóh sonríe, de buena fe, sin ganas de pelear. | CELÓH: «Gracias. Oye, pa… ¿y si no quiero barrer?» |
 | 5 | 0:13–0:15 | Detalle | El reloj de arena del abuelo: la arena se detiene en el aire. | El aplauso se corta en seco. Silencio total. |
 | 6 | 0:15–0:18 | Primer plano | Aryeh, con el tenedor congelado a medio camino. | ARYEH (susurro): «Celóh…» |
-| 7 | 0:18–0:21 | Medio | Ferrán no lo mira. Enrolla el pergamino despacio. | FERRÁN: «Nadie ha dicho que no. Nunca.» |
-| 8 | 0:21–0:25 | Dos planos cortos | Celóh pregunta. Corte: Ferrán y el abuelo se miran un instante y desvían la vista. | CELÓH: «¿Nadie? ¿Ni una vez?» |
+| 7 | 0:18–0:21 | Medio | Ferrán no lo mira. Enrolla el pergamino despacio. | FERRÁN: «Nadie ha dicho que no. ¡Nunca!» |
+| 8 | 0:21–0:25 | Dos planos cortos | Celóh pregunta. Corte: Ferrán y el abuelo se miran un instante y desvían la vista. | CELÓH: «¿Nadie? ¿Ni una sola vez?» |
 | 9 | 0:25–0:31 | General | Ferrán se levanta y se va. Queda su silla vacía. La arena del abuelo vuelve a caer, de golpe. | FERRÁN: «Esa pregunta nos va a costar.» Sonido de arena cayendo. |
 | 10 | 0:31–0:35 | Acercamiento a Celóh | El mundo se congela: todos quietos y más pálidos. Solo Celóh se mueve y voltea a cámara. Aparece la pregunta para el público. | CELÓH: «Yo solo pregunto.» |
 

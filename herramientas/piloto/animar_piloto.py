@@ -16,13 +16,13 @@ LINES = {k: (who, txt) for k, who, txt in FIN['lines']}
 LDUR = FIN['dur']
 LT = dict(L1=0.15, L2=3.80, L3=7.85, L4=13.85, L5=18.55, L6=19.85, L7=22.90, L8=26.30, L9=31.55)
 SHOWN = {  # texto en pantalla (con tilde y X); el TTS usa la ortografía fonética
-    'L1': 'Ya casi es mi Ratificación. Hoy lo arruiné.',
+    'L1': 'Ya casi es mi Ratificación. ¡Hoy lo arruiné!',
     'L2': 'En Xylona, a los dieciséis aceptas el oficio que te tocó de bebé.',
-    'L3': '«Celóh Félide se ratificará como barrendero, tal como lo dictó su estornudo.»',
+    'L3': '«Celóh se ratificará como barrendero, tal como lo dictó su estornudo.»',
     'L4': 'Gracias. Oye, pa… ¿y si no quiero barrer?',
     'L5': 'Celóh…',
-    'L6': 'Nadie ha dicho que no… ¡Nunca!',
-    'L7': '¿Nadie? ¿Ni una vez?',
+    'L6': 'Nadie ha dicho que no. ¡Nunca!',
+    'L7': '¿Nadie? ¿Ni una sola vez?',
     'L8': 'Esa pregunta nos va a costar.',
     'L9': 'Yo solo pregunto.'}
 SHOTS = [  # (inicio, fin, tipo)
@@ -89,9 +89,9 @@ def fig(name):
     return Image.open(P + name + '.png').convert('RGBA')
 
 # figuras en alta resolución: (imagen, boca (x, y, ancho), pivote del cuello)
-CEL = fig('ocelotesheet_623_496').crop((0, 0, 1127, 2100)); CEL_M = (680, 832, 175); CEL_NECK = (690, 960)
-ARY = fig('leonsheet_608_496').crop((0, 0, 1145, 2100)); ARY_M = (850, 828, 185); ARY_NECK = (850, 980)
-FER = fig('leon_padre_101_287').crop((0, 0, 980, 2400)); FER_M = (530, 527, 150); FER_NECK = (530, 650)
+CEL = fig('hi_ocelote'); CEL_M = (845, 837, 175); CEL_NECK = (850, 960)
+ARY = fig('hi_leon'); ARY_M = (860, 838, 185); ARY_NECK = (860, 990)
+FER = fig('hi_leon_padre'); FER_M = (540, 537, 150); FER_NECK = (540, 660)
 CHAR = {n: Image.open(REPO + 'char/' + n + '.png').convert('RGBA') for n in ['ocelote', 'leon', 'leon_padre', 'abuelo']}
 
 def draw_mouth(img, m, o, s):
@@ -357,10 +357,10 @@ def shot_frame(t):
         fr = closeup(t, 'celoh', s=0.84, top=430 - 30 * ease(p))
         fr.alpha_composite(VIG_RGBA)
         hook_font = ImageFont.truetype(FONT_HOOK, 98)
-        a1 = ease((t - 0.10) / 0.18); a2 = ease((t - 1.95) / 0.18)
+        a1 = ease((t - 0.10) / 0.18); a2 = ease((t - 1.30) / 0.18)
         if a1 > 0: text_block(fr, [('YA CASI ES MI', (255, 255, 255)), ('RATIFICACIÓN.', (255, 255, 255))], hook_font, 95, None, stroke=12, pop=1 + 0.2 * (1 - a1))
         if a2 > 0: text_block(fr, [('HOY LO ARRUINÉ.', (255, 214, 0))], ImageFont.truetype(FONT_HOOK, 112), 1300, None, stroke=13, pop=1 + 0.25 * (1 - a2))
-        if t > 3.45: fr = shake_img(fr, (t - 3.45) * 30, 10)
+        if t > 2.50: fr = shake_img(fr, (t - 2.50) * 30, 10)
         return fr
     if kind in ('wide_intro', 'wide_clap', 'wide_exit'):
         if kind == 'wide_intro':
@@ -372,10 +372,10 @@ def shot_frame(t):
         return finish(cam(c, 1.05, 700, 1480, shake=sh, t=t))
     if kind == 'fer_read' or kind == 'fer_cost' or kind == 'fer_roll':
         fr = BG_CLOSE.convert('RGBA').copy()
-        top = 300 - 40 * ease(p)
-        fr = closeup(t, 'ferran', bg=fr, s=1.12, top=top)
+        top = 330 - 40 * ease(p)
+        fr = closeup(t, 'ferran', bg=fr, s=0.92, top=top)
         of = 1.0 if kind == 'fer_read' else (1 - 0.85 * ease(p) if kind == 'fer_roll' else 0.15)
-        sc = scroll(640, of); fr.alpha_composite(sc, (int(W / 2 - sc.width / 2), int(1380 - sc.height * 0.2)))
+        sc = scroll(720, of); fr.alpha_composite(sc, (int(W / 2 - sc.width / 2), int(1640 - sc.height)))
         return finish(fr)
     if kind == 'cel_ask' or kind == 'cel_nadie':
         fr = closeup(t, 'celoh', s=0.95 + 0.06 * ease(p), top=250)
@@ -457,14 +457,16 @@ def synth_audio():
             bf = notes[ch][0] / 2; d = 3 * beat; x = tt(d); s = np.sin(2 * np.pi * bf * x) * np.exp(-x * 1.2) * 0.18
             ii = int(bt * SR); jj = min(N, ii + len(s)); music[ii:jj] += s[:jj - ii]
     music[int(T_STOP * SR):] = 0
-    out += music * 0.55
+    voice = np.abs(out); env = np.convolve(voice, np.ones(4800) / 4800, 'same'); duck = np.where(env > 0.01, 0.45, 1.0)
+    duck = np.convolve(duck, np.ones(9600) / 9600, 'same')
+    out += music * 0.55 * duck
     # tono de cuarto (silencio total cuando la arena se detiene)
     room = np.cumsum(rng.normal(0, 1, N)).astype(np.float32); room -= np.convolve(room, np.ones(2000) / 2000, 'same'); room *= 0.0009
     room[int(T_STOP * SR):int(18.35 * SR)] = 0
     out += room
     # tenedor que cae
     x = tt(0.9); clink = sum(np.sin(2 * np.pi * f * x) * np.exp(-x * dcy) for f, dcy in [(2380, 9), (3710, 12), (5150, 15), (6900, 20)]) * 0.22
-    add(clink.astype(np.float32), 3.45); add(clink.astype(np.float32) * 0.5, 3.62)
+    add(clink.astype(np.float32), 2.50); add(clink.astype(np.float32) * 0.5, 2.67)
     # aplausos, cortados en seco
     ap = np.zeros(int(1.3 * SR), np.float32)
     for i in range(260):
@@ -487,7 +489,7 @@ def synth_audio():
     x = tt(1.5); add((np.sin(2 * np.pi * 523.3 * x) * np.exp(-x * 2.5) * 0.12 + np.sin(2 * np.pi * 784 * x) * np.exp(-x * 3) * 0.07).astype(np.float32), 32.85)
     # pequeños «pops» de texto del gancho
     x = tt(0.08); pop = (np.sin(2 * np.pi * 900 * x * (1 + 3 * x)) * np.exp(-x * 60) * 0.18).astype(np.float32)
-    add(pop, 0.10); add(pop, 1.95)
+    add(pop, 0.10); add(pop, 1.30)
     sf.write(A + 'mix_raw.wav', np.stack([out, out], 1), SR)
 
 # ---------------------------------------------------------------- render en paralelo

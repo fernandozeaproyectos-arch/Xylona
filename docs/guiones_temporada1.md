@@ -49,8 +49,8 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
 | 0–2 | Celóh, primer plano, frente a su plato. | CELÓH (a cámara): «Ya casi es mi Ratificación. Hoy lo arruiné.» |
-| 2–10 | La mesa. Ferrán de pie lee un pergamino con sello. Aryeh y el abuelo sonríen. | CELÓH (voz en off): «En Xylona, a los dieciséis aceptas el oficio que te tocó de bebé.» FERRÁN (orgulloso): «"Celóh Félide se ratificará barrendero, como dictó su estornudo."» Todos aplauden. |
-| 10–25 | Celóh sonríe, de buena fe. El aplauso se corta. La arena de la Ampolleta del abuelo se detiene en el aire. Ferrán y el abuelo se miran un instante. | CELÓH: «Gracias. Oye, pa… ¿y si no quiero barrer?» Silencio total. ARYEH (susurro): «Celóh…» FERRÁN: «Nadie ha dicho que no. Nunca.» CELÓH: «¿Nadie? ¿Ni una vez?» |
+| 2–10 | La mesa. Ferrán de pie lee un pergamino con sello. Aryeh y el abuelo sonríen. | CELÓH (voz en off): «En Xylona, a los dieciséis aceptas el oficio que te tocó de bebé.» FERRÁN (orgulloso): «"Celóh se ratificará como barrendero, tal como lo dictó su estornudo."» Todos aplauden. |
+| 10–25 | Celóh sonríe, de buena fe. El aplauso se corta. La arena de la Ampolleta del abuelo se detiene en el aire. Ferrán y el abuelo se miran un instante. | CELÓH: «Gracias. Oye, pa… ¿y si no quiero barrer?» Silencio total. ARYEH (susurro): «Celóh…» FERRÁN: «Nadie ha dicho que no. ¡Nunca!» CELÓH: «¿Nadie? ¿Ni una sola vez?» |
 | 25–31 | Ferrán enrolla el pergamino y se va. La arena vuelve a caer, de golpe. | FERRÁN: «Esa pregunta nos va a costar.» |
 | 31–35 | El mundo se congela. Celóh a cámara. | CELÓH: «Yo solo pregunto.» |
 
@@ -195,7 +195,7 @@ La versión plano por plano para TikTok está en [`piloto_tiktok.md`](piloto_tik
 | 0–2 | Celóh a cámara, sentado en una silla vieja llena de nombres tallados. | CELÓH: «Mi nombre está tallado once veces en la silla de castigo.» |
 | 2–10 | Clase de hechizos. Todos giran la varita igual. | CALEB: «La varita se gira a la izquierda. Siempre.» |
 | 10–25 | Celóh pregunta con calma. Caleb contesta cada vez más rápido. Corte: Celóh en la Silla, tallando su nombre por duodécima vez. | CELÓH: «¿Por qué?» CALEB: «Porque a la derecha es de mala educación.» CELÓH: «¿Y quién lo decidió?» CALEB: «Los que sabían.» CELÓH: «¿Y ellos cómo sa…?» CALEB: «¡A la Silla!» |
-| 25–31 | Celóh pasa el dedo por la madera. Debajo de todos, un nombre muy viejo: **KASPER**. Al mismo tiempo, Caleb sella una carta: «Al señor Ferrán Félide. Asunto: la Ratificación de su hijo». | El sello golpea la mesa. La arena se detiene en el aire. |
+| 25–31 | Celóh pasa el dedo por la madera. Debajo de todos, un nombre muy viejo: **KASPER**. Al mismo tiempo, Caleb sella una carta: «Al señor Ferrán. Asunto: la Ratificación de su hijo». | El sello golpea la mesa. La arena se detiene en el aire. |
 | 31–35 | El mundo se congela. | CELÓH (a cámara): «Yo solo pregunto.» (Pausa; mira la silla.) «…¿Kasper?» |
 
 **En pantalla:** ¿Te castigaron alguna vez por preguntar?
