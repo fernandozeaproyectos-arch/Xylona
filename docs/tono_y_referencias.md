@@ -26,10 +26,10 @@ Escritor, actor y conferencista mexicano.
 - **Lo que tomamos:** el miedo como guardián (nadie es el malo); salirse del guion; el tiempo que no se vivió (el cofre del abuelo); temas duros contados con humor; cuestionar la fe con argumentos.
 - **Lo que no:** el título, el dragón, sus frases. Es muy conocido en México y el público lo notaría.
 
-### Diego Dreyfus
-Creador de videos en YouTube que lo cuestiona absolutamente todo.
-- **Lo que tomamos:** la actitud de no dejar ninguna idea sin revisar.
-- **Pendiente:** falta el enlace a su canal para conocer su estilo y sus temas.
+### Diego Dreyfus · *Te vas a morir*
+Filósofo y creador de contenido de Monterrey. Su podcast y canal [*Te vas a morir*](https://youtube.com/@tevasamorir) se describe como un espacio sin filtros para cuestionarlo todo, filosofar, divertirse y recordar que te vas a morir.
+- **Lo que tomamos:** no dejar ninguna idea sin revisar; hablar de filosofía sin solemnidad; y el *memento mori*: recordar que el tiempo se acaba para vivir mejor. En Xylona eso se ve, porque la moneda es tiempo: la arena que cae, el cofre del abuelo que nunca se gastó.
+- **Lo que no:** su nombre, sus frases ni el formato de conversación.
 
 ### Los Simpson
 - **Lo que tomamos:** el formato. Capítulos sueltos, un pueblo lleno de personajes que se repiten, un protagonista que no envejece y todo vuelve a su lugar al final.
