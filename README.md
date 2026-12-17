@@ -24,3 +24,13 @@ y entra a http://localhost:8000.
 | `assets/chars.json` | Medidas de cada personaje y sus caras |
 | `assets/logo.png` | Logo de Xylona |
 | `video/` | Pósters y kit del clip piloto "Lo arruiné" |
+
+## Piezas para animar (`assets/rig/`)
+
+Cada personaje armado por partes tiene su carpeta en `assets/rig/<personaje>/`:
+
+- Una imagen por capa (`cuerpo.png`, `cabeza.png`, `brazo_izq.png`, `brazo_der.png` y, si hace falta, `relleno.png`), todas del mismo tamaño que la imagen del juego, ya colocadas en su sitio y con el mismo contorno negro fino.
+- `rig.json` dice el orden de las capas (de atrás hacia adelante) y el punto de giro de cada una (hombro o cuello), en píxeles.
+- `relleno.png` va siempre al fondo: tapa las uniones de los hombros, botones y ojos para que no se vea el fondo al mover los brazos.
+
+`brazo_izq` y `brazo_der` son el brazo que se ve a la izquierda y a la derecha de la pantalla.

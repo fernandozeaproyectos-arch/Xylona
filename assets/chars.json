@@ -1,8 +1,8 @@
 {
  "leon": {
   "src": "char/leon.png",
-  "w": 533,
-  "h": 1000,
+  "w": 541,
+  "h": 1012,
   "faces": [
    "face/leon_0.png",
    "face/leon_1.png",
@@ -11,8 +11,8 @@
  },
  "leon_padre": {
   "src": "char/leon_padre.png",
-  "w": 370,
-  "h": 1000,
+  "w": 377,
+  "h": 1012,
   "faces": [
    "face/leon_padre_0.png",
    "face/leon_padre_1.png",
@@ -21,8 +21,8 @@
  },
  "coneja": {
   "src": "char/coneja.png",
-  "w": 260,
-  "h": 1000,
+  "w": 266,
+  "h": 1012,
   "faces": [
    "face/coneja_0.png",
    "face/coneja_1.png",
@@ -31,8 +31,8 @@
  },
  "ocelote": {
   "src": "char/ocelote.png",
-  "w": 488,
-  "h": 1000,
+  "w": 486,
+  "h": 1012,
   "faces": [
    "face/ocelote_0.png",
    "face/ocelote_1.png",
@@ -41,32 +41,32 @@
  },
  "hippie": {
   "src": "char/hippie.png",
-  "w": 633,
-  "h": 1000,
+  "w": 589,
+  "h": 1012,
   "faces": []
  },
  "gordo": {
   "src": "char/gordo.png",
-  "w": 325,
-  "h": 1000,
+  "w": 330,
+  "h": 1012,
   "faces": []
  },
  "lechuza": {
   "src": "char/lechuza.png",
-  "w": 483,
-  "h": 1000,
+  "w": 491,
+  "h": 1012,
   "faces": []
  },
  "bruja": {
   "src": "char/bruja.png",
-  "w": 483,
-  "h": 1000,
+  "w": 491,
+  "h": 1012,
   "faces": []
  },
  "gavilan": {
   "src": "char/gavilan.png",
-  "w": 528,
-  "h": 1000,
+  "w": 506,
+  "h": 1012,
   "faces": [
    "face/gavilan_0.png",
    "face/gavilan_1.png",
@@ -75,8 +75,8 @@
  },
  "raton": {
   "src": "char/raton.png",
-  "w": 568,
-  "h": 1000,
+  "w": 577,
+  "h": 1012,
   "faces": [
    "face/raton_0.png",
    "face/raton_1.png",
@@ -85,8 +85,8 @@
  },
  "lagarto": {
   "src": "char/lagarto.png",
-  "w": 542,
-  "h": 1000,
+  "w": 571,
+  "h": 1012,
   "faces": [
    "face/lagarto_0.png",
    "face/lagarto_1.png",
@@ -96,8 +96,8 @@
  },
  "mago": {
   "src": "char/mago.png",
-  "w": 351,
-  "h": 1000,
+  "w": 358,
+  "h": 1012,
   "faces": [
    "face/mago_0.png",
    "face/mago_1.png"
@@ -105,8 +105,8 @@
  },
  "encapuchado": {
   "src": "char/encapuchado.png",
-  "w": 685,
-  "h": 1000,
+  "w": 692,
+  "h": 1012,
   "faces": [
    "face/encapuchado_0.png",
    "face/encapuchado_1.png",
@@ -117,8 +117,8 @@
  },
  "sabio": {
   "src": "char/sabio.png",
-  "w": 288,
-  "h": 1000,
+  "w": 285,
+  "h": 1012,
   "faces": [
    "face/sabio_0.png",
    "face/sabio_1.png",
@@ -127,16 +127,16 @@
  },
  "abuelo": {
   "src": "char/abuelo.png",
-  "w": 669,
-  "h": 1000,
+  "w": 678,
+  "h": 1012,
   "faces": [
    "face/abuelo_0.png"
   ]
  },
  "toridio": {
   "src": "char/toridio.png",
-  "w": 422,
-  "h": 1000,
+  "w": 429,
+  "h": 1012,
   "faces": []
  }
 }
