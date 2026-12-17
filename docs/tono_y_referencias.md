@@ -128,6 +128,21 @@ Ningún capítulo nombra la realidad. El público la reconoce solo.
 | «Si lo dicen todos, es cierto» | Un chisme de Murina corre más rápido que la arena | Platón, la caverna |
 | «Firma aquí, es puro trámite» | La letra chiquita de la Ratificación | John Locke |
 
+### Temas de partida tomados de Dreyfus
+
+Los títulos de sus cursos (el dinero, el éxito, la muerte, la mente, el cuerpo, el amor, los hijos) nos sirven **solo como tema de partida**. No usamos su contenido, sus ideas concretas ni sus frases: cada tema se cuenta con la lógica, las costumbres y los personajes de Xylona.
+
+| Tema | Idea de capítulo, estilo Xylona | Filósofo posible |
+|---|---|---|
+| El dinero | Celóh descubre que Ferrán pidió tiempo prestado a Don Aquilino para pagar la fiesta de la Ratificación. Todos celebran con arena que no es suya. | Georg Simmel, *Filosofía del dinero* |
+| El presente | En Xylona todo el tiempo se puede guardar en el cofre, menos un atardecer. Celóh intenta embotellar uno. | Horacio, *carpe diem* |
+| El éxito | El premio al Barrendero del Año es para quien barrió más plaza limpia. Don Tiberio lo gana siempre, agotado. | Byung-Chul Han, *La sociedad del cansancio* |
+| La muerte | El pueblo ensaya cada año su llegada a La Copa para no hacer el ridículo. Celóh pregunta quién ha vuelto para contar cómo es. | Epicuro |
+| La mente | Todos oyen por dentro una voz que les dice lo correcto. Celóh descubre que tiene la voz del Director Caleb. | Descartes |
+| El cuerpo | Fanfarrio vende una pomada para que no crezcan las orejas, por si alguien preguntó de más. | Spinoza |
+| El amor | En Xylona las parejas se unen por estornudos compatibles. Sayra no estornuda hacia nadie. | Erich Fromm, *El arte de amar* |
+| Los hijos | Celóh le pregunta a Ferrán qué quería ser él antes de su estornudo. Ferrán no se acuerda. | Khalil Gibran |
+
 ---
 
 ## La religión
