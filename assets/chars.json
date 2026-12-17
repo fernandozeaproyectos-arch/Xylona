@@ -65,7 +65,7 @@
  },
  "gavilan": {
   "src": "char/gavilan.png",
-  "w": 510,
+  "w": 505,
   "h": 1000,
   "faces": [
    "face/gavilan_0.png",
@@ -127,7 +127,7 @@
  },
  "abuelo": {
   "src": "char/abuelo.png",
-  "w": 681,
+  "w": 666,
   "h": 1000,
   "faces": [
    "face/abuelo_0.png"
@@ -135,7 +135,7 @@
  },
  "toridio": {
   "src": "char/toridio.png",
-  "w": 404,
+  "w": 417,
   "h": 1000,
   "faces": []
  }
