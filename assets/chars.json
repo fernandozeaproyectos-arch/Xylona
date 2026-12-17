@@ -21,7 +21,7 @@
  },
  "coneja": {
   "src": "char/coneja.png",
-  "w": 266,
+  "w": 273,
   "h": 1012,
   "faces": [
    "face/coneja_0.png",
@@ -105,7 +105,7 @@
  },
  "encapuchado": {
   "src": "char/encapuchado.png",
-  "w": 692,
+  "w": 795,
   "h": 1012,
   "faces": [
    "face/encapuchado_0.png",
