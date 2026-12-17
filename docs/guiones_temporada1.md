@@ -47,13 +47,15 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
 | 0–2 | Celóh, primer plano, frente a su plato. | CELÓH (a cámara): «Ya casi es mi Ratificación. Hoy lo arruiné.» |
-| 2–10 | La mesa. Ferrán de pie lee un pergamino con sello. Aryeh y el abuelo sonríen. | FERRÁN (orgulloso): «"Celóh Félide se ratificará barrendero, como dictó su estornudo."» Todos aplauden. |
+| 2–10 | La mesa. Ferrán de pie lee un pergamino con sello. Aryeh y el abuelo sonríen. | CELÓH (voz en off): «En mi pueblo, a los dieciséis aceptas el oficio que te tocó de bebé.» FERRÁN (orgulloso): «"Celóh Félide se ratificará barrendero, como dictó su estornudo."» Todos aplauden. |
 | 10–25 | Celóh sonríe, de buena fe. El aplauso se corta. La arena de la Ampolleta del abuelo se detiene en el aire. Ferrán y el abuelo se miran un instante. | CELÓH: «Gracias. Oye, pa… ¿y si no quiero barrer?» Silencio total. ARYEH (susurro): «Celóh…» FERRÁN: «Nadie ha dicho que no. Nunca.» CELÓH: «¿Nadie? ¿Ni una vez?» |
 | 25–31 | Ferrán enrolla el pergamino y se va. La arena vuelve a caer, de golpe. | FERRÁN: «Esa pregunta nos va a costar.» |
 | 31–35 | El mundo se congela. Celóh a cámara. | CELÓH: «Yo solo pregunto.» |
 
 **En pantalla:** ¿Qué decidieron por ti antes de que pudieras hablar?
 **Descripción:** «Una vida sin examen no vale la pena vivirse.» — Sócrates
+
+La versión plano por plano para TikTok está en [`piloto_tiktok.md`](piloto_tiktok.md).
 
 *Nota:* la mirada entre Ferrán y el abuelo es una pista de que alguien sí dijo que no. Sirve para la propuesta de la mamá, pero no la confirma.
 
