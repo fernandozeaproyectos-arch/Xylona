@@ -28,6 +28,7 @@ Escritor, actor y conferencista mexicano.
 
 ### Diego Dreyfus · *Te vas a morir*
 Filósofo y creador de contenido de Monterrey. Su podcast y canal [*Te vas a morir*](https://youtube.com/@tevasamorir) se describe como un espacio sin filtros para cuestionarlo todo, filosofar, divertirse y recordar que te vas a morir.
+Instagram: [@diegodreyfus](https://www.instagram.com/diegodreyfus).
 - **Lo que tomamos:** no dejar ninguna idea sin revisar; hablar de filosofía sin solemnidad; y el *memento mori*: recordar que el tiempo se acaba para vivir mejor. En Xylona eso se ve, porque la moneda es tiempo: la arena que cae, el cofre del abuelo que nunca se gastó.
 - **Lo que no:** su nombre, sus frases ni el formato de conversación.
 
