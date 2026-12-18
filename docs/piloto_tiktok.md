@@ -1,7 +1,7 @@
 # Xylona · Piloto para TikTok
 
 **Capítulo 1 · El estornudo**
-Vertical 9:16 (1080×1920) · 25 segundos · 7 planos · unas 50 palabras habladas
+Vertical 9:16 (1080×1920) · 26 segundos · 7 planos · unas 50 palabras habladas
 
 **Personajes:** Celóh y Teco (más dos bebés)
 **Filósofo:** Jean-Paul Sartre: primero existes, después decides qué ser.
@@ -18,19 +18,19 @@ Vertical 9:16 (1080×1920) · 25 segundos · 7 planos · unas 50 palabras hablad
 | 3 | 0:07–0:11 | Teco adulto ronca sobre una almohada gigante, con medalla. Le llueven relojes de arena: su sueldo en tiempo. Después de la frase, la cámara se acerca al letrero de EMPLEADO DEL AÑO y se queda ahí, sin subtítulos, para que dé tiempo de leerlo. | «Le pagan por dormir.» Ronquidos y clinc de cristal. |
 | 4 | 0:11–0:14 | Un bebé en su canasta, al borde de un acantilado. La pluma. Estornuda hacia el vacío y la canasta se inclina hacia el borde. Corte a negro. | «Mi primo, hacia un acantilado.» Viento. «¡Achú!» |
 | 5 | 0:14–0:16 | Negro. | Silbido de caída. «Carrera cortísima.» |
-| 6 | 0:16–0:20 | Celóh con su escoba. Sello rojo: BARRENDERO. | «A mí me tocó la escoba. Pregunté si podía cambiar.» |
-| 7 | 0:20–0:25 | Corte seco, sin música: una alfombra con un bulto del tamaño de Celóh, la escoba recargada al lado y su cola asomando. El bulto se mueve al hablar. | CELÓH (voz ahogada): «…Yo solo pregunto.» |
+| 6 | 0:16–0:20 | Celóh con su escoba. Sello rojo con contorno blanco: BARRENDERO. Al terminar la frase, una escoba gigante entra desde la izquierda y lo barre fuera de cuadro como si fuera polvo. | «A mí me tocó la escoba. Pregunté si podía cambiar.» Barrida y silbato de caricatura. |
+| 7 | 0:20–0:26 | Corte seco, sin música: ¡pomf!, sale polvo y aparece de golpe un bulto del tamaño de Celóh bajo la alfombra, la escoba recargada al lado y su cola asomando. El bulto se mueve al hablar. | CELÓH (voz ahogada): «…Yo solo pregunto.» |
 
-**Texto final en pantalla:** ¿Quién eligió lo que vas a estudiar? · logo de Xylona · «se dice Shilona»
+**Texto final en pantalla:** ¿Quién eligió lo que vas a estudiar? · logo grande de Xylona. La pronunciación («Shilona») va en la bio del perfil, no en el video.
 
 ## Por qué funciona
 
 - **Una sola idea:** el estornudo decide tu vida. Se entiende con la primera frase.
 - **Regla de tres:** el flojo al que le va bien (sátira), el primo del acantilado (humor negro) y Celóh, que rompe el patrón: a él no lo castiga el estornudo, sino preguntar.
-- **El remate se ve sin pensar:** la escoba junto al bulto vuelve literal «barrer debajo de la alfombra».
+- **El remate se ve sin pensar:** primero lo barren como polvo y luego aparece el bulto bajo la alfombra: «barrer debajo de la alfombra», literal.
 - **Su firma** («yo solo pregunto») dicha desde abajo de la alfombra.
 - **Ritmo:** cada chiste visual tiene su pausa. Lo que hay que leer (letreros, sellos) aparece cuando nadie habla.
-- **25 segundos** se repiten más que 35; el final enlaza con el inicio.
+- **26 segundos** se repiten más que 35; el final enlaza con el inicio.
 
 ## Notas de producción
 

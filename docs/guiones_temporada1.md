@@ -46,7 +46,7 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 
 ## Clip 1 · El estornudo (piloto)
 
-**Duración:** 25 segundos · **Lugar:** recuerdos de bebés, la recámara de Teco, un acantilado y la cocina · **Personajes:** Celóh, Teco · **Costo:** a Celóh lo barren debajo de la alfombra
+**Duración:** 26 segundos · **Lugar:** recuerdos de bebés, la recámara de Teco, un acantilado y la cocina · **Personajes:** Celóh, Teco · **Costo:** a Celóh lo barren debajo de la alfombra
 
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
@@ -55,8 +55,8 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 | 7–11 | Teco adulto ronca sobre una almohada gigante, con medalla. Le caen relojes de arena encima: su sueldo. La cámara se acerca al letrero de EMPLEADO DEL AÑO y se queda ahí, sin voz. | «Le pagan por dormir.» |
 | 11–14 | Un bebé (el primo) en su canasta, al borde de un acantilado. Estornuda hacia el vacío y la canasta se tambalea. Corte a negro. | «Mi primo, hacia un acantilado.» «¡Achú!» |
 | 14–16 | Negro. Se oye un silbido de caída. | «Carrera cortísima.» |
-| 16–20 | Celóh con su escoba. Sello: BARRENDERO. | «A mí me tocó la escoba. Pregunté si podía cambiar.» |
-| 20–25 | Corte seco: una alfombra con un bulto del tamaño de Celóh, la escoba recargada al lado y la cola de Celóh asomando. El bulto se mueve. | CELÓH (voz ahogada): «…Yo solo pregunto.» |
+| 16–20 | Celóh con su escoba. Sello: BARRENDERO. Una escoba gigante entra y lo barre fuera de cuadro, como polvo. | «A mí me tocó la escoba. Pregunté si podía cambiar.» |
+| 20–26 | Corte seco: ¡pomf!, aparece de golpe un bulto del tamaño de Celóh, la escoba recargada al lado y la cola de Celóh asomando. El bulto se mueve. | CELÓH (voz ahogada): «…Yo solo pregunto.» |
 
 **En pantalla:** ¿Quién eligió lo que vas a estudiar?
 **Descripción:** «La existencia precede a la esencia.» — Jean-Paul Sartre

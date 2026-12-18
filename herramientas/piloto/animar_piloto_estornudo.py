@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance
 S = '/tmp/claude-0/s/368799766077/scratchpad/'
 A = S + 'anim/'; P = A + 'parts/'; TTS = S + 'tts2/lines/'; REPO = '/home/user/xylona/assets/'
 OUT = A + 'out2/'; os.makedirs(OUT, exist_ok=True)
-W, H, FPS, DUR = 1080, 1920, 30, 25.5
+W, H, FPS, DUR = 1080, 1920, 30, 26.0
 NF = int(DUR * FPS)
 SR = 48000
 
@@ -15,7 +15,7 @@ SR = 48000
 FIN = json.load(open(TTS + 'final.json'))
 LINES = {k: (who, txt) for k, who, txt in FIN['lines']}
 LDUR = FIN['dur']
-LT = dict(L1=0.15, B1=3.80, L2=4.90, L2b=7.50, L3=11.40, B2=13.25, L4=14.85, L5=16.35, L6=21.10)
+LT = dict(L1=0.15, B1=3.80, L2=4.90, L2b=7.50, L3=11.40, B2=13.25, L4=14.85, L5=16.35, L6=21.55)
 SHOWN = {
     'L1': 'En mi pueblo, tu carrera la decide tu primer estornudo.',
     'L2': 'Teco estornudó hacia una almohada.',
@@ -27,11 +27,12 @@ SHOWN = {
 SNEEZE1, SNEEZE2 = LT['B1'] + 0.50, LT['B2'] + 0.50     # instante del «¡chú!»
 STAMP1, STAMP2 = SNEEZE1 + 0.30, 17.70
 T_BLACK = SNEEZE2 + 0.45
-C_B, C_C, C_D, C_E, C_F = 3.60, 7.20, 11.20, 16.20, 20.30
+C_B, C_C, C_D, C_E, C_F = 3.60, 7.20, 11.20, 16.20, 20.50
+T_SWEEP = 19.65
 SHOTS = [(0.00, C_B, 'hook'), (C_B, C_C, 'bebe_teco'), (C_C, C_D, 'teco'),
          (C_D, T_BLACK, 'acantilado'), (T_BLACK, C_E, 'negro'), (C_E, C_F, 'escoba'),
          (C_F, DUR, 'alfombra')]
-T_Q, T_LOGO = 22.80, 23.40
+T_Q, T_LOGO = 23.20, 23.70
 T_ZOOM = 8.95
 
 def ease(x):
@@ -273,6 +274,8 @@ def stamp(frame, text, t_rel, center, rot=-12, size=120):
     rng = np.random.default_rng(len(text)); a = np.array(L.getchannel('A')).astype(np.float32)
     a *= (rng.uniform(0.75, 1.0, a.shape) > 0.08)
     L.putalpha(Image.fromarray(a.astype(np.uint8)))
+    halo = L.getchannel('A').point(lambda v: 255 if v > 20 else 0).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(1))
+    Wt = Image.new('RGBA', L.size, (255, 255, 255, 255)); Wt.putalpha(halo); Wt.alpha_composite(L); L = Wt
     L = L.rotate(rot, resample=Image.BICUBIC, expand=True)
     frame.alpha_composite(L, (int(center[0] - L.width / 2), int(center[1] - L.height / 2)))
     return max(0.0, 1 - t_rel / 0.25) if t_rel < 0.25 else 0.0
@@ -327,14 +330,14 @@ def rug_frame(t):
     dd.line([(x0 + 60, yt), (x1 - 60, yt), (x1, yb), (x0, yb), (x0 + 60, yt)], fill=INK, width=7)
     # bulto del tamaño de Celóh: perfil que respira y se agita
     wig = 0.0
-    if C_F + 0.25 <= t < C_F + 0.65: wig = math.sin((t - C_F - 0.25) * 40) * 10
+    if C_F + 0.6 <= t < C_F + 1.0: wig = math.sin((t - C_F - 0.6) * 40) * 10
     if speaking(['L6'], t): wig = 12 * mouth_open(['L6'], t) + 3 * math.sin(t * 30)
     br = 6 * math.sin(t * 2.4)
     xs = np.linspace(170, 900, 90)
     prof = []
     for x in xs:
         u = (x - 170) / 730
-        h = 230 * math.sin(math.pi * u) ** 0.7 + 110 * math.exp(-((u - 0.16) / 0.08) ** 2)   # cuerpo + cabeza
+        h = (230 * math.sin(math.pi * u) ** 0.7 + 110 * math.exp(-((u - 0.16) / 0.08) ** 2)) * (back((t - C_F) / 0.3) if t - C_F < 0.3 else 1.0)   # cuerpo + cabeza
         h += br * math.sin(math.pi * u) + wig * math.sin(math.pi * u * 2.0 + t * 8) * math.sin(math.pi * u)
         prof.append((x, 1450 - h))
     poly = [(170, 1452)] + prof + [(900, 1452)]
@@ -367,6 +370,12 @@ def rug_frame(t):
     ex, ey = pts[-1]; dd.ellipse([ex - 26, ey - 26, ex + 26, ey + 26], fill=(40, 25, 15, 255), outline=INK, width=5)
     # escoba recargada junto al bulto
     fr.alpha_composite(BROOM_RUG, (40, 1560 - BROOM_RUG.height + 40))
+    if t - C_F < 0.6:            # polvo del golpe
+        q = (t - C_F) / 0.6; rng = np.random.default_rng(3)
+        for i in range(26):
+            a = rng.uniform(math.pi, 2 * math.pi); r0 = rng.uniform(60, 420) * (0.4 + q)
+            x = 540 + math.cos(a) * r0 * 1.3; y = 1460 + math.sin(a) * r0 * 0.5; rr = rng.uniform(20, 50)
+            dd.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(205, 185, 155, int(190 * (1 - q))))
     return fr
 
 # ---------------------------------------------------------------- textos
@@ -423,11 +432,11 @@ def hook_text(frame, t):
         y += text_center(frame, txt, hookf(int(sz * sc)), y, col, stroke=12) * 1.12 + 6
 
 # ---------------------------------------------------------------- planos
-def closeup(t, keys, top=330, s=0.92, extra=None):
+def closeup(t, keys, top=330, s=0.92, extra=None, dx=0.0, spin=0.0):
     fr = BG_CLOSE.copy()
     o = mouth_open(keys, t)
     rot = (1.6 * math.sin(t * 7.0) if speaking(keys, t) else 0) + 0.8 * math.sin(t * 1.3)
-    place_figure(fr, CEL, s, (CEL_M[0], 0), (W / 2, top + 8 * math.sin(t * 1.1)), mouth=CEL_M, o=o, rot=rot, neck=CEL_NECK, breathe=0.004 * math.sin(t * 2.2))
+    place_figure(fr, CEL, s, (CEL_M[0], 0), (W / 2 + dx, top + 8 * math.sin(t * 1.1)), mouth=CEL_M, o=o, rot=rot + spin, neck=CEL_NECK, breathe=0.004 * math.sin(t * 2.2))
     if extra: extra(fr)
     return fr
 
@@ -491,11 +500,23 @@ def teco_scene(t):
         fr = fr.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
     return fr
 
+SWEEPER = broom(1500).rotate(-72, resample=Image.BICUBIC, expand=True)
 def escoba_scene(t):
+    p = ease((t - T_SWEEP) / 0.5) if t > T_SWEEP else 0.0
+    dx = 1350 * p ** 1.3
     def extra(fr):
-        fr.alpha_composite(BROOM_BIG, (650, 600 + int(6 * math.sin(t * 1.4))))
-    fr = closeup(t, ['L5'], top=330, extra=extra)
-    sh = stamp(fr, 'BARRENDERO', t - STAMP2, (540, 1650), rot=-10, size=118)
+        fr.alpha_composite(BROOM_BIG, (int(650 + dx), 600 + int(6 * math.sin(t * 1.4))))
+    fr = closeup(t, ['L5'], top=330, extra=extra, dx=dx, spin=-25 * p)
+    sh = stamp(fr, 'BARRENDERO', t - STAMP2, (540 + dx, 1650), rot=-10, size=118)
+    if t > T_SWEEP - 0.2:
+        # una escoba gigante entra desde la izquierda y lo barre como polvo
+        q = ease((t - T_SWEEP + 0.2) / 0.7)
+        fr.alpha_composite(SWEEPER, (int(-SWEEPER.width + 380 + 1500 * q), 900))
+        rng = np.random.default_rng(7); dd = ImageDraw.Draw(fr)
+        for i in range(40):
+            x = W / 2 + dx - 300 + rng.uniform(-200, 250); y = rng.uniform(900, 1850)
+            rr = rng.uniform(25, 70) * (0.5 + p); al = int(170 * min(1, p * 3) * (1 - max(0, p - 0.7) / 0.3))
+            if al > 0: dd.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(200, 180, 150, al))
     return fr, sh
 
 def shot_frame(t):
@@ -532,7 +553,7 @@ def end_card(fr, t):
     if t >= T_Q:
         a = ease((t - T_Q) / 0.3)
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(L)
-        dd.rectangle([0, 0, W, 760], fill=(10, 8, 6, int(150 * a)))
+        dd.rectangle([0, 0, W, 1080], fill=(10, 8, 6, int(150 * a)))
         y = 170
         for i, line in enumerate(['¿Quién eligió', 'lo que vas', 'a estudiar?']):
             sc = back((t - T_Q - i * 0.08) / 0.2) if t - T_Q - i * 0.08 < 0.2 else 1.0
@@ -541,12 +562,12 @@ def end_card(fr, t):
         fr.alpha_composite(L)
     if t >= T_LOGO:
         a = ease((t - T_LOGO) / 0.3)
-        lg = LOGO.resize((520, int(520 * LOGO.height / LOGO.width)), Image.LANCZOS)
+        sc = back((t - T_LOGO) / 0.3) if t - T_LOGO < 0.3 else 1.0
+        lw_ = int(880 * sc); lg = LOGO.resize((lw_, int(lw_ * LOGO.height / LOGO.width)), Image.LANCZOS)
+        glow = lg.getchannel('A').filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.85))
+        G = Image.new('RGBA', lg.size, (255, 245, 220, 255)); G.putalpha(glow); G.alpha_composite(lg); lg = G
         lg.putalpha(lg.getchannel('A').point(lambda v: int(v * a)))
-        fr.alpha_composite(lg, ((W - lg.width) // 2, 1640))
-        L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        text_center(L, 'se dice «Shilona»', nunito(46, 'Bold'), 1640 + lg.height + 6, (255, 255, 255), stroke=6)
-        L.putalpha(L.getchannel('A').point(lambda v: int(v * a))); fr.alpha_composite(L)
+        fr.alpha_composite(lg, ((W - lg.width) // 2, 860 - lg.height // 2))
 
 def render(t):
     fr = shot_frame(t)
@@ -618,7 +639,13 @@ def synth_audio():
     add(out, (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * x / 0.9) * 0.07).astype(np.float32), T_BLACK + 0.05)
     # alfombra: tono grave y crujido
     x = tt(DUR - C_F); add(out, (np.sin(2 * np.pi * 55 * x) * np.minimum(x * 2, 1) * 0.05).astype(np.float32), C_F)
-    x = tt(0.4); add(out, (np.convolve(rng.normal(0, 1, len(x)), np.ones(8) / 8, 'same') * np.exp(-x * 8) * 0.15).astype(np.float32), C_F + 0.25)
+    x = tt(0.4); add(out, (np.convolve(rng.normal(0, 1, len(x)), np.ones(8) / 8, 'same') * np.exp(-x * 8) * 0.15).astype(np.float32), C_F + 0.6)
+    x = tt(0.3); add(out, (np.sin(2 * np.pi * 90 * x) * np.exp(-x * 12) * 0.5 + np.convolve(rng.normal(0, 1, len(x)), np.ones(40) / 40, 'same') * np.exp(-x * 15) * 0.6).astype(np.float32), C_F)
+    for k_, st in enumerate((T_SWEEP - 0.2, T_SWEEP + 0.15)):
+        x = tt(0.35); n = rng.normal(0, 1, len(x)); n = n - np.convolve(n, np.ones(6) / 6, 'same')
+        add(out, (n * np.sin(np.pi * x / 0.35) ** 2 * 0.18).astype(np.float32), st)
+    x = tt(0.45); f = 500 + 1500 * (x / 0.45) ** 1.5
+    add(out, (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * x / 0.45) * 0.09).astype(np.float32), T_SWEEP)
     # campanita final
     x = tt(2.0); bell = sum(np.sin(2 * np.pi * f * x) * np.exp(-x * dc) * g for f, dc, g in [(1046, 2.2, 0.14), (1568, 3, 0.07), (2093, 4, 0.04)])
     add(out, bell.astype(np.float32), T_Q)
