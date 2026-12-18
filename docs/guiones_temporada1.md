@@ -8,7 +8,7 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 
 ## Reglas para los doce clips
 
-**Lección del piloto: en la simpleza está el éxito.** Una sola idea que se entienda con la primera frase, un chiste cada 3 o 4 segundos que suba de tono hasta el humor negro, y un remate que rompa el patrón. Mejor 20 segundos que se repiten que 35 que se explican. Los clips 2 al 12 se van a ajustar con esta regla.
+**Lección del piloto: en la simpleza está el éxito.** Una sola idea que se entienda con la primera frase, un chiste cada 3 o 4 segundos que suba de tono hasta el humor negro, y un remate que rompa el patrón. Mejor 25 segundos que se repiten que 35 que se explican. Y todo lo que haya que leer (un letrero, un sello) aparece cuando nadie habla, con tiempo para verlo. Los clips 2 al 12 se van a ajustar con esta regla.
 
 **Los cinco tiempos**
 
@@ -46,17 +46,17 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 
 ## Clip 1 · El estornudo (piloto)
 
-**Duración:** 20 segundos · **Lugar:** recuerdos de bebés, la recámara de Teco, un acantilado y la cocina · **Personajes:** Celóh, Teco · **Costo:** a Celóh lo barren debajo de la alfombra
+**Duración:** 25 segundos · **Lugar:** recuerdos de bebés, la recámara de Teco, un acantilado y la cocina · **Personajes:** Celóh, Teco · **Costo:** a Celóh lo barren debajo de la alfombra
 
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
-| 0–3 | Celóh a cámara. Texto grande: TU CARRERA LA DECIDE UN ESTORNUDO. | CELÓH: «En mi pueblo, tu carrera la decide tu primer estornudo.» |
-| 3–6 | Teco bebé en su canasta; una pluma le hace cosquillas. Estornuda hacia una almohada. Sello: DORMILÓN. | «¡Achú!» CELÓH (voz en off): «Teco estornudó hacia una almohada.» |
-| 6–8 | Teco adulto ronca sobre una almohada gigante, con medalla y letrero de EMPLEADO DEL AÑO. Le caen relojes de arena encima: su sueldo. | «Le pagan por dormir.» |
-| 8–11 | Un bebé (el primo) en su canasta, al borde de un acantilado. Estornuda hacia el vacío y la canasta se tambalea. Corte a negro. | «Mi primo, hacia un acantilado.» «¡Achú!» |
-| 11–12 | Negro. Se oye un silbido de caída. | «Carrera cortísima.» |
-| 12–16 | Celóh con su escoba. Sello: BARRENDERO. | «A mí me tocó la escoba. Pregunté si podía cambiar.» |
-| 16–20 | Corte seco: una alfombra con un bulto del tamaño de Celóh, la escoba recargada al lado y la cola de Celóh asomando. El bulto se mueve. | CELÓH (voz ahogada): «…Yo solo pregunto.» |
+| 0–4 | Celóh a cámara. Texto grande: EN MI PUEBLO, TU CARRERA LA DECIDE UN ESTORNUDO. | CELÓH: «En mi pueblo, tu carrera la decide tu primer estornudo.» |
+| 4–7 | Teco bebé en su canasta; una pluma le hace cosquillas. Estornuda hacia una almohada. Sello: DORMILÓN. | «¡Achú!» CELÓH (voz en off): «Teco estornudó hacia una almohada.» |
+| 7–11 | Teco adulto ronca sobre una almohada gigante, con medalla. Le caen relojes de arena encima: su sueldo. La cámara se acerca al letrero de EMPLEADO DEL AÑO y se queda ahí, sin voz. | «Le pagan por dormir.» |
+| 11–14 | Un bebé (el primo) en su canasta, al borde de un acantilado. Estornuda hacia el vacío y la canasta se tambalea. Corte a negro. | «Mi primo, hacia un acantilado.» «¡Achú!» |
+| 14–16 | Negro. Se oye un silbido de caída. | «Carrera cortísima.» |
+| 16–20 | Celóh con su escoba. Sello: BARRENDERO. | «A mí me tocó la escoba. Pregunté si podía cambiar.» |
+| 20–25 | Corte seco: una alfombra con un bulto del tamaño de Celóh, la escoba recargada al lado y la cola de Celóh asomando. El bulto se mueve. | CELÓH (voz ahogada): «…Yo solo pregunto.» |
 
 **En pantalla:** ¿Quién eligió lo que vas a estudiar?
 **Descripción:** «La existencia precede a la esencia.» — Jean-Paul Sartre

@@ -1,7 +1,7 @@
 # Xylona · Piloto para TikTok
 
 **Capítulo 1 · El estornudo**
-Vertical 9:16 (1080×1920) · 20 segundos · 6 planos · unas 50 palabras habladas
+Vertical 9:16 (1080×1920) · 25 segundos · 7 planos · unas 50 palabras habladas
 
 **Personajes:** Celóh y Teco (más dos bebés)
 **Filósofo:** Jean-Paul Sartre: primero existes, después decides qué ser.
@@ -13,13 +13,13 @@ Vertical 9:16 (1080×1920) · 20 segundos · 6 planos · unas 50 palabras hablad
 
 | # | Tiempo | Lo que se ve | Lo que se oye |
 |---|---|---|---|
-| 1 | 0:00–0:03 | Celóh a cámara. El texto aparece en tres golpes: TU CARRERA / LA DECIDE / UN ESTORNUDO. | CELÓH: «En mi pueblo, tu carrera la decide tu primer estornudo.» |
-| 2 | 0:03–0:06 | Teco bebé en su canasta; una pluma le hace cosquillas. Se echa hacia atrás y estornuda hacia una almohada, que brilla. Sello rojo: DORMILÓN. | «¡Achú!» CELÓH (voz en off): «Teco estornudó hacia una almohada.» |
-| 3 | 0:06–0:08 | Teco adulto ronca sobre una almohada gigante, con medalla y un letrero de EMPLEADO DEL AÑO. Le llueven relojes de arena: su sueldo en tiempo. | «Le pagan por dormir.» Ronquidos y clinc de cristal. |
-| 4 | 0:08–0:11 | Un bebé en su canasta, al borde de un acantilado. La pluma. Estornuda hacia el vacío y la canasta se inclina hacia el borde. Corte a negro. | «Mi primo, hacia un acantilado.» Viento. «¡Achú!» |
-| 5 | 0:11–0:12 | Negro. | Silbido de caída. «Carrera cortísima.» |
-| 6 | 0:12–0:16 | Celóh con su escoba. Sello rojo: BARRENDERO. | «A mí me tocó la escoba. Pregunté si podía cambiar.» |
-| 7 | 0:16–0:20 | Corte seco, sin música: una alfombra con un bulto del tamaño de Celóh, la escoba recargada al lado y su cola asomando. El bulto se mueve al hablar. | CELÓH (voz ahogada): «…Yo solo pregunto.» |
+| 1 | 0:00–0:04 | Celóh a cámara. El texto aparece por golpes, al ritmo de la voz: EN MI PUEBLO, / TU CARRERA / LA DECIDE / UN ESTORNUDO. | CELÓH: «En mi pueblo, tu carrera la decide tu primer estornudo.» |
+| 2 | 0:04–0:07 | Teco bebé en su canasta; una pluma le hace cosquillas. Se echa hacia atrás y estornuda hacia una almohada, que brilla. Sello rojo: DORMILÓN. | «¡Achú!» CELÓH (voz en off): «Teco estornudó hacia una almohada.» |
+| 3 | 0:07–0:11 | Teco adulto ronca sobre una almohada gigante, con medalla. Le llueven relojes de arena: su sueldo en tiempo. Después de la frase, la cámara se acerca al letrero de EMPLEADO DEL AÑO y se queda ahí, sin subtítulos, para que dé tiempo de leerlo. | «Le pagan por dormir.» Ronquidos y clinc de cristal. |
+| 4 | 0:11–0:14 | Un bebé en su canasta, al borde de un acantilado. La pluma. Estornuda hacia el vacío y la canasta se inclina hacia el borde. Corte a negro. | «Mi primo, hacia un acantilado.» Viento. «¡Achú!» |
+| 5 | 0:14–0:16 | Negro. | Silbido de caída. «Carrera cortísima.» |
+| 6 | 0:16–0:20 | Celóh con su escoba. Sello rojo: BARRENDERO. | «A mí me tocó la escoba. Pregunté si podía cambiar.» |
+| 7 | 0:20–0:25 | Corte seco, sin música: una alfombra con un bulto del tamaño de Celóh, la escoba recargada al lado y su cola asomando. El bulto se mueve al hablar. | CELÓH (voz ahogada): «…Yo solo pregunto.» |
 
 **Texto final en pantalla:** ¿Quién eligió lo que vas a estudiar? · logo de Xylona · «se dice Shilona»
 
@@ -29,7 +29,8 @@ Vertical 9:16 (1080×1920) · 20 segundos · 6 planos · unas 50 palabras hablad
 - **Regla de tres:** el flojo al que le va bien (sátira), el primo del acantilado (humor negro) y Celóh, que rompe el patrón: a él no lo castiga el estornudo, sino preguntar.
 - **El remate se ve sin pensar:** la escoba junto al bulto vuelve literal «barrer debajo de la alfombra».
 - **Su firma** («yo solo pregunto») dicha desde abajo de la alfombra.
-- **20 segundos** se repiten más veces en TikTok; el final enlaza con el inicio.
+- **Ritmo:** cada chiste visual tiene su pausa. Lo que hay que leer (letreros, sellos) aparece cuando nadie habla.
+- **25 segundos** se repiten más que 35; el final enlaza con el inicio.
 
 ## Notas de producción
 

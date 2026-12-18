@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance
 S = '/tmp/claude-0/s/368799766077/scratchpad/'
 A = S + 'anim/'; P = A + 'parts/'; TTS = S + 'tts2/lines/'; REPO = '/home/user/xylona/assets/'
 OUT = A + 'out2/'; os.makedirs(OUT, exist_ok=True)
-W, H, FPS, DUR = 1080, 1920, 30, 20.0
+W, H, FPS, DUR = 1080, 1920, 30, 25.5
 NF = int(DUR * FPS)
 SR = 48000
 
@@ -15,21 +15,24 @@ SR = 48000
 FIN = json.load(open(TTS + 'final.json'))
 LINES = {k: (who, txt) for k, who, txt in FIN['lines']}
 LDUR = FIN['dur']
-LT = dict(L1=0.15, B1=3.40, L2=4.45, L3=8.20, B2=9.85, L4=11.20, L5=12.45, L6=16.50)
+LT = dict(L1=0.15, B1=3.80, L2=4.90, L2b=7.50, L3=11.40, B2=13.25, L4=14.85, L5=16.35, L6=21.10)
 SHOWN = {
     'L1': 'En mi pueblo, tu carrera la decide tu primer estornudo.',
-    'L2': 'Teco estornudó hacia una almohada. Le pagan por dormir.',
+    'L2': 'Teco estornudó hacia una almohada.',
+    'L2b': 'Le pagan por dormir.',
     'L3': 'Mi primo, hacia un acantilado.',
     'L4': 'Carrera cortísima.',
     'L5': 'A mí me tocó la escoba. Pregunté si podía cambiar.',
     'L6': '…Yo solo pregunto.'}
 SNEEZE1, SNEEZE2 = LT['B1'] + 0.50, LT['B2'] + 0.50     # instante del «¡chú!»
-STAMP1, STAMP2 = SNEEZE1 + 0.30, 13.75
+STAMP1, STAMP2 = SNEEZE1 + 0.30, 17.70
 T_BLACK = SNEEZE2 + 0.45
-SHOTS = [(0.00, 3.25, 'hook'), (3.25, 6.25, 'bebe_teco'), (6.25, 8.10, 'teco'),
-         (8.10, T_BLACK, 'acantilado'), (T_BLACK, 12.35, 'negro'), (12.35, 15.75, 'escoba'),
-         (15.75, 20.0, 'alfombra')]
-T_Q, T_LOGO = 18.00, 18.60
+C_B, C_C, C_D, C_E, C_F = 3.60, 7.20, 11.20, 16.20, 20.30
+SHOTS = [(0.00, C_B, 'hook'), (C_B, C_C, 'bebe_teco'), (C_C, C_D, 'teco'),
+         (C_D, T_BLACK, 'acantilado'), (T_BLACK, C_E, 'negro'), (C_E, C_F, 'escoba'),
+         (C_F, DUR, 'alfombra')]
+T_Q, T_LOGO = 22.80, 23.40
+T_ZOOM = 8.95
 
 def ease(x):
     x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
@@ -324,7 +327,7 @@ def rug_frame(t):
     dd.line([(x0 + 60, yt), (x1 - 60, yt), (x1, yb), (x0, yb), (x0 + 60, yt)], fill=INK, width=7)
     # bulto del tamaño de Celóh: perfil que respira y se agita
     wig = 0.0
-    if 15.95 <= t < 16.35: wig = math.sin((t - 15.95) * 40) * 10
+    if C_F + 0.25 <= t < C_F + 0.65: wig = math.sin((t - C_F - 0.25) * 40) * 10
     if speaking(['L6'], t): wig = 12 * mouth_open(['L6'], t) + 3 * math.sin(t * 30)
     br = 6 * math.sin(t * 2.4)
     xs = np.linspace(170, 900, 90)
@@ -392,12 +395,13 @@ def chunks(wt):
     return out
 
 CAP = {k: chunks(word_times(k)) for k in SHOWN if k != 'L1'}
-CAP_Y = {'L2': 1560, 'L3': 1560, 'L4': 900, 'L5': 1270, 'L6': 1000}
+CAP_Y = {'L2': 1560, 'L2b': 1560, 'L3': 1560, 'L4': 900, 'L5': 1270, 'L6': 1000}
 def captions(frame, t):
     for k, ch in CAP.items():
         for i, c in enumerate(ch):
             st = c[0][1]; en = ch[i + 1][0][1] if i + 1 < len(ch) else c[-1][2] + 0.35
-            if k == 'L4': en = min(en, 12.35)
+            if k == 'L4': en = min(en, C_E)
+            if k == 'L2b': en = min(en, T_ZOOM)
             if st <= t < en:
                 pop = 1.0 + 0.14 * (1 - ease((t - st) / 0.12))
                 f = nunito(int(80 * pop)); dd = ImageDraw.Draw(frame)
@@ -410,13 +414,13 @@ def captions(frame, t):
                     x += dd.textlength(w + ' ', font=f)
                 return
 
-HOOK = [('TU CARRERA', 0.15, (255, 255, 255)), ('LA DECIDE', 1.05, (255, 255, 255)), ('UN ESTORNUDO', 1.75, (255, 214, 0))]
+HOOK = [('EN MI PUEBLO,', 0.15, (255, 255, 255), 90), ('TU CARRERA', 0.95, (255, 255, 255), 125), ('LA DECIDE', 1.65, (255, 255, 255), 125), ('UN ESTORNUDO', 2.25, (255, 214, 0), 125)]
 def hook_text(frame, t):
     y = 150
-    for txt, st, col in HOOK:
+    for txt, st, col, sz in HOOK:
         if t < st: break
         sc = back((t - st) / 0.18) if t - st < 0.18 else 1.0
-        y += text_center(frame, txt, hookf(int(125 * sc)), y, col, stroke=12) * 1.12 + 6
+        y += text_center(frame, txt, hookf(int(sz * sc)), y, col, stroke=12) * 1.12 + 6
 
 # ---------------------------------------------------------------- planos
 def closeup(t, keys, top=330, s=0.92, extra=None):
@@ -475,12 +479,16 @@ def teco_scene(t):
         dd.text((120 + 60 * ph + i * 10, 1020 - 330 * ph), 'Z', font=f, fill=(255, 255, 255, int(255 * (1 - ph))), stroke_width=6, stroke_fill=(0, 0, 0))
     # le pagan: relojes de arena que caen y se apilan
     for i in range(7):
-        tt0 = 6.25 + i * 0.22
+        tt0 = C_C + 0.1 + i * 0.25
         if t < tt0: continue
         x = 640 + (i * 97) % 340; yf = 1180 - (i % 3) * 70
         y = min(yf, 600 + 2600 * (t - tt0) ** 2)
         rot = (i * 37) % 30 - 15
         fr.alpha_composite(HG.rotate(rot, expand=True, resample=Image.BICUBIC), (int(x), int(y)))
+    if t > T_ZOOM:
+        z = 1 + 0.75 * ease((t - T_ZOOM) / 0.6); cx, cy = 540, 445 + (1 - ease((t - T_ZOOM) / 0.6)) * 500
+        cw, ch = W / z, H / z; x0 = min(max(cx - cw / 2, 0), W - cw); y0 = min(max(cy - ch / 2, 0), H - ch)
+        fr = fr.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
     return fr
 
 def escoba_scene(t):
@@ -542,7 +550,7 @@ def end_card(fr, t):
 
 def render(t):
     fr = shot_frame(t)
-    if t >= 3.25: captions(fr, t)
+    if t >= C_B: captions(fr, t)
     end_card(fr, t)
     return fr.convert('RGB')
 
@@ -563,20 +571,20 @@ def synth_audio():
         return y
     music = np.zeros(N, np.float32); cache = {}
     notes = {'C': [261.6, 329.6, 392.0, 523.3], 'Am': [220.0, 261.6, 329.6, 440.0], 'F': [174.6, 220.0, 261.6, 349.2], 'G': [196.0, 246.9, 293.7, 392.0]}
-    beat = 60 / 118; prog = ['C', 'Am', 'F', 'G'] * 6; T_MUS_END = 15.75
+    beat = 60 / 118; prog = ['C', 'Am', 'F', 'G'] * 6; T_MUS_END = C_F
     for bar, ch in enumerate(prog):
         for i, f in enumerate([0, 2, 1, 3, 2, 1, 0, 2]):
             t0 = bar * 4 * beat + i * beat / 2
             if t0 > T_MUS_END: break
-            if T_BLACK - 0.05 < t0 < 12.35: continue           # silencio en negro
+            if T_BLACK - 0.05 < t0 < C_E: continue           # silencio en negro
             fr = notes[ch][f]
             if fr not in cache: cache[fr] = pluck(fr)
             add(music, cache[fr], t0, 0.15)
         bt = bar * 4 * beat
-        if bt <= T_MUS_END and not (T_BLACK - 0.05 < bt < 12.35):
+        if bt <= T_MUS_END and not (T_BLACK - 0.05 < bt < C_E):
             x = tt(2 * beat); add(music, (np.sin(2 * np.pi * notes[ch][0] / 2 * x) * np.exp(-x * 2) * 0.2).astype(np.float32), bt)
     music[int(T_MUS_END * SR):] = 0
-    music[int((T_BLACK - 0.05) * SR):int(12.35 * SR)] = 0
+    music[int((T_BLACK - 0.05) * SR):int(C_E * SR)] = 0
     env = np.convolve(np.abs(voice), np.ones(4800) / 4800, 'same'); duck = np.convolve(np.where(env > 0.01, 0.45, 1.0), np.ones(9600) / 9600, 'same')
     out += voice + music * 0.6 * duck
     pop = (np.sin(2 * np.pi * 900 * tt(0.08) * (1 + 3 * tt(0.08))) * np.exp(-tt(0.08) * 60) * 0.2).astype(np.float32)
@@ -585,7 +593,8 @@ def synth_audio():
     def whoosh(d=0.35, g=0.08):
         x = tt(d); n = rng.normal(0, 1, len(x)).astype(np.float32); n = np.convolve(n, np.ones(30) / 30, 'same')
         return n * np.sin(np.pi * x / d) ** 2 * g * 4
-    for c in (3.25, 6.25, 8.10, 12.35): add(out, whoosh(), c - 0.15)
+    for c in (C_B, C_C, C_D, C_E): add(out, whoosh(), c - 0.15)
+    add(out, whoosh(0.5, 0.06), T_ZOOM - 0.05)
     # sellos: golpe seco
     def thud():
         x = tt(0.35); return (np.sin(2 * np.pi * 70 * x) * np.exp(-x * 14) * 0.6 + rng.normal(0, 1, len(x)) * np.exp(-x * 60) * 0.15).astype(np.float32)
@@ -593,23 +602,23 @@ def synth_audio():
     # destellos de la almohada
     x = tt(0.6); add(out, (sum(np.sin(2 * np.pi * f * x) for f in (1760, 2637)) * np.exp(-x * 5) * 0.05).astype(np.float32), SNEEZE1 + 0.05)
     # ronquidos de Teco
-    for st in (6.35, 7.25):
+    for st in (C_C + 0.1, C_C + 1.4, C_C + 2.7):
         x = tt(0.7); n = rng.normal(0, 1, len(x)).astype(np.float32)
         sn = np.convolve(n, np.ones(60) / 60, 'same') * (np.sin(2 * np.pi * 38 * x) > 0) * np.sin(np.pi * x / 0.7) * 0.5
         add(out, sn.astype(np.float32), st)
     # monedas de tiempo: clinc de cristal al caer
     for i in range(7):
         x = tt(0.25); c = sum(np.sin(2 * np.pi * f * x) * np.exp(-x * 25) for f in (3100 + i * 90, 4700)) * 0.06
-        add(out, c.astype(np.float32), 6.25 + i * 0.22 + 0.25)
+        add(out, c.astype(np.float32), C_C + 0.1 + i * 0.25 + 0.25)
     # viento en el acantilado
-    x = tt(T_BLACK - 8.10); n = np.convolve(rng.normal(0, 1, len(x)), np.ones(200) / 200, 'same').astype(np.float32)
-    add(out, n * (0.6 + 0.4 * np.sin(x * 2.3)) * 0.5, 8.10)
+    x = tt(T_BLACK - C_D); n = np.convolve(rng.normal(0, 1, len(x)), np.ones(200) / 200, 'same').astype(np.float32)
+    add(out, n * (0.6 + 0.4 * np.sin(x * 2.3)) * 0.5, C_D)
     # silbido de caída en negro
     x = tt(0.9); f = 1400 - 900 * x / 0.9
     add(out, (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * x / 0.9) * 0.07).astype(np.float32), T_BLACK + 0.05)
     # alfombra: tono grave y crujido
-    x = tt(DUR - 15.75); add(out, (np.sin(2 * np.pi * 55 * x) * np.minimum(x * 2, 1) * 0.05).astype(np.float32), 15.75)
-    x = tt(0.4); add(out, (np.convolve(rng.normal(0, 1, len(x)), np.ones(8) / 8, 'same') * np.exp(-x * 8) * 0.15).astype(np.float32), 15.95)
+    x = tt(DUR - C_F); add(out, (np.sin(2 * np.pi * 55 * x) * np.minimum(x * 2, 1) * 0.05).astype(np.float32), C_F)
+    x = tt(0.4); add(out, (np.convolve(rng.normal(0, 1, len(x)), np.ones(8) / 8, 'same') * np.exp(-x * 8) * 0.15).astype(np.float32), C_F + 0.25)
     # campanita final
     x = tt(2.0); bell = sum(np.sin(2 * np.pi * f * x) * np.exp(-x * dc) * g for f, dc, g in [(1046, 2.2, 0.14), (1568, 3, 0.07), (2093, 4, 0.04)])
     add(out, bell.astype(np.float32), T_Q)
