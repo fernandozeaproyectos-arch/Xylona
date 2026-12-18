@@ -173,29 +173,31 @@ El estornudo pasó al piloto (clip 1). Aquí va otra costumbre del pueblo, por e
 
 ---
 
-## Clip 8 · Orejas largas
+## Clip 8 · Orejas largas (animado)
 
-**Duración:** unos 26 segundos · **Lugar:** la cocina y la plaza · **Personajes:** Celóh, Ferrán, vecinos con sombrero · **Costo:** humilla a su papá
+**Duración:** 31 segundos · **Lugar:** la cocina (pantalla dividida) y la plaza · **Personajes:** Celóh, Ferrán, Don Aquilino, Consejero Ezran, Teco · **Costo:** humilla a su papá
 
 **La regla:** si alguien te hace cuatro "¿por qué?" seguidos, te crecen las orejas. Lo que nadie dice es **a quién** le crecen: al que ya no sabe contestar. Son las "orejas de burro", literales.
 
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
-| 0–4 | Celóh a cámara. Texto: CUATRO «¿POR QUÉ?» Y TE CRECEN LAS OREJAS. | CELÓH: «En mi pueblo, si preguntas cuatro "por qués", te crecen las orejas. Lo voy a probar.» |
-| 4–7 | Cocina. Ferrán lee el periódico. Celóh, con la escoba. Contador en pantalla: 1. | CELÓH: «Pa, ¿por qué barro?» FERRÁN: «Porque te tocó.» |
-| 7–10 | Contador: 2. Ferrán baja el periódico. | «¿Por qué me tocó?» «Porque estornudaste.» |
-| 10–14 | Contador: 3. Ferrán, incómodo, se acomoda el cuello. | «¿Y por qué decide el estornudo?» «Porque así ha sido siempre.» |
-| 14–17 | Contador: 4. Primer plano de Ferrán. Silencio largo. Celóh se toca las orejas: nada. | «¿Y por qué así ha sido siempre?» FERRÁN: «…» |
-| 17–20 | ¡Fuuum! A **Ferrán** le crecen dos orejas enormes que rompen el periódico. Agarra un sombrero altísimo y se las esconde. | Sonido de globo inflándose. FERRÁN: «Ni una palabra.» |
-| 20–24 | Corte a la plaza: todos los adultos usan sombreros altísimos. Pasa una ráfaga de viento y vuelan: el Director Caleb, Don Aquilino y el Doctor Mirabel tienen orejas gigantes. | Viento. Sombreros que caen. |
-| 24–26 | Todo se congela. Celóh a cámara. | CELÓH: «Ahora entiendo los sombreros.» |
+| 0–5 | Celóh a cámara. El texto aparece por golpes: EN MI PUEBLO, / SI PREGUNTAS 4 VECES / «¿POR QUÉ?» / TE CRECEN / LAS OREJAS. | CELÓH: «En mi pueblo, si preguntas cuatro veces "por qué", te crecen las orejas. Lo voy a probar.» |
+| 5–8 | Pantalla dividida: Celóh arriba, Ferrán abajo leyendo *La Gaceta de Xylona*. Contador arriba: ¿POR QUÉ? 1/4. | CELÓH: «Pa, ¿por qué barro?» FERRÁN: «Pues porque te tocó.» |
+| 8–12 | Contador 2/4. Ferrán baja el periódico. | «¿Por qué me tocó?» «Pues porque estornudaste.» |
+| 12–16 | Contador 3/4. Ferrán, incómodo; le empieza a escurrir el sudor. | «¿Y por qué decide el estornudo?» «Porque así ha sido siempre.» |
+| 16–19 | Contador 4/4 en amarillo. Silencio largo; solo se oye un reloj. | «¿Y por qué así ha sido siempre?» FERRÁN: … |
+| 19–21 | ¡FUUUM! A Ferrán le crecen dos orejas enormes que atraviesan la división y llegan hasta el panel de Celóh, que se echa para atrás. | Globo que se infla y un resorte. |
+| 21–23 | Le cae encima un sombrero altísimo que tapa las orejas (y medio panel de Celóh). | Golpe seco. FERRÁN: «Tú no viste nada.» |
+| 23–27 | La plaza: Don Aquilino, el Consejero Ezran y Teco con sombreros altísimos. Viento: los sombreros vuelan uno por uno y aparecen orejas gigantes. | Viento, tres resortes. |
+| 27–29 | Celóh a cámara. | CELÓH: «Ahora entiendo los sombreros.» |
 
-**En pantalla:** ¿A quién le has preguntado "¿por qué?" hasta que se enojó?
+**En pantalla:** ¿A quién le preguntaste "¿por qué?" hasta que se enojó? · logo de Xylona
 **Descripción:** «Solo sé que no sé nada.» — Sócrates
 
 **Regla de tres:** tres "por qués" con respuesta y un cuarto sin respuesta. El giro rompe la regla que el público creía entender: las orejas no castigan al que pregunta, sino al que no sabe y lo esconde.
 **Hoy:** "porque sí", "porque así ha sido siempre", los adultos que fingen saber; el sombrero es la apariencia.
 **Continuidad:** las orejas no se quitan; los sombreros altos quedan como parte del vestuario del pueblo.
+**Nota de voz:** las respuestas de Ferrán empiezan con «Pues» para que suenen a respuesta y no a pregunta.
 
 ---
 
