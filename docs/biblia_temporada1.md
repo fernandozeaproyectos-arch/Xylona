@@ -90,13 +90,13 @@ Formato: **35 segundos**, cinco tiempos (gancho, planteamiento, pregunta, costo,
 | # | Título | Gancho | Lo que cuesta |
 |---|---|---|---|
 | 1 | Lo arruiné | Ya casi es mi Ratificación. Hoy lo arruiné. | La familia en silencio: «Esa pregunta nos va a costar.» |
-| 2 | Tiempo es dinero | En mi pueblo pagamos con tiempo. Literal. | — (presenta el mundo) |
+| 2 | Tiempo es dinero | En mi pueblo pagamos con tiempo. Literal. | Su pregunta se la cobran a su papá: le sale una franja blanca. |
 | 3 | El Estornudo | Estornudé de bebé y me tocó barrer toda la vida. | — (presenta su oficio) |
 | 4 | La corbata | Mi hermano duerme con corbata para no perder la cabeza. | Aryeh paga dos Ampolletas por su culpa. |
-| 5 | El cofre | Mi abuelo ahorró cien años de tiempo. No sabe para qué. | — (clip emocional, sin firma) |
+| 5 | El cofre | Mi abuelo lleva cien años ahorrando tiempo. Para gastarlo cuando se muera. | — (capítulo emotivo: el abuelo gasta tres minutos en un «te quiero») |
 | 6 | Robles | Mi familia le va a un equipo que nunca gana. | Castigo: una Jornada barriendo la plaza. |
 | 7 | Diez Granos | En mi escuela, cada pregunta cuesta diez Granos. | Se endeuda y duda por primera vez. |
-| 8 | Orejas largas | Si preguntas “¿por qué?” cuatro veces, te crecen las orejas. | Avergüenza a Sayra delante de todos. |
+| 8 | Orejas largas | En mi pueblo, si preguntas cuatro «por qués», te crecen las orejas. | Las orejas le crecen a su papá, que no supo contestar. |
 | 9 | La Silla del Quizás | Mi nombre está tallado once veces en la silla de castigo. | Caleb pone en duda su Ratificación. |
 | 10 | El saber sentado | Mi maestro dice que el saber entra sentado. El otro camina. | — (respiro: aparece Kasper) |
 | 11 | El Día del Nabo | Hoy solo comemos nabo. Y por primera vez entendí por qué. | Pierde: la costumbre tenía razón. |

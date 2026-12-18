@@ -67,20 +67,26 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 
 ## Clip 2 · Tiempo es dinero
 
-**Lugar:** el pueblo y la plaza · **Personajes:** Celóh, Don Tiberio, un panadero · **Costo:** ninguno (presenta el mundo)
+**Duración:** unos 26 segundos · **Lugar:** panadería, boda, la casa de préstamos de Don Aquilino, la cocina · **Personajes:** Celóh, Don Aquilino, Ferrán, extras · **Costo:** su pregunta la paga su papá
+
+**La regla:** en Xylona se paga con tiempo, y cada pago **te envejece en ese instante**. Es la idea que hay que ver, no explicar.
 
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
-| 0–2 | Celóh a cámara en la calle. | CELÓH: «En mi pueblo pagamos con tiempo. Literal.» |
-| 2–10 | Panadería. Un cliente acerca su Ampolleta a la del panadero y pasa un hilo de arena. Aparecen las unidades escritas. | CELÓH (voz en off): «Un pan, diez Granos. Un Grano es un minuto. Sesenta Granos, una Ampolleta. Ocho Ampolletas, una Jornada.» |
-| 10–25 | Plaza impecable. Don Tiberio la barre. Celóh, con un gis, hace cuentas en la pared. | CELÓH: «Don Tiberio, ¿por qué barre si ya está limpia?» TIBERIO: «Para que siga limpia.» CELÓH: «¿Y cuánto tiempo le cuesta?» TIBERIO: «¡El tiempo no se pregunta, muchacho! Se gasta.» |
-| 25–31 | Celóh termina la cuenta. Tiberio barre hacia la pared y el polvo borra los números. | CELÓH (leyendo): «Tres Ampolletas al día… un año de vida cada ocho.» Sonido de escoba sobre el gis. |
-| 31–35 | El mundo se congela. | CELÓH (a cámara): «Somos magos. Y gastamos el tiempo barriendo lo limpio.» |
+| 0–4 | Celóh a cámara. Texto: AQUÍ PAGAMOS CON TIEMPO. | CELÓH: «En mi pueblo pagamos con tiempo. Literal.» |
+| 4–8 | Panadería. Un cliente pasa arena de su Ampolleta a la del panadero. ¡Poing!: le sale una cana. Pausa sin voz para verla. | «Un pan: diez minutos de tu vida.» |
+| 8–12 | Boda. Los novios pagan la fiesta; salen del altar con bastón, encorvados. | «Una boda: un año.» Campanas de boda que se desafinan. |
+| 12–16 | La casa de préstamos: Don Aquilino, joven y brillante, en un trono de relojes de arena. Fila de ancianos. Letrero: PRÉSTAMOS · INTERÉS BAJÍSIMO. Pausa para leerlo. | «Don Aquilino presta tiempo. Tiene noventa años.» |
+| 16–20 | Celóh llega al mostrador. Don Aquilino sonríe y le extiende un recibo larguísimo. | CELÓH: «Solo le pregunté cuánto cuesta vivir sin deberle a nadie.» |
+| 20–23 | Corte a la cocina: Ferrán, tomando café. ¡Poing!: le sale una franja blanca en la melena. Se le cae la taza. | Silencio. ¡Poing! Taza que se rompe. |
+| 23–26 | Todo se congela. Celóh a cámara. | CELÓH: «No me contestó. Y me lo cobró a cuenta de mi papá.» |
 
-**En pantalla:** ¿Cuánto tiempo pagas por algo que nadie usa?
+**En pantalla:** ¿Cuántas horas de tu vida cuesta lo que traes puesto?
 **Descripción:** «El precio de una cosa es la cantidad de vida que cambias por ella.» — Henry David Thoreau
 
-*Nota:* Celóh no tiene Ampolleta propia hasta ratificarse. En este clip nunca paga él.
+**Regla de tres:** el pan (una cana), la boda (la vejez entera) y Don Aquilino, que rompe el patrón: él cobra y rejuvenece. El remate es humor negro familiar: la pregunta de Celóh la paga su papá.
+**Hoy:** el trabajo que te envejece, las deudas, los préstamos con "interés bajo", pagar por un consejo que no te resuelve nada.
+**Continuidad:** Celóh no tiene Ampolleta propia hasta ratificarse; por eso se lo cargan a Ferrán.
 
 ---
 
@@ -109,18 +115,25 @@ El estornudo pasó al piloto (clip 1). Aquí va otra costumbre del pueblo, por e
 
 ## Clip 5 · El cofre
 
-**Lugar:** el rincón del abuelo · **Personajes:** Celóh, abuelo Rubram · **Costo:** ninguno. Es el clip emocional: va más lento y sin firma.
+**Duración:** unos 28 segundos · **Lugar:** el rincón del abuelo · **Personajes:** Celóh, abuelo Rubram, el retrato de la abuela · **Costo:** ninguno. Es el capítulo emotivo: humor negro que termina en ternura.
 
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
-| 0–2 | Celóh a cámara, en voz baja. | CELÓH: «Mi abuelo ahorró cien años de tiempo. No sabe para qué.» |
-| 2–10 | Rubram abre un cofre. Adentro brillan Ampolletas apiladas, llenas. | RUBRAM: «Cien años sin gastar una. Para llegar a La Copa con el cofre lleno.» |
-| 10–25 | Celóh se sienta a su lado. Tres segundos de silencio. Rubram toma una Ampolleta y la gira despacio. | CELÓH: «¿Y qué hay en La Copa?» RUBRAM: «Pues… todo lo bueno.» CELÓH: «¿Y aquí? ¿Qué te faltó, abuelo?» (Silencio.) RUBRAM: «Tiempo.» |
-| 25–31 | Celóh mira el cofre. Recarga su escoba en la pared y la suelta. | Sin música. Solo arena cayendo, muy suave. |
-| 31–35 | Fundido a negro. | Silencio. |
+| 0–4 | Celóh a cámara, en voz baja, señalando al abuelo dormido sobre un cofre. Texto: CIEN AÑOS AHORRANDO TIEMPO. | CELÓH: «Mi abuelo lleva cien años ahorrando tiempo. Para gastarlo cuando se muera.» |
+| 4–8 | El abuelo abre el cofre: brilla, lleno de Ampolletas. Las acaricia. | ABUELO: «En La Copa voy a hacer todo lo que no hice.» |
+| 8–11 | Recuerdo en gris: el abuelo joven mira el mar desde lejos, con su cofre. Etiqueta de precio: 10 JORNADAS. Pausa. | CELÓH (voz en off): «Nunca fue al mar: diez Jornadas.» |
+| 11–14 | Recuerdo en gris: una fiesta; el abuelo joven, sentado, ve bailar a todos. Etiqueta: 2 AMPOLLETAS. Pausa. | «Nunca bailó: dos Ampolletas.» |
+| 14–18 | Recuerdo en gris: el abuelo joven junto a la abuela; abre la boca y la cierra. Etiqueta: 3 GRANOS. Pausa larga. | «Nunca le dijo a mi abuela que la quería: tres minutos.» |
+| 18–22 | Presente. Celóh, de buena fe. El abuelo se queda quieto. Mira el retrato de la abuela en la pared. | CELÓH: «Abuelo… ¿alguien ha vuelto de La Copa a contar que allá se puede?» Silencio. La arena se detiene. |
+| 22–26 | El abuelo saca del cofre una Ampolleta diminuta, se para frente al retrato y lo susurra. Luego le quita la escoba a Celóh y baila con ella, torpe y feliz. | ABUELO (susurro, casi no se oye): «Te quiero.» Vuelve la música. |
+| 26–28 | Todo se congela con el abuelo a medio paso. Celóh a cámara. | CELÓH: «Cien años ahorrando… y lo mejor le costó tres minutos.» |
 
-**En pantalla:** Si tuvieras 99 años, ¿de qué te arrepentirías?
+**En pantalla:** ¿Qué estás guardando para "algún día"?
 **Descripción:** «La vida no es corta: la desperdiciamos.» — Séneca
+
+**Regla de tres:** el mar (caro), el baile (menos caro) y "te quiero" (casi gratis), que rompe el patrón: lo que más le faltó era lo más barato. El remate es ironía pura: "ahorrar" era lo carísimo.
+**Hoy:** ahorrar la vida para la jubilación, "cuando tenga tiempo", no decir lo que sientes.
+**Nuevo:** el retrato de la abuela (fallecida). Solo aparece como retrato; no se dice cómo murió.
 
 ---
 
@@ -162,18 +175,27 @@ El estornudo pasó al piloto (clip 1). Aquí va otra costumbre del pueblo, por e
 
 ## Clip 8 · Orejas largas
 
-**Lugar:** el salón en el recreo · **Personajes:** Celóh, Murina, Sayra, compañeros · **Costo:** avergüenza a Sayra delante de todos
+**Duración:** unos 26 segundos · **Lugar:** la cocina y la plaza · **Personajes:** Celóh, Ferrán, vecinos con sombrero · **Costo:** humilla a su papá
+
+**La regla:** si alguien te hace cuatro "¿por qué?" seguidos, te crecen las orejas. Lo que nadie dice es **a quién** le crecen: al que ya no sabe contestar. Son las "orejas de burro", literales.
 
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
-| 0–2 | Celóh a cámara. | CELÓH: «Si preguntas "¿por qué?" cuatro veces, te crecen las orejas.» |
-| 2–10 | Murina, rodeada de compañeros, hace con las manos el gesto de unas orejas que crecen. | MURINA (en secreto): «Lo juro. Mi mamá conoció a uno. Preguntó cuatro veces y ¡fuum!» |
-| 10–25 | Celóh se acerca, intrigado de verdad. Se detiene. Voltea: Sayra está en la puerta y lo oyó. Silencio. Alguien se ríe; luego todos. | CELÓH: «Espera… ¿o sea que por eso los conejos…?» MURINA: «¡¿Cuántas veces preguntaste tú, Sayra?!» Risas. |
-| 25–31 | Sayra se va sin decir nada. Celóh vuelve a su banco: encuentra una nota doblada, con letra de Sayra. Primer plano de la nota. | Sin voz. Arena cayendo. La nota dice: «¿Por qué todos tenemos que ser iguales? No le digas a nadie.» |
-| 31–35 | El mundo se congela. Celóh dobla la nota y la guarda. | CELÓH (a cámara, bajito): «No le digo a nadie. …Bueno, a ustedes sí.» |
+| 0–4 | Celóh a cámara. Texto: CUATRO «¿POR QUÉ?» Y TE CRECEN LAS OREJAS. | CELÓH: «En mi pueblo, si preguntas cuatro "por qués", te crecen las orejas. Lo voy a probar.» |
+| 4–7 | Cocina. Ferrán lee el periódico. Celóh, con la escoba. Contador en pantalla: 1. | CELÓH: «Pa, ¿por qué barro?» FERRÁN: «Porque te tocó.» |
+| 7–10 | Contador: 2. Ferrán baja el periódico. | «¿Por qué me tocó?» «Porque estornudaste.» |
+| 10–14 | Contador: 3. Ferrán, incómodo, se acomoda el cuello. | «¿Y por qué decide el estornudo?» «Porque así ha sido siempre.» |
+| 14–17 | Contador: 4. Primer plano de Ferrán. Silencio largo. Celóh se toca las orejas: nada. | «¿Y por qué así ha sido siempre?» FERRÁN: «…» |
+| 17–20 | ¡Fuuum! A **Ferrán** le crecen dos orejas enormes que rompen el periódico. Agarra un sombrero altísimo y se las esconde. | Sonido de globo inflándose. FERRÁN: «Ni una palabra.» |
+| 20–24 | Corte a la plaza: todos los adultos usan sombreros altísimos. Pasa una ráfaga de viento y vuelan: el Director Caleb, Don Aquilino y el Doctor Mirabel tienen orejas gigantes. | Viento. Sombreros que caen. |
+| 24–26 | Todo se congela. Celóh a cámara. | CELÓH: «Ahora entiendo los sombreros.» |
 
-**En pantalla:** ¿Qué te dijeron de niño para que no preguntaras?
-**Descripción:** «Una creencia sabia se ajusta a la evidencia.» — David Hume
+**En pantalla:** ¿A quién le has preguntado "¿por qué?" hasta que se enojó?
+**Descripción:** «Solo sé que no sé nada.» — Sócrates
+
+**Regla de tres:** tres "por qués" con respuesta y un cuarto sin respuesta. El giro rompe la regla que el público creía entender: las orejas no castigan al que pregunta, sino al que no sabe y lo esconde.
+**Hoy:** "porque sí", "porque así ha sido siempre", los adultos que fingen saber; el sombrero es la apariencia.
+**Continuidad:** las orejas no se quitan; los sombreros altos quedan como parte del vestuario del pueblo.
 
 ---
 
