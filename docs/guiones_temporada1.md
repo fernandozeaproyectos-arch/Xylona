@@ -1,12 +1,14 @@
 # Xylona · Guiones de la temporada 1
 
-Doce capítulos sueltos de **35 segundos**, cada uno en dos versiones: **vertical** (9:16, TikTok, Reels y Shorts) y **horizontal** (16:9, YouTube). El guion y el audio son los mismos; solo cambia el encuadre.
+Doce capítulos sueltos de **20 a 35 segundos**, cada uno en dos versiones: **vertical** (9:16, TikTok, Reels y Shorts) y **horizontal** (16:9, YouTube). El guion y el audio son los mismos; solo cambia el encuadre.
 
 Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`biblia_temporada1.md`](biblia_temporada1.md).
 
 ---
 
 ## Reglas para los doce clips
+
+**Lección del piloto: en la simpleza está el éxito.** Una sola idea que se entienda con la primera frase, un chiste cada 3 o 4 segundos que suba de tono hasta el humor negro, y un remate que rompa el patrón. Mejor 20 segundos que se repiten que 35 que se explican. Los clips 2 al 12 se van a ajustar con esta regla.
 
 **Los cinco tiempos**
 
@@ -42,24 +44,24 @@ Documento de trabajo: todo se puede cambiar. La historia de fondo está en [`bib
 
 ---
 
-## Clip 1 · Lo arruiné
+## Clip 1 · El estornudo (piloto)
 
-**Lugar:** casa de los Félide, cena · **Personajes:** Celóh, Ferrán, Aryeh, abuelo Rubram · **Costo:** la familia en silencio
+**Duración:** 20 segundos · **Lugar:** recuerdos de bebés, la recámara de Teco, un acantilado y la cocina · **Personajes:** Celóh, Teco · **Costo:** a Celóh lo barren debajo de la alfombra
 
 | Tiempo | Imagen | Voz y sonido |
 |---|---|---|
-| 0–2 | Celóh, primer plano, frente a su plato. | CELÓH (a cámara): «Ya casi es mi Ratificación. Hoy lo arruiné.» |
-| 2–10 | La mesa. Ferrán de pie lee un pergamino con sello. Aryeh y el abuelo sonríen. | CELÓH (voz en off): «En Xylona, a los dieciséis aceptas el oficio que te tocó de bebé.» FERRÁN (orgulloso): «"Celóh se ratificará como barrendero, tal como lo dictó su estornudo."» Todos aplauden. |
-| 10–25 | Celóh sonríe, de buena fe. El aplauso se corta. La arena de la Ampolleta del abuelo se detiene en el aire. Ferrán y el abuelo se miran un instante. | CELÓH: «Gracias. Oye, pa… ¿y si no quiero barrer?» Silencio total. ARYEH (susurro): «Celóh…» FERRÁN: «Nadie ha dicho que no. ¡Nunca!» CELÓH: «¿Nadie? ¿Ni una sola vez?» |
-| 25–31 | Ferrán enrolla el pergamino y se va. La arena vuelve a caer, de golpe. | FERRÁN: «Esa pregunta nos va a costar.» |
-| 31–35 | El mundo se congela. Celóh a cámara. | CELÓH: «Yo solo pregunto.» |
+| 0–3 | Celóh a cámara. Texto grande: TU CARRERA LA DECIDE UN ESTORNUDO. | CELÓH: «En mi pueblo, tu carrera la decide tu primer estornudo.» |
+| 3–6 | Teco bebé en su canasta; una pluma le hace cosquillas. Estornuda hacia una almohada. Sello: DORMILÓN. | «¡Achú!» CELÓH (voz en off): «Teco estornudó hacia una almohada.» |
+| 6–8 | Teco adulto ronca sobre una almohada gigante, con medalla y letrero de EMPLEADO DEL AÑO. Le caen relojes de arena encima: su sueldo. | «Le pagan por dormir.» |
+| 8–11 | Un bebé (el primo) en su canasta, al borde de un acantilado. Estornuda hacia el vacío y la canasta se tambalea. Corte a negro. | «Mi primo, hacia un acantilado.» «¡Achú!» |
+| 11–12 | Negro. Se oye un silbido de caída. | «Carrera cortísima.» |
+| 12–16 | Celóh con su escoba. Sello: BARRENDERO. | «A mí me tocó la escoba. Pregunté si podía cambiar.» |
+| 16–20 | Corte seco: una alfombra con un bulto del tamaño de Celóh, la escoba recargada al lado y la cola de Celóh asomando. El bulto se mueve. | CELÓH (voz ahogada): «…Yo solo pregunto.» |
 
-**En pantalla:** ¿Qué decidieron por ti antes de que pudieras hablar?
-**Descripción:** «Una vida sin examen no vale la pena vivirse.» — Sócrates
+**En pantalla:** ¿Quién eligió lo que vas a estudiar?
+**Descripción:** «La existencia precede a la esencia.» — Jean-Paul Sartre
 
-La versión plano por plano para TikTok está en [`piloto_tiktok.md`](piloto_tiktok.md).
-
-*Nota:* la mirada entre Ferrán y el abuelo es una pista de que alguien sí dijo que no. Sirve para la propuesta de la mamá, pero no la confirma.
+**Por qué así:** una sola idea y la regla de tres. Dos ejemplos crean el patrón (el flojo al que le va bien y el humor negro) y el tercero lo rompe: a Celóh no lo castiga el estornudo, sino preguntar. El remate vuelve literal «barrer debajo de la alfombra». La versión plano por plano está en [`piloto_tiktok.md`](piloto_tiktok.md).
 
 ---
 
@@ -82,20 +84,9 @@ La versión plano por plano para TikTok está en [`piloto_tiktok.md`](piloto_tik
 
 ---
 
-## Clip 3 · El Estornudo
+## Clip 3 · Pendiente
 
-**Lugar:** casa, con un recuerdo de cuando era bebé · **Personajes:** Celóh, Ferrán, Aryeh, abuelo · **Costo:** ninguno (presenta su oficio)
-
-| Tiempo | Imagen | Voz y sonido |
-|---|---|---|
-| 0–2 | Celóh a cámara con una escobita de bebé. | CELÓH: «Estornudé de bebé y me tocó barrer toda la vida.» |
-| 2–10 | Recuerdo en tonos sepia, como libro ilustrado: un bebé en su cuna rodeado de herramientas (escoba, azadón, pluma, martillo). Manos le hacen cosquillas. | CELÓH (voz en off): «Te ponen herramientas en la cuna y te hacen cosquillas hasta que estornudas. Hacia donde estornudes, ese es tu oficio.» |
-| 10–25 | El bebé estornuda hacia la escoba. Corte al presente: Celóh y Ferrán en la cocina. | CELÓH (voz en off): «El récord es de nueve horas. Yo tardé tres segundos.» CELÓH (a Ferrán): «Pa, ¿y si ese día había polvo?» FERRÁN: «El estornudo no se equivoca.» CELÓH: «¿Y si había mucho polvo?» FERRÁN: «…Barre, hijo.» |
-| 25–31 | Celóh barre. Estornuda fuerte. Ferrán, Aryeh y el abuelo voltean aterrados: ¿un oficio nuevo? | CELÓH: «Llevo casi dieciséis años barriendo por una alergia.» ¡Achú! |
-| 31–35 | El mundo se congela con las tres caras de terror. | CELÓH (a cámara): «Tranquilos. Era polvo.» |
-
-**En pantalla:** ¿Quién decidió lo que ibas a estudiar?
-**Descripción:** «La existencia precede a la esencia.» — Jean-Paul Sartre
+El estornudo pasó al piloto (clip 1). Aquí va otra costumbre del pueblo, por escribir con la fórmula simple: una regla absurda, dos ejemplos y un tercero que rompe el patrón.
 
 ---
 
